@@ -1,3 +1,6 @@
+# frozen_string_literal: true
+
+# See https://github.com/palkan/action_policy/blob/master/docs/custom_policy.md#
 class ApplicationPolicy
   include ActionPolicy::Policy::Core
   include ActionPolicy::Policy::Authorization
@@ -8,12 +11,14 @@ class ApplicationPolicy
   include ActionPolicy::Policy::Cache
   include ActionPolicy::Policy::CachedApply
 
-  extend ActionPolicy::ScopeMatchers::ActionControllerParams
+  # Rails-specific scoping extensions
   extend ActionPolicy::ScopeMatchers::ActiveRecord
+  scope_matcher :active_record_relation, ActiveRecord::Relation
+  extend ActionPolicy::ScopeMatchers::ActionControllerParams
+  scope_matcher :action_controller_params, ActionController::Parameters
 
+  # Active Support notifications
   prepend ActionPolicy::Policy::Rails::Instrumentation
-
-  alias_rule :new?, to: :create?
 
   authorize :authorizable
 
@@ -21,14 +26,22 @@ class ApplicationPolicy
 
   delegate :broker?, :carrier?, :customer?, to: :authorizable
 
-  scope_matcher :action_controller_params, ActionController::Parameters
-  scope_matcher :active_record_relation, ActiveRecord::Relation
+  alias_rule :create?, :destroy?, :edit?, :new?, :update?, :view?, to: :manage?
+  alias_rule :show?, to: :view?
 
-  def create? = false
-  def index? = false
-  def manage? = false
+  def admin?
+    any_role?(:root)
+  end
 
-  private
+  def any_role?(*roles)
+    authorizable.any_role?(*roles)
+  end
 
-  def companyable = authorizable.companyable
+  def manage?
+    owner? || (broker? && admin?)
+  end
+
+  def owner?
+    record.try(:user) == authorizable
+  end
 end
