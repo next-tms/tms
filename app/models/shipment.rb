@@ -3,12 +3,23 @@ class Shipment < ApplicationRecord
     def address_name_sql(role) = Arel.sql("(SELECT addresses.name FROM addresses WHERE addresses.id = #{table_name}.#{role}_address_id)")
     def customer_authorizable?(auth_object) = auth_object.is_a?(User) && auth_object.customer?
     def last_load_id = maximum(:load_id) || Setting.first_load_id.to_i
-    def lock_load_ids = connection.execute("SELECT pg_advisory_xact_lock(hashtext('shipments.load_id'))")
-    def ransack_aliases(auth_object = nil) = customer_authorizable?(auth_object) ? CUSTOMER_REFERENCE_ALIASES : {}
-    def ransackable_associations(auth_object = nil) = RANSACKABLE_ASSOCIATIONS - private_associations(auth_object)
-    def ransackable_attributes(auth_object = nil) = super - (customer_authorizable?(auth_object) ? CUSTOMER_HIDDEN_COLUMNS : [])
+
+    def ransackable_associations(auth_object = nil) = [ 'broker_carrier', 'broker_customer', 'receiver_address', 'shipper_address' ]
   end
 
+  DOCUMENTABLE_TYPES = %i[broker_bol broker_label broker_dispatch_sheet broker_quote]
+  DOWNCASEABLE_ATTRIBUTES = %i[receiver_contact_email shipper_contact_email]
+  REFERENCE_ATTRIBUTES = %i[bol customer_reference pickup_confirmation pro quote_id shipper_reference]
+  SQUISHABLE_ATTRIBUTES = REFERENCE_ATTRIBUTES + %i[
+                                                   receiver_name
+                                                   receiver_contact_email
+                                                   receiver_contact_name
+                                                   shipper_name
+                                                   shipper_contact_email
+                                                   shipper_contact_name
+                                                 ]
+
+  include AuthorizedAttributable
   include Discussable
   include Documentable
   include Problematic
