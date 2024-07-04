@@ -1,124 +1,139 @@
 require 'rails_helper'
 
 RSpec.describe(ApplicationPolicy) do
-  let(:policy) { policy_class.new(nil, authorizable:) }
+  let(:authorizable) { create(:broker_user) }
+  let(:policy) { described_class.new(record, authorizable:) }
+  let(:record) { Struct.new(:name).new('unrelated') }
+  let(:roles) { [] }
 
-  let(:policy_class) do
-    Class.new(described_class) do
-      def broker_rule? = broker?
-      def carrier_rule? = carrier?
-      def customer_rule? = customer?
+  before { roles.each { |role| create(:contact_role, contact: authorizable.contact, role:) } }
 
-      public :companyable
+  describe '#admin?' do
+    subject { policy.apply(:admin?) }
+
+    it { is_expected.to(be(false)) }
+
+    context 'when root' do
+      let(:roles) { %i[root] }
+
+      it { is_expected.to(be(true)) }
+    end
+
+    context 'when a root customer' do
+      let(:authorizable) { create(:customer_user) }
+      let(:roles) { %i[root] }
+
+      it { is_expected.to(be(false)) }
+
+      context 'with a record of the customer' do
+        let(:record) { Struct.new(:broker_customer).new(authorizable.companyable) }
+
+        it { is_expected.to(be(true)) }
+      end
     end
   end
 
-  describe '.authorization_targets' do
-    it { expect(described_class.authorization_targets.keys).to(eq([:authorizable])) }
-    it { expect { described_class.new(nil, user: build(:broker_user)) }.to(raise_error(ActionPolicy::AuthorizationContextMissing)) }
+  describe '#any_role?' do
+    let(:roles) { %i[dispatch] }
+
+    it { expect(policy.any_role?(:accounts_payable, :dispatch)).to(be(true)) }
+    it { expect(policy.any_role?(:accounts_payable)).to(be(false)) }
   end
 
   describe '#broker?' do
-    subject { policy.apply(:broker_rule?) }
-
-    context 'when user.broker?' do
-      let(:authorizable) { build(:broker_user) }
-
-      it { is_expected.to(be(true)) }
-    end
-
-    context 'when user.carrier?' do
-      let(:authorizable) { build(:carrier_user) }
-
-      it { is_expected.to(be(false)) }
-    end
-
-    context 'when user.customer?' do
-      let(:authorizable) { build(:customer_user) }
-
-      it { is_expected.to(be(false)) }
-    end
+    it { expect(policy.broker?).to(be(true)) }
+    it { expect(described_class.new(record, authorizable: create(:customer_user)).broker?).to(be(false)) }
   end
 
   describe '#carrier?' do
-    subject { policy.apply(:carrier_rule?) }
-
-    context 'when user.broker?' do
-      let(:authorizable) { build(:broker_user) }
-
-      it { is_expected.to(be(false)) }
-    end
-
-    context 'when user.carrier?' do
-      let(:authorizable) { build(:carrier_user) }
-
-      it { is_expected.to(be(true)) }
-    end
-
-    context 'when user.customer?' do
-      let(:authorizable) { build(:customer_user) }
-
-      it { is_expected.to(be(false)) }
-    end
-  end
-
-  describe '#companyable' do
-    subject { policy.companyable }
-
-    context 'when user.carrier?' do
-      let(:authorizable) { build(:carrier_user) }
-
-      it { is_expected.to(be(authorizable.companyable)) }
-    end
-
-    context 'when user.customer?' do
-      let(:authorizable) { build(:customer_user) }
-
-      it { is_expected.to(be(authorizable.companyable)) }
-    end
-  end
-
-  describe '#create?' do
-    let(:authorizable) { build(:broker_user) }
-
-    it { expect(policy.apply(:create?)).to(be(false)) }
-    it { expect(policy.apply(:new?)).to(be(false)) }
+    it { expect(policy.carrier?).to(be(false)) }
+    it { expect(described_class.new(record, authorizable: create(:carrier_user)).carrier?).to(be(true)) }
   end
 
   describe '#customer?' do
-    subject { policy.apply(:customer_rule?) }
+    it { expect(policy.customer?).to(be(false)) }
+    it { expect(described_class.new(record, authorizable: create(:customer_user)).customer?).to(be(true)) }
+  end
 
-    context 'when user.broker?' do
-      let(:authorizable) { build(:broker_user) }
+  describe '#manage?' do
+    subject { policy.apply(:manage?) }
 
-      it { is_expected.to(be(false)) }
+    it { is_expected.to(be(false)) }
+
+    context 'when the owner' do
+      let(:record) { authorizable.companyable }
+
+      it { is_expected.to(be(true)) }
     end
 
-    context 'when user.carrier?' do
-      let(:authorizable) { build(:carrier_user) }
-
-      it { is_expected.to(be(false)) }
-    end
-
-    context 'when user.customer?' do
-      let(:authorizable) { build(:customer_user) }
+    context 'when a party' do
+      let(:record) { Struct.new(:dispatch).new(authorizable) }
+      let(:roles) { %i[dispatch] }
 
       it { is_expected.to(be(true)) }
     end
   end
 
-  describe '#index?' do
-    let(:authorizable) { build(:broker_user) }
+  describe '#owner?' do
+    subject { policy.apply(:owner?) }
 
-    it { expect(policy.apply(:index?)).to(be(false)) }
+    it { is_expected.to(be(false)) }
+
+    context 'when the record is the companyable' do
+      let(:record) { authorizable.companyable }
+
+      it { is_expected.to(be(true)) }
+    end
+
+    context 'when the record belongs to the companyable' do
+      let(:record) { Struct.new(:broker).new(authorizable.companyable) }
+
+      it { is_expected.to(be(true)) }
+    end
+
+    context 'when the record was created by the authorizable' do
+      let(:record) { Struct.new(:created_by).new(authorizable) }
+
+      it { is_expected.to(be(true)) }
+    end
+
+    context 'when the record belongs to the authorizable' do
+      let(:record) { Struct.new(:user).new(authorizable) }
+
+      it { is_expected.to(be(true)) }
+    end
   end
 
-  describe '#manage?' do
-    let(:authorizable) { build(:broker_user) }
+  describe '#party?' do
+    subject { policy.apply(:party?) }
 
-    it { expect(policy.apply(:manage?)).to(be(false)) }
-    it { expect(policy.apply(:edit?)).to(be(false)) }
-    it { expect(policy.resolve_rule(:edit?)).to(eq(:manage?)) }
-    it { expect(policy.resolve_rule(:new?)).to(eq(:create?)) }
+    let(:roles) { %i[dispatch] }
+
+    it { is_expected.to(be(false)) }
+
+    context 'when the record names the authorizable for a role' do
+      let(:record) { Struct.new(:dispatch).new(authorizable) }
+
+      it { is_expected.to(be(true)) }
+    end
+
+    context 'when the record lists the authorizable for a role' do
+      let(:record) { Struct.new(:dispatches).new([ authorizable ]) }
+
+      it { is_expected.to(be(true)) }
+    end
+
+    context 'when the role does not match' do
+      let(:record) { Struct.new(:sales_rep).new(authorizable) }
+
+      it { is_expected.to(be(false)) }
+    end
+  end
+
+  describe '#show?' do
+    let(:record) { Struct.new(:dispatch).new(authorizable) }
+    let(:roles) { %i[dispatch] }
+
+    it { expect(policy.apply(:show?)).to(be(true)) }
   end
 end
