@@ -1,4 +1,11 @@
 class Address < ApplicationRecord
+  class << self
+    def ransackable_associations(_auth_object = nil) = []
+    def ransackable_attributes(_auth_object = nil) = AddressPolicy::CUSTOMER_ATTRIBUTES.map(&:to_s)
+  end
+
+  include AuthorizedAttributable
+
   AIRPORT_WORDS = ['aircraft', 'avionic', 'hangar'].freeze
   MILITARY_POSTAL_CODES = YAML.load_file(Rails.root.join('config/postal_codes.yml')).fetch('MILITARY').map(&:to_s).freeze
   POSTAL_ATTRIBUTES = ['city', 'country_alpha2', 'region_iso31662', 'street', 'street2', 'zip_code'].freeze

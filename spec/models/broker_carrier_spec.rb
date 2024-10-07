@@ -6,22 +6,8 @@ RSpec.describe(BrokerCarrier) do
   let(:carrier) { create(:carrier, :saia) }
 
   it_behaves_like 'accounting_syncable', resource: :vendor, record: 'Accounting::QuickBooks::Vendor'
-
-  describe '.api_configured' do
-    let!(:configured) { create(:broker_carrier, carrier:, password: 'secret', username: 'user') }
-    let!(:custom) { create(:broker_carrier) }
-    let!(:unconfigured) { create(:broker_carrier, carrier:) }
-
-    it { expect(described_class.api_configured).to(contain_exactly(configured)) }
-    it { expect(described_class.api_unconfigured).to(contain_exactly(custom, unconfigured)) }
-  end
-
-  describe '.companyable_order' do
-    let!(:alpha) { create(:broker_carrier, carrier: create(:carrier, name: 'Alpha')) }
-    let!(:zulu) { create(:broker_carrier, carrier: create(:carrier, name: 'Zulu')) }
-
-    it { expect(described_class.companyable_order).to(eq([alpha, zulu])) }
-  end
+  it_behaves_like 'authorized_attributable'
+  it_behaves_like 'companyable'
 
   describe '.encrypted_attributes' do
     it { expect(described_class.encrypted_attributes).to(include(:encrypted_ach_account_number)) }

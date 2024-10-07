@@ -18,9 +18,12 @@ class Broker::Carriers::BrokerCarriersController < Broker::Carriers::BaseControl
   def edit = @broker_carrier.find_or_build_check_mailing_address
 
   def index
+    authorize!(BrokerCarrier, to: :index?)
+
     @q = @carrier.broker_carriers.includes(broker_customer: :customer).ransack(params[:q], auth_object: current_user)
     @q.sorts = 'broker_customer_customer_name asc' if @q.sorts.blank?
-    @pagy, @broker_carriers = pagy(@q.result)
+
+    respond_with_export(@q.result)
   end
 
   def new = @broker_carrier = @carrier.broker_carriers.new(check_mailing_address: Address.new)

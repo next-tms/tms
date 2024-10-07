@@ -1,12 +1,7 @@
 class ShipmentPolicy < ApplicationPolicy
   alias_rule :view_internal_notes?, to: :broker?
 
-  BROKER_ATTRIBUTES = %i[
-                        carrier_cost
-                        carrier_cost_cents
-                        carrier_cost_currency
-                        tracking_carrier_pro
-                      ]
+  BROKER_ATTRIBUTES = %i[broker_notes carrier_cost carrier_cost_cents carrier_cost_currency tracking_carrier_pro]
   CUSTOMER_ATTRIBUTES = %i[
                           bol_notes
                           created_at

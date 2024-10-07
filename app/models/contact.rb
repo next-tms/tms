@@ -13,6 +13,7 @@ class Contact < ApplicationRecord
     end
   end
 
+  include AuthorizedAttributable
   include HasCompanyable
 
   has_many :contact_roles, dependent: :destroy

@@ -10,6 +10,10 @@ RSpec.describe(ApplicationController) do
   let(:item) { create(:item, shipment:, updated_at: 2.days.ago) }
   let(:shipment) { create(:shipment, updated_at: 3.days.ago) }
 
+  describe '.authorization_targets' do
+    it { expect(described_class.authorization_targets).to(include(authorizable: :current_user, user: :current_user)) }
+  end
+
   describe '#last_modified_of' do
     subject(:last_modified) { controller.__send__(:last_modified_of, object) }
 

@@ -1,9 +1,11 @@
 require 'rails_helper'
 
 RSpec.describe(ReceivablePolicy) do
-  let(:authorizable) { create(:customer_user, companyable: receivable.shipment.broker_customer) }
-  let(:policy) { described_class.new(receivable, authorizable:) }
   let(:receivable) { create(:receivable) }
+  let(:policy) { described_class.new(receivable, authorizable:) }
+  let(:authorizable) { create(:customer_user, companyable: receivable.shipment.broker_customer) }
+
+  it_behaves_like 'authorized_attributable_policy'
 
   describe '#apply_scope' do
     subject { policy.apply_scope(Receivable.all, type: :active_record_relation) }

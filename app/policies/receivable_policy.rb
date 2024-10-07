@@ -1,4 +1,9 @@
 class ReceivablePolicy < ApplicationPolicy
+  include AuthorizedAttributablePolicy
+
+  BROKER_ATTRIBUTES = %i[authorized_at invoiced sent_at].freeze
+  CUSTOMER_ATTRIBUTES = %i[balance balance_cents due_by paid_at total total_cents].freeze
+
   def index? = accounts_receivable? || (customer? && authorizable.role?(:accounts_payable))
 
   def view?

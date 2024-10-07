@@ -480,33 +480,12 @@ en:
       carrier:
         one: Carrier
         other: Carriers
-      claim:
-        one: Claim
-        other: Claims
-      claim_item:
-        one: Claim Item
-        other: Claim Items
-      comment:
-        one: Comment
-        other: Comments
-      commission:
-        one: Commission
-        other: Commissions
+      carrier_area:
+        one: Lane
+        other: Lanes
       contact:
         one: Contact
         other: Contacts
-      contact_role:
-        one: Role
-        other: Roles
-      customer:
-        one: Customer
-        other: Customers
-      document_preference:
-        one: Document Preference
-        other: Document Preferences
-      item:
-        one: Item
-        other: Items
       overlength_rule:
         one: Overlength Rule
         other: Overlength Rules

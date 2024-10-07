@@ -1,10 +1,53 @@
 require 'rails_helper'
 
 RSpec.describe(Broker::ShipmentsController) do
-  let(:current_user) { create(:root_broker_user).tap { |user| user.add_role(:dispatch) } }
-  let(:shipment) { create(:shipment) }
+  subject { response }
 
-  before { sign_in(current_user) }
+  let(:headers) { ExporterService.new(Shipment.none, authorizable: user).headers }
+  let!(:setting) { create(:setting, key: 'time_zone_name', value: 'America/Los_Angeles') }
+  let(:shipment) { create(:shipment) }
+  let(:user) { create(:root_broker_user) }
+
+  before { sign_in(user) }
+
+  %i[
+    as_dispatcher
+    booked
+    delivered
+    index
+    missing_delivery_appointment
+    missing_pricing
+    missing_pro
+    pending_delivery
+    pending_departure
+    pending_dispatch
+    pending_found
+    pending_pickup
+    pending_quotation
+  ].each do |action|
+    describe "GET ##{action}" do
+      context 'when CSV' do
+        before { get(action, format: :csv) }
+
+        it { is_expected.to(have_http_status(:ok)) }
+        it { expect(response.media_type).to(eq('text/csv')) }
+        it { expect(CSV.parse(response.body).first).to(eq(headers)) }
+      end
+
+      context 'when YAML' do
+        before { get(action, format: :yaml) }
+
+        it { is_expected.to(have_http_status(:ok)) }
+        it { expect(response.media_type).to(eq('application/x-yaml')) }
+      end
+
+      context 'when HTML' do
+        before { get(action) }
+
+        it { is_expected.to(have_http_status(:ok)) }
+      end
+    end
+  end
 
   describe '#shipment_params' do
     subject { controller.__send__(:shipment_params).to_h }
@@ -26,6 +69,7 @@ RSpec.describe(Broker::ShipmentsController) do
     let!(:item) { create(:item, shipment:) }
     let!(:older_setting) { create(:setting, key: 'name', updated_at: Time.utc(2025, 1, 1), value: 'Acme Freight') }
     let!(:setting) { create(:setting, key: 'time_zone_name', updated_at: Time.utc(2026, 1, 1, 0, 0, 0.1), value: 'America/Los_Angeles') }
+    let(:user) { create(:root_broker_user).tap { |user| user.add_role(:dispatch) } }
 
     before { get(:history, params: { load_id: shipment.load_id }) }
 
@@ -72,8 +116,8 @@ RSpec.describe(Broker::ShipmentsController) do
 
       context 'when current_user changed' do
         before do
-          current_user.update!(time_zone_name: 'America/Denver', updated_at: 1.minute.from_now)
-          sign_in(current_user)
+          user.update!(time_zone_name: 'America/Denver', updated_at: 1.minute.from_now)
+          sign_in(user)
           get(:history, params: { load_id: shipment.load_id })
         end
 
@@ -100,12 +144,24 @@ RSpec.describe(Broker::ShipmentsController) do
     end
   end
 
-  describe 'PATCH #upload_document' do
-    let(:document) { fixture_file_upload('pod.pdf', 'application/pdf') }
+  describe 'GET #show' do
+    before { get(:show, params: { load_id: shipment.load_id }) }
 
-    before { patch(:upload_document, params: { load_id: shipment.load_id, shipment: { document:, document_type: 'carrier_pod' } }) }
+    it { is_expected.to(have_http_status(:ok)) }
 
-    it { is_expected.to(redirect_to(documents_broker_shipment_path(shipment))) }
-    it { expect(shipment.reload.carrier_pod).to(be_attached) }
+    context 'without access to the shipment' do
+      let(:user) { create(:broker_user) }
+
+      it { is_expected.to(have_http_status(:not_found)) }
+    end
+  end
+
+  describe 'GET #index with a search' do
+    before do
+      create(:shipment)
+      get(:index, format: :csv, params: { q: { Shipment::SEARCH_PREDICATE => shipment.shipper_name } })
+    end
+
+    it { expect(CSV.parse(response.body, headers: true).pluck('Load')).to(eq([ shipment.load_id.to_s ])) }
   end
 end

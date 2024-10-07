@@ -1,10 +1,12 @@
 class ApplicationController < ActionController::Base
   include ConditionalRequests
+  include ExportableController
   include Localization
   include Pagy::Method
 
   authorize :authorizable, through: :current_user
 
+  before_action :add_api_catalog_link_header
   before_action :add_floc_opt_out_header
   before_action :configure_permitted_parameters, if: :devise_controller?
   before_action :enforce_operator_notice
