@@ -314,6 +314,8 @@ class Shipment < ApplicationRecord
   def missing_delivery_eta_on? = delivery_eta_on.blank?
   def total_accessorial_charge = shipment_accessorials.sum_charges
   def total_accessorial_cost = shipment_accessorials.sum_costs
+  def total_broker_accessorial_charge = shipment_broker_accessorials.filter_map(&:charge).sum(Money.new(0, carrier_charge_currency))
+  def total_broker_accessorial_cost = shipment_broker_accessorials.filter_map(&:cost).sum(Money.new(0, carrier_cost_currency))
   def profit = total_charges - total_cost
   def margin = ("#{((1 - (total_cost / total_charges)) * 100).round(1)}%" unless total_charges.zero?)
   def delivered? = delivered_at.present?

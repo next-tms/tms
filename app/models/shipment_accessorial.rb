@@ -1,9 +1,12 @@
 class ShipmentAccessorial < ApplicationRecord
   attr_accessor :suggested
 
-  before_create :calculate_default_charge
+  after_initialize :calculate_default_charge, if: -> { new_record? && accessorial && charge.nil? }
+
+  before_validation :calculate_default_charge, if: :accessorial, on: :create
 
   belongs_to :accessorial
+  belongs_to :shipment
 
   monetize :cost_cents, allow_nil: true
   monetize :charge_cents, allow_nil: true
@@ -17,7 +20,7 @@ class ShipmentAccessorial < ApplicationRecord
   private
 
   def calculate_default_charge
-    cost = self.cost || Money.zero
+    self.cost = Money.new(0, accessorial.upcharge_currency) if cost.blank? || cost.zero?
     charge = cost
     if accessorial.upcharge_percent.present? && accessorial.upcharge_percent.positive?
       charge += (cost * (0.01 * accessorial.upcharge_percent))

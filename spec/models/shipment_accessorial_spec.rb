@@ -3,6 +3,16 @@ require 'rails_helper'
 RSpec.describe(ShipmentAccessorial) do
   let(:shipment_accessorial) { described_class.new }
 
+  describe 'relationships' do
+    it { is_expected.to(belong_to(:accessorial)) }
+    it { is_expected.to(belong_to(:shipment)) }
+  end
+
+  describe 'validations' do
+    it { is_expected.not_to(be_valid) }
+    it { expect { shipment_accessorial.valid? }.not_to(raise_error) }
+  end
+
   describe '#accessorial_key' do
     let(:accessorial) { build(:accessorial, transponder_code: 'liftgate_delivery') }
 
@@ -37,6 +47,38 @@ RSpec.describe(ShipmentAccessorial) do
       before { shipment_accessorial.accessorial_key = 'unknown' }
 
       it { expect(shipment_accessorial.accessorial).to(be_nil) }
+    end
+  end
+
+  describe '#charge' do
+    subject { create(:shipment_accessorial, accessorial:, cost:).charge }
+
+    let(:accessorial) { create(:accessorial, upcharge_cents: 250, upcharge_currency: currency, upcharge_percent: 10) }
+    let(:cost) { nil }
+    let(:currency) { Faker::Currency.code }
+
+    it { is_expected.to(eq(Money.new(250, currency))) }
+
+    context 'with a cost' do
+      let(:cost) { Money.new(1_000, currency) }
+
+      it { is_expected.to(eq(Money.new(1_350, currency))) }
+    end
+  end
+
+  describe '#cost' do
+    subject { create(:shipment_accessorial, accessorial:, cost:).cost }
+
+    let(:accessorial) { create(:accessorial, upcharge_currency: currency) }
+    let(:cost) { nil }
+    let(:currency) { Faker::Currency.code }
+
+    it { is_expected.to(eq(Money.new(0, currency))) }
+
+    context 'with a cost' do
+      let(:cost) { Money.new(1_000, currency) }
+
+      it { is_expected.to(eq(cost)) }
     end
   end
 

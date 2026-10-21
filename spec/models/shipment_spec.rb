@@ -922,25 +922,34 @@ RSpec.describe(Shipment) do
     end
   end
 
-  describe '#total_accessorial_charge' do
-    let(:shipment) { build(:shipment) }
+  describe '#total_broker_accessorial_charge' do
+    subject { shipment.total_broker_accessorial_charge }
 
-    it { expect(shipment.total_accessorial_charge).to(eq(Money.zero)) }
+    let(:shipment) { create(:shipment, :with_broker_accessorials) }
 
-    context 'with accessorials' do
-      before do
-        shipment.shipment_accessorials.build(accessorial: build(:accessorial), charge: 10, cost: 4)
-        shipment.shipment_accessorials.build(accessorial: build(:accessorial), charge: 5, cost: 2)
-        shipment.shipment_accessorials.build(accessorial: build(:accessorial), charge: nil, cost: nil)
-      end
+    it { is_expected.to(eq(Money.new(1))) }
 
-      it { expect(shipment.total_accessorial_charge).to(eq(Money.from_amount(15))) }
-      it { expect(shipment.total_accessorial_cost).to(eq(Money.from_amount(6))) }
+    context 'without broker accessorials' do
+      let(:shipment) { create(:shipment) }
+
+      it { is_expected.to(eq(Money.new(0))) }
     end
   end
 
-  describe '#total_accessorial_cost' do
-    it { expect(build(:shipment).total_accessorial_cost).to(eq(Money.zero)) }
+  describe '#total_broker_accessorial_cost' do
+    subject { shipment.total_broker_accessorial_cost }
+
+    let(:shipment) { create(:shipment, :with_broker_accessorials) }
+
+    it { is_expected.to(eq(Money.new(0))) }
+  end
+
+  describe '#total_charges' do
+    subject { shipment.total_charges }
+
+    let(:shipment) { create(:shipment, :with_broker_accessorials, carrier_charge_cents: 1_000) }
+
+    it { is_expected.to(eq(Money.new(1_001))) }
   end
 
   describe '#total_cubic_ft' do
