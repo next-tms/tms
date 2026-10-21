@@ -1,17 +1,11 @@
 module AuthorizedAttributablePolicy
-  def self.included(base)
-    base.class_eval do
-      self::BROKER_ATTRIBUTES.each do |attribute|
-        define_method("#{attribute}_attribute?") do
-          broker?
-        end
-      end
+  BROKER_METHODS = [].freeze
+  CUSTOMER_METHODS = [].freeze
 
-      self::CUSTOMER_ATTRIBUTES.each do |attribute|
-        define_method("#{attribute}_attribute?") do
-          customer? || broker?
-        end
-      end
-    end
+  def view_attribute?(attribute)
+    attribute = attribute.to_sym
+    return broker? || customer? if (self.class::CUSTOMER_ATTRIBUTES + self.class::CUSTOMER_METHODS).include?(attribute)
+
+    broker? && (self.class::BROKER_ATTRIBUTES + self.class::BROKER_METHODS).include?(attribute)
   end
 end
