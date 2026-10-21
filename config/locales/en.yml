@@ -202,50 +202,31 @@ en:
         refrigerated: Refrigerated
         shipment: Load
         w: Width
-        weight: Weight
-      overlength_rule:
+      pricing_rule:
+        carrier_area_id: Lane
+      region:
+        iso_3166_2: ISO 3166-2
+      shipment:
+        accessorial_list: Accessorials
+        average_density: Average Density
+        bol: "BOL #"
+        broker_bol: Bill of Lading
         broker_carrier: Carrier
-        cost: Cost
-        max_length: Maximum length
-        min_length: Minimum length
-      packaging:
-        name: Name
-      payment:
-        approved_at: Approved
-        approved_by: Approved by
-        bank: Bank
-        bank_id: Bank
-        broker_carrier: Carrier
-        broker_carrier_id: Carrier
-        created_by: Created by
-        due_on: Due
-        legacy_csv: CSV
-        method_reference: Reference
-        paid: Paid
-        paid_on: Paid on
-        payment_method: Payment method
-        payment_method_id: Payment method
-      payment_method:
-        name: Name
-      payment_transaction:
-        additional_charge: Additional charge
-        balance: Balance
-        broker_carrier: Carrier
-        broker_carrier_id: Carrier
-        created_by: Created by
-        csv: CSV
-        due_on: Due on
-        invoice: Invoice
-        notes: Remark
-        paid: Paid
-        payment: Payment
-        pro: "PRO #"
-        shipment: Load
-        shipment_load_id: Load
-      pickup:
-        confirmed_at: Confirmed
-        dispatcher: Dispatcher
+        broker_dispatch_sheet: Dispatch Sheet
+        broker_quote: Quote
+        calculated_freight_class_list: Calculated Freight Class(es)
+        carrier_bol: Scanned Bill of Lading
+        carrier_name: Carrier
+        carrier_pod: Proof of Delivery
+        customer_reference: "PO #"
+        delivery_date: Delivery Date
+        freight_class_list: Freight Class(es)
+        item_description_list: Item Descriptions
+        item_summaries: Items
+        loose_pieces_count: Loose Pieces Count
+        palletized_count: Palletized/Crated Count
         pickup_confirmation: "PU #"
+        pickup_date: Pickup Date
         pro: "PRO #"
         rate: Rate
         requested_at: Requested
@@ -359,62 +340,14 @@ en:
         promised_delivery_by: Promised delivery
         public_notes: Public notes
         quote_id: "Quote #"
-        quote_only: Quote only
-        quoted_delivery_by: Quoted ETA
-        receiver_address: Receiver
-        receiver_contact_email: Receiver email
-        receiver_contact_name: Receiver contact
-        receiver_contact_phone: Receiver phone
-        shipper_address: Shipper
-        shipper_contact_email: Shipper email
-        shipper_contact_name: Shipper contact
-        shipper_contact_phone: Shipper phone
+        receiver_state: Destination State
         shipper_reference: "SO #"
-        status: Status
+        shipper_state: Origin State
         total_charges: Charge
         total_charges_cents: Charge
-        total_cost: Carrier cost
-        total_cost_cents: Carrier cost
-        tracking_carrier: Tracking carrier
-        tracking_carrier_id: Tracking carrier
-        tracking_carrier_pickup_confirmation: "Tracking carrier PU #"
-        tracking_carrier_pro: "Tracking carrier PRO #"
-        truckload: Truckload
-        updated_by: Updated by
-        value: Declared value
-      shipment_accessorial:
-        accessorial: Accessorial
-        accessorial_id: Accessorial
-        accessorial_key: Accessorial
-        charge: Charge
-        cost: Cost
-      subscription:
-        contact: Contact
-      terminal:
-        address: Address
-        carrier: Carrier
-        phone: Phone
-      tracking_event:
-        address: Address
-        at: Time
-        city: City
-        country_alpha2: Country
-        event: Event
-        event_id: Event
-        public: Public
-        region_iso31662: State or province
-        shipment: Load
-        terminal: Terminal
-        time_zone_name: Time zone
-        user: User
-      upcharge_rule:
-        broker_customer: Customer
-        max: Maximum
-        min: Minimum
-        packaging: Packaging
-        packaging_id: Packaging
-        upcharge: Upcharge
-        upcharge_percentage: Upcharge percentage
+        total_cost: Carrier Cost
+        total_cost_cents: Carrier Cost
+        total_item_weight: Total Weight (lbs)
       user:
         companyable_sgid: Company
         contact: Contact

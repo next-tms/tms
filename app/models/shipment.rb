@@ -29,6 +29,7 @@ class Shipment < ApplicationRecord
   include Documentable
   include Problematic
 
+  include Shipment::Exportable
   include Shipment::Fingerprintable
   include Shipment::HasPaymentTransactions
   include Shipment::HasReceivables
