@@ -7,7 +7,30 @@ RSpec.describe(BrokerCarrier) do
 
   it_behaves_like 'accounting_syncable', resource: :vendor, record: 'Accounting::QuickBooks::Vendor'
   it_behaves_like 'authorized_attributable'
-  it_behaves_like 'companyable'
+
+  describe '.api_configured' do
+    let!(:configured) { create(:broker_carrier, carrier:, password: 'secret', username: 'user') }
+    let!(:custom) { create(:broker_carrier) }
+    let!(:unconfigured) { create(:broker_carrier, carrier:) }
+
+    it { expect(described_class.api_configured).to(contain_exactly(configured)) }
+    it { expect(described_class.api_unconfigured).to(contain_exactly(custom, unconfigured)) }
+  end
+
+  describe '.companyable_order' do
+    let!(:alpha) { create(:broker_carrier, carrier: create(:carrier, name: 'Alpha')) }
+    let!(:zulu) { create(:broker_carrier, carrier: create(:carrier, name: 'Zulu')) }
+
+    it { expect(described_class.companyable_order).to(eq([alpha, zulu])) }
+  end
+
+  describe '.authorized_attributes' do
+    it do
+      expect(described_class.authorized_attributes(create(:broker_user))).to(include('account', 'name', 'quote_padding', 'shipments_count'))
+    end
+
+    it { expect(described_class.authorized_attributes(create(:customer_user))).to(eq(['name'])) }
+  end
 
   describe '.encrypted_attributes' do
     it { expect(described_class.encrypted_attributes).to(include(:encrypted_ach_account_number)) }
@@ -22,6 +45,7 @@ RSpec.describe(BrokerCarrier) do
 
   describe '.ransackable_attributes' do
     it { expect(described_class.ransackable_attributes).to(include('broker_customer_id', 'carrier_id')) }
+    it { expect(described_class.ransackable_attributes(create(:broker_user))).to(include('account', 'shipments_count')) }
   end
 
   describe '#ach?' do

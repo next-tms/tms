@@ -1,21 +1,26 @@
 class BrokerCarrier < ApplicationRecord
   class << self
-    def companyable_order
-      joins(:carrier).order('carriers.name')
-    end
-
-    def ransackable_associations(auth_object = nil) = [ 'broker_customer', 'carrier' ]
-    def ransackable_broker_attributes(auth_object = nil) = [ 'name', 'shipments_count' ]
-    def ransackable_customer_attributes(auth_object = nil) = [ 'name', 'shipments_count' ]
+    def companyable_order = joins(:carrier).merge(Carrier.order(:name))
+    def method_preloads = { name: [:carrier, { broker_customer: :customer }] }
+    def ransackable_associations(auth_object = nil) = ['broker_customer', 'carrier'] - private_associations(auth_object)
   end
 
   include AccountingSyncable
   include AuthorizedAttributable
-  include Companyable
+
+  CREDENTIAL_TYPE_COLUMNS = {
+    api: %i[username password],
+    api_key: %i[encrypted_api_key],
+    website: %i[website_username website_password]
+  }.freeze
 
   accounting_syncs :vendor, match: -> { { name: carrier.name } }
 
   audited
+
+  belongs_to :broker_customer, optional: true
+  belongs_to :carrier
+  belongs_to :check_mailing_address, class_name: 'Address', optional: true
 
   delegate :acts_as_broker?, :pickup_number_is_tracking_number?, :scac, to: :carrier
 
@@ -24,20 +29,16 @@ class BrokerCarrier < ApplicationRecord
   encrypts :encrypted_ach_routing_number
   encrypts :encrypted_api_key
 
-  belongs_to :broker_customer, optional: true
-  belongs_to :carrier
-  belongs_to :check_mailing_address, class_name: 'Address', optional: true
-
-  has_many :overlength_rules
-  has_many :payment_transactions
-  has_many :payments
-  has_many :preferred_by_broker_customers, class_name: 'PreferredBrokerCarrier'
-  has_many :pricing_rules
-  has_many :rates
-  has_many :shipments
+  has_many :overlength_rules, dependent: :destroy
+  has_many :payments, dependent: :restrict_with_error
+  has_many :payment_transactions, dependent: :restrict_with_error
+  has_many :preferred_by_broker_customers, class_name: 'PreferredBrokerCarrier', dependent: :destroy
+  has_many :pricing_rules, dependent: :destroy
+  has_many :rates, dependent: :restrict_with_error
+  has_many :shipments, dependent: :restrict_with_error
+  has_many :terminals, through: :carrier
 
   has_many :pickups, through: :rates
-  has_many :terminals, through: :carrier
 
   monetize :quote_padding_cents
 
@@ -59,9 +60,12 @@ class BrokerCarrier < ApplicationRecord
   def broker_customer_specific_name = broker_customer.blank? ? carrier.name : "#{carrier.name} - #{broker_customer.customer.name}"
   alias name broker_customer_specific_name
 
-  def api_configured?
-    carrier.broker_carrier_credential_columns.any? &&
-    carrier.broker_carrier_credential_columns.map { |column| public_send(column) }.all?(&:present?)
+  def credential_columns = CREDENTIAL_TYPE_COLUMNS.values_at(*carrier.required_credential_types).compact.flatten
+  def find_or_build_check_mailing_address = self.check_mailing_address ||= imported_check_mailing_address || Address.new
+
+  def imported_check_mailing_address
+    accounting_vendor&.billing_address&.to_address(Setting.mailing_address!.country_alpha2) ||
+      carrier.transponder_check_mailing_addresses&.first&.to_address
   end
 
   def payable_check_mailing_address = check_mailing_address || imported_check_mailing_address
