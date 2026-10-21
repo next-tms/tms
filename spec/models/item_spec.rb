@@ -103,6 +103,28 @@ RSpec.describe(Item) do
     end
   end
 
+  describe '#summary' do
+    subject { item.summary }
+
+    let(:h) { 40 }
+    let(:item) { build(:item, declared_freight_class: 70, desc: 'Candy Canes', h:, l: 48, packaging:, quantity: 2, w: 40) }
+    let(:packaging) { build(:packaging, name: 'pallet') }
+
+    it { is_expected.to(eq('2 pallet Candy Canes 48x40x40 Class 70')) }
+
+    context 'when a dimension is missing' do
+      let(:h) { nil }
+
+      it { is_expected.to(eq('2 pallet Candy Canes <Unspecified Dimensions> Class 70')) }
+    end
+
+    context 'when packaging is missing' do
+      let(:packaging) { nil }
+
+      it { is_expected.to(eq('2 Candy Canes 48x40x40 Class 70')) }
+    end
+  end
+
   describe 'validations' do
     it { is_expected.to(allow_values(nil, '', '12345', '1234-5').for(:nmfc)) }
     it { is_expected.not_to(allow_value('123').for(:nmfc).with_message('is not in the correct format')) }
