@@ -13,7 +13,7 @@
               <% if @q.present? %>
                 <th class="text-nowrap"> <%= sort_link @q, table_data[:column_name], table_data[:display_name] %></th>
               <% else %>
-                <th> <%= table_data[:display_name] %> </th>
+                <th class="text-nowrap"><%= table_data[:display_name] %></th>
               <% end %>
             <% end %>
           </tr>
@@ -32,8 +32,6 @@
                   <td>
                     <%= humanized_money_with_symbol shipment.send(table_data[:column_name]), no_cents_if_whole: false %>
                   </td>
-                <% elsif table_data[:enum] %>
-                  <td class="text-nowrap"><%= enum_l(shipment, table_data[:column_name]) %></td>
                 <% elsif table_data[:link] %>
                   <td>
                     <%= link_to shipment.send(table_data[:column_name]),

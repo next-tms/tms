@@ -1,4 +1,6 @@
 class Report::Preset
+  include Report::Runnable
+
   DEFINITIONS = {
     'customer-report' => {
       description: 'Delivered shipments with references, lanes, dates, items, and price.',
@@ -28,7 +30,7 @@ class Report::Preset
         'accessorial_list' => 'Accessorials',
         'status' => 'Status'
       },
-      filters: { 'status_in' => [ 'delivered' ] },
+      filters: { 'status_in' => ['delivered'] },
       name: 'Customer Report'
     },
     'freight-report' => {
@@ -51,11 +53,10 @@ class Report::Preset
     }
   }.freeze
 
-  include Report::Runnable
-
   class << self
     def all = DEFINITIONS.keys.map { |key| new(key) }
     def find(key) = (new(key) if DEFINITIONS.key?(key))
+    delegate :model_name, to: :Report
     def policy_class = ReportPolicy
   end
 
@@ -72,11 +73,14 @@ class Report::Preset
   def filters = definition[:filters]
   def from_days_ago = nil
   def headers = definition[:headers]
+  delegate :model_name, to: :class
   def name = definition[:name]
+  def persisted? = true
   def preset? = true
   def record_type = 'Shipment'
-  def to_days_ago = nil
 
+  def to_days_ago = nil
+  def to_model = self
   def to_param = key
 
   private

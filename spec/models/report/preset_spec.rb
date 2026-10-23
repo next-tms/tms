@@ -4,7 +4,7 @@ RSpec.describe(Report::Preset) do
   subject(:preset) { described_class.find('freight-report') }
 
   describe '.all' do
-    it { expect(described_class.all.map(&:key)).to(eq([ 'customer-report', 'freight-report' ])) }
+    it { expect(described_class.all.map(&:key)).to(eq(['customer-report', 'freight-report'])) }
   end
 
   describe '.find' do
@@ -86,12 +86,12 @@ RSpec.describe(Report::Preset) do
   describe '#default_date_range' do
     let(:today) { Date.new(2026, 10, 29) }
 
-    it { expect(preset.default_date_range(today)).to(eq([ Date.new(2026, 10, 1), today ])) }
+    it { expect(preset.default_date_range(today)).to(eq([Date.new(2026, 10, 1), today])) }
   end
 
   describe '#filters' do
     it { expect(preset.filters).to(eq({})) }
-    it { expect(described_class.find('customer-report').filters).to(eq({ 'status_in' => [ 'delivered' ] })) }
+    it { expect(described_class.find('customer-report').filters).to(eq({ 'status_in' => ['delivered'] })) }
   end
 
   describe '#headers' do
@@ -110,7 +110,29 @@ RSpec.describe(Report::Preset) do
     it { expect(preset.record_type).to(eq('Shipment')) }
   end
 
+  describe '.model_name' do
+    it { expect(described_class.model_name).to(eq(Report.model_name)) }
+  end
+
+  describe '#model_name' do
+    it { expect(preset.model_name).to(eq(Report.model_name)) }
+  end
+
+  describe '#persisted?' do
+    it { expect(preset.persisted?).to(be(true)) }
+  end
+
+  describe '#to_model' do
+    it { expect(preset.to_model).to(be(preset)) }
+  end
+
   describe '#to_param' do
     it { expect(preset.to_param).to(eq('freight-report')) }
+  end
+
+  describe 'polymorphic routes' do
+    include Rails.application.routes.url_helpers
+
+    it { expect(polymorphic_path([:broker, preset])).to(eq('/broker/reports/freight-report')) }
   end
 end
