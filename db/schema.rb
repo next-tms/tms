@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_27_182551) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_28_155039) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_stat_statements"
@@ -693,13 +693,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_182551) do
   end
 
   create_table "reports", force: :cascade do |t|
-    t.jsonb "columns", default: [], null: false
-    t.datetime "created_at", null: false
     t.integer "created_by_id", null: false
+    t.jsonb "columns", default: [], null: false
     t.string "date_attribute"
     t.jsonb "filters", default: {}, null: false
+    t.integer "from_days_ago"
     t.string "name", null: false
     t.string "record_type", null: false
+    t.integer "to_days_ago"
+    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["created_by_id"], name: "index_reports_on_created_by_id"
     t.index ["name"], name: "index_reports_on_name", unique: true
