@@ -4,8 +4,8 @@ RSpec.describe(ExportableController) do
   subject { response }
 
   controller(ApplicationController) do
-    def index = respond_with_export(BrokerCarrier.where(broker: current_user.broker))
-    def new = respond_with_export(Shipment.where(broker: current_user.broker), filters: { active: true, pending_pickup: true })
+    def index = respond_with_export(BrokerCarrier.all)
+    def new = respond_with_export(Shipment.all, filters: { active: true, pending_pickup: true })
     def show = head(:ok)
 
     private
@@ -13,7 +13,7 @@ RSpec.describe(ExportableController) do
     def default_render = head(:no_content)
   end
 
-  let(:broker_carrier) { create(:broker_carrier, broker: user.broker) }
+  let(:broker_carrier) { create(:broker_carrier) }
   let(:plural_model_name) { BrokerCarrier.model_name.human(count: :other) }
   let(:user) { create(:root_broker_user) }
 
@@ -54,14 +54,14 @@ RSpec.describe(ExportableController) do
     let(:csv) { CSV.parse(response.body) }
 
     context 'with columns' do
-      let(:params) { { columns: %w[name password] } }
+      let(:params) { { columns: ['name', 'password'] } }
 
-      it { expect(csv.first).to(eq([ BrokerCarrier.human_attribute_name(:name) ])) }
-      it { expect(csv.second).to(eq([ broker_carrier.name ])) }
+      it { expect(csv.first).to(eq([BrokerCarrier.human_attribute_name(:name)])) }
+      it { expect(csv.second).to(eq([broker_carrier.name])) }
     end
 
     context 'with an empty column selection' do
-      let(:params) { { columns: [ '' ] } }
+      let(:params) { { columns: [''] } }
 
       it { expect(csv.first).to(be_blank) }
     end
@@ -92,7 +92,7 @@ RSpec.describe(ExportableController) do
       it { expect(response.body).to(include(broker_carrier.name)) }
       it { expect(response.headers['Content-Disposition']).to(match(/filename="#{plural_model_name} .+\.csv"/)) }
       it { expect(response.headers['ETag']).to(be_present) }
-      it { expect(response.headers['Last-Modified']).to(be_nil) }
+      it { expect(response.headers['Last-Modified']).to(be_present) }
       it { expect(response.media_type).to(eq('text/csv')) }
     end
 
@@ -100,9 +100,9 @@ RSpec.describe(ExportableController) do
       let(:format) { :html }
 
       it { is_expected.to(have_http_status(:no_content)) }
-      it { expect(assigns(:anonymous)).to(eq([ broker_carrier ])) }
+      it { expect(assigns(:anonymous)).to(eq([broker_carrier])) }
       it { expect(assigns(:pagy).count).to(eq(1)) }
-      it { expect(response.headers['Last-Modified']).to(be_nil) }
+      it { expect(response.headers['Last-Modified']).to(be_present) }
     end
 
     context 'when YAML' do

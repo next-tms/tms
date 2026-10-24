@@ -1,9 +1,7 @@
 class ShipmentAccessorial < ApplicationRecord
   attr_accessor :suggested
 
-  after_initialize :calculate_default_charge, if: -> { new_record? && accessorial && charge.nil? }
-
-  before_validation :calculate_default_charge, if: :accessorial, on: :create
+  before_validation :calculate_default_charge, if: -> { new_record? && accessorial && charge.zero? }
 
   belongs_to :accessorial
   belongs_to :shipment

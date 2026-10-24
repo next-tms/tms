@@ -1,78 +1,138 @@
 require 'rails_helper'
 
 RSpec.describe(BrokerCarrierPolicy) do
-  let(:policy) { described_class.new(record, authorizable:) }
-  let(:record) { build(:broker_carrier) }
-  let(:contact_roles) { [] }
-  let(:authorizable) { nil }
-
-  before { contact_roles.each { |role| create(:contact_role, contact: authorizable.contact, role:) } }
+  let(:policy) { described_class.new(broker_carrier, authorizable:) }
+  let!(:other_broker_carrier) { create(:broker_carrier) }
+  let(:broker_carrier) { create(:broker_carrier) }
 
   it_behaves_like 'authorized_attributable_policy'
 
-  shared_examples_for 'manage access' do
-    describe '#manage?' do
-      subject { policy.apply(:manage?) }
+  describe '.lookup_alias' do
+    it { expect(described_class.lookup_alias(:index?)).to(eq(:broker?)) }
+    it { expect(described_class.lookup_alias(:view_internal_notes?)).to(eq(:broker?)) }
+    it { expect(described_class.lookup_alias(:view_markup?)).to(eq(:broker?)) }
+  end
 
-      it { is_expected.to(be(true)) }
+  describe '#apply_scope' do
+    subject { policy.apply_scope(BrokerCarrier.where(id: [broker_carrier.id, other_broker_carrier.id]), type: :active_record_relation) }
+
+    context 'when authorizable.broker?' do
+      let(:authorizable) { build(:broker_user) }
+
+      it { is_expected.to(contain_exactly(broker_carrier, other_broker_carrier)) }
+    end
+
+    context 'when authorizable.carrier?' do
+      let(:authorizable) { build(:carrier_user, companyable: broker_carrier.carrier) }
+
+      it { is_expected.to(contain_exactly(broker_carrier)) }
+    end
+
+    context 'when authorizable.customer?' do
+      let(:authorizable) { build(:customer_user) }
+
+      it { is_expected.to(be_empty) }
     end
   end
 
-  shared_examples_for 'non-manage access' do
-    describe '#manage?' do
-      subject { policy.apply(:manage?) }
+  describe '#index?' do
+    subject { policy.apply(:index?) }
+
+    context 'when authorizable.broker?' do
+      let(:authorizable) { build(:broker_user) }
+
+      it { is_expected.to(be(true)) }
+    end
+
+    context 'when authorizable.customer?' do
+      let(:authorizable) { build(:customer_user) }
 
       it { is_expected.to(be(false)) }
     end
   end
 
-  shared_examples_for 'view access' do
-    describe '#view?' do
-      subject { policy.apply(:view?) }
+  describe '#manage?' do
+    subject { policy.apply(:manage?) }
 
-      it { is_expected.to(be(true)) }
-    end
-  end
+    let(:authorizable) { create(:broker_user) }
+    let(:contact_roles) { [] }
 
-  context 'when broker?' do
-    let(:authorizable) { create(:user, companyable: record.broker) }
+    before { contact_roles.each { |role| create(:contact_role, contact: authorizable.contact, role:) } }
 
-    it_behaves_like 'non-manage access'
-    it_behaves_like 'view access'
+    it { is_expected.to(be(false)) }
 
     context 'when any_role?(:accounts_payable)' do
       let(:contact_roles) { %i[accounts_payable] }
 
-      it_behaves_like 'manage access'
-      it_behaves_like 'view access'
+      it { is_expected.to(be(true)) }
     end
 
     context 'when any_role?(:carrier_relations)' do
       let(:contact_roles) { %i[carrier_relations] }
 
-      it_behaves_like 'manage access'
-      it_behaves_like 'view access'
+      it { is_expected.to(be(true)) }
     end
 
     context 'when any_role?(:dispatch)' do
       let(:contact_roles) { %i[dispatch] }
 
-      it_behaves_like 'non-manage access'
-      it_behaves_like 'view access'
+      it { is_expected.to(be(false)) }
     end
 
     context 'when any_role?(:root)' do
       let(:contact_roles) { %i[root] }
 
-      it_behaves_like 'manage access'
-      it_behaves_like 'view access'
+      it { is_expected.to(be(true)) }
+    end
+
+    context 'when authorizable.customer?' do
+      let(:authorizable) { create(:customer_user) }
+
+      it { is_expected.to(be(false)) }
     end
   end
 
-  context 'when customer?' do
-    let(:authorizable) { create(:customer_user) }
+  describe '#view?' do
+    subject { policy.apply(:view?) }
 
-    it_behaves_like 'non-manage access'
-    it_behaves_like 'view access'
+    context 'when authorizable.broker?' do
+      let(:authorizable) { build(:broker_user) }
+
+      it { is_expected.to(be(true)) }
+    end
+
+    context 'when authorizable.carrier? for another carrier' do
+      let(:authorizable) { build(:carrier_user, companyable: other_broker_carrier.carrier) }
+
+      it { is_expected.to(be(false)) }
+    end
+
+    context 'when authorizable.carrier? for the broker carrier' do
+      let(:authorizable) { build(:user, companyable: broker_carrier.carrier) }
+
+      it { is_expected.to(be(true)) }
+    end
+
+    context 'when authorizable.customer?' do
+      let(:authorizable) { build(:customer_user) }
+
+      it { is_expected.to(be(true)) }
+    end
+  end
+
+  describe '#view_markup?' do
+    subject { policy.apply(:view_markup?) }
+
+    context 'when authorizable.broker?' do
+      let(:authorizable) { build(:broker_user) }
+
+      it { is_expected.to(be(true)) }
+    end
+
+    context 'when authorizable.carrier? for the broker carrier' do
+      let(:authorizable) { build(:user, companyable: broker_carrier.carrier) }
+
+      it { is_expected.to(be(false)) }
+    end
   end
 end

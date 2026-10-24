@@ -1,5 +1,5 @@
 class BrokerCustomerPolicy < ApplicationPolicy
-  alias_rule :view_internal_notes?, :view_markup?, to: :broker?
+  alias_rule :index?, :view_internal_notes?, :view_markup?, to: :broker?
 
   include AuthorizedAttributablePolicy
 
@@ -24,13 +24,12 @@ class BrokerCustomerPolicy < ApplicationPolicy
     requires_shipment_shipper_reference_on_receivables
   ].freeze
 
+  def view? = broker? || (customer? && record == companyable)
+
   relation_scope do |relation|
     next relation if broker?
     next relation.where(id: companyable) if customer?
 
     relation.none
   end
-
-  def index? = broker?
-  def view? = broker? || (customer? && record == companyable)
 end

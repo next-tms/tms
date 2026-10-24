@@ -8,6 +8,11 @@ RSpec.describe(ApplicationPolicy) do
 
   before { roles.each { |role| create(:contact_role, contact: authorizable.contact, role:) } }
 
+  describe '.authorization_targets' do
+    it { expect(described_class.authorization_targets.keys).to(eq([:authorizable])) }
+    it { expect { described_class.new(nil, user: build(:broker_user)) }.to(raise_error(ActionPolicy::AuthorizationContextMissing)) }
+  end
+
   describe '#admin?' do
     subject { policy.apply(:admin?) }
 
@@ -55,12 +60,20 @@ RSpec.describe(ApplicationPolicy) do
     it { expect(described_class.new(record, authorizable: create(:customer_user)).customer?).to(be(true)) }
   end
 
+  describe '#index?' do
+    it { expect(policy.apply(:index?)).to(be(false)) }
+  end
+
   describe '#manage?' do
     subject { policy.apply(:manage?) }
 
     it { is_expected.to(be(false)) }
+    it { expect(policy.apply(:edit?)).to(be(false)) }
+    it { expect(policy.resolve_rule(:edit?)).to(eq(:manage?)) }
+    it { expect(policy.resolve_rule(:new?)).to(eq(:manage?)) }
 
     context 'when the owner' do
+      let(:authorizable) { create(:customer_user) }
       let(:record) { authorizable.companyable }
 
       it { is_expected.to(be(true)) }
@@ -80,13 +93,15 @@ RSpec.describe(ApplicationPolicy) do
     it { is_expected.to(be(false)) }
 
     context 'when the record is the companyable' do
+      let(:authorizable) { create(:customer_user) }
       let(:record) { authorizable.companyable }
 
       it { is_expected.to(be(true)) }
     end
 
     context 'when the record belongs to the companyable' do
-      let(:record) { Struct.new(:broker).new(authorizable.companyable) }
+      let(:authorizable) { create(:customer_user) }
+      let(:record) { Struct.new(:broker_customer).new(authorizable.companyable) }
 
       it { is_expected.to(be(true)) }
     end
@@ -118,7 +133,7 @@ RSpec.describe(ApplicationPolicy) do
     end
 
     context 'when the record lists the authorizable for a role' do
-      let(:record) { Struct.new(:dispatches).new([ authorizable ]) }
+      let(:record) { Struct.new(:dispatches).new([authorizable]) }
 
       it { is_expected.to(be(true)) }
     end

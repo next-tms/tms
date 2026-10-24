@@ -4,8 +4,8 @@ RSpec.describe(Broker::ReportsController) do
   subject { response }
 
   let(:preset) { Report::Preset.find('freight-report') }
-  let(:report) { create(:report, broker: user.broker, created_by: user) }
-  let(:report_params) { { columns: [ 'load_id', 'total_cost' ], name: 'Margins', record_type: 'Shipment' } }
+  let(:report) { create(:report, created_by: user) }
+  let(:report_params) { { columns: ['load_id', 'total_cost'], name: 'Margins', record_type: 'Shipment' } }
   let(:role) { :dispatch }
   let(:user) { create(:broker_user) }
 
@@ -23,7 +23,7 @@ RSpec.describe(Broker::ReportsController) do
 
     it { is_expected.to(have_http_status(:ok)) }
     it { expect(assigns(:presets).map(&:key)).to(eq(Report::Preset.all.map(&:key))) }
-    it { expect(assigns(:reports)).to(eq([ report ])) }
+    it { expect(assigns(:reports)).to(eq([report])) }
 
     context 'when fresh' do
       before do
@@ -35,7 +35,7 @@ RSpec.describe(Broker::ReportsController) do
     end
 
     context 'when another author is renamed' do
-      let(:report) { create(:report, broker: user.broker) }
+      let(:report) { create(:report) }
 
       before do
         request.headers['If-None-Match'] = response.etag
@@ -101,23 +101,21 @@ RSpec.describe(Broker::ReportsController) do
 
     context 'when duplicating a saved report' do
       let(:params) { { duplicate: report.id } }
-      let(:report) { create(:report, broker: user.broker, columns: [ 'first_name' ], filters: { 'first_name_cont' => 'Jim' }, record_type: 'Contact') }
+      let(:report) { create(:report, columns: ['first_name'], filters: { 'first_name_cont' => 'Jim' }, record_type: 'Contact') }
 
-      it { expect(assigns(:report)).to(have_attributes(columns: [ 'first_name' ], filters: { 'first_name_cont' => 'Jim' }, record_type: 'Contact')) }
+      it do
+        expect(assigns(:report)).to(have_attributes(columns: ['first_name'], filters: { 'first_name_cont' => 'Jim' },
+                                                    record_type: 'Contact'))
+      end
+
       it { expect(assigns(:report).name).to(eq("#{report.name} (Copy)")) }
       it { expect(assigns(:report)).to(be_new_record) }
-    end
-
-    context 'when duplicating another broker’s report' do
-      let(:params) { { duplicate: create(:report).id } }
-
-      it { expect(assigns(:report).record_class).to(be_nil) }
     end
 
     context 'with a record type' do
       let(:params) { { record_type: 'Contact' } }
 
-      it { expect(assigns(:report).columns).to(eq(ExporterService.default_columns(Contact, user))) }
+      it { expect(assigns(:report).columns).to(eq(ExportColumns.new(Contact, user).default)) }
       it { expect(assigns(:date_attributes)).to(eq(assigns(:report).date_attributes(user))) }
       it { expect(assigns(:report).filters).to(eq({})) }
     end
@@ -125,7 +123,7 @@ RSpec.describe(Broker::ReportsController) do
     context 'with export filters' do
       let(:params) do
         {
-          columns: [ 'load_id', 'status' ],
+          columns: ['load_id', 'status'],
           filters: { active: true, pending_pickup: true },
           q: { Shipment::SEARCH_PREDICATE => 'Acme', s: 'created_at desc' },
           record_type: 'Shipment'
@@ -141,7 +139,7 @@ RSpec.describe(Broker::ReportsController) do
         }
       end
 
-      it { expect(assigns(:report).columns).to(eq([ 'load_id', 'status' ])) }
+      it { expect(assigns(:report).columns).to(eq(['load_id', 'status'])) }
       it { expect(assigns(:report).filters).to(eq(filters)) }
       it { expect(assigns(:report).record_type).to(eq('Shipment')) }
     end
@@ -153,7 +151,8 @@ RSpec.describe(Broker::ReportsController) do
     let(:params) { { report: report_params } }
 
     it { is_expected.to(redirect_to(broker_report_path(Report.last))) }
-    it { expect(Report.last).to(have_attributes(broker: user.broker, columns: [ 'load_id', 'total_cost' ], created_by: user)) }
+    it { expect(flash[:notice]).to(be_present) }
+    it { expect(Report.last).to(have_attributes(columns: ['load_id', 'total_cost'], created_by: user)) }
     it { expect(Report.last).to(have_attributes(filters: {}, record_type: 'Shipment')) }
 
     context 'with a date range' do
@@ -163,16 +162,20 @@ RSpec.describe(Broker::ReportsController) do
     end
 
     context 'with filters' do
-      let(:report_params) { super().merge(filters: { active: 'true', load_id_eq: '7', status_in: [ '', 'delivered' ] }) }
+      let(:report_params) { super().merge(filters: { active: 'true', load_id_eq: '7', status_in: ['', 'delivered'] }) }
 
-      it { expect(Report.last.filters).to(eq({ 'active' => 'true', 'load_id_eq' => '7', 'status_in' => [ 'delivered' ] })) }
+      it { expect(Report.last.filters).to(eq({ 'active' => 'true', 'load_id_eq' => '7', 'status_in' => ['delivered'] })) }
     end
 
     context 'with a preview' do
       let(:params) { { preview: 'Preview', report: report_params } }
 
       it { is_expected.to(have_http_status(:ok)) }
-      it { expect(assigns(:preview).headers).to(eq([ 'Load', 'Carrier Cost' ])) }
+
+      it do
+        expect(assigns(:preview).headers).to(eq([Shipment.human_attribute_name(:load_id), Shipment.human_attribute_name(:total_cost)]))
+      end
+
       it { expect(Report.count).to(eq(0)) }
     end
 
@@ -186,18 +189,18 @@ RSpec.describe(Broker::ReportsController) do
     context 'with a saved column order' do
       let(:report_params) do
         {
-          column_order: [ 'status', 'shipper_address.zip_code', 'load_id' ],
-          columns: [ '', 'load_id', 'status', 'total_cost', 'shipper_address.zip_code' ],
+          column_order: ['status', 'shipper_address.zip_code', 'load_id'],
+          columns: ['', 'load_id', 'status', 'total_cost', 'shipper_address.zip_code'],
           name: 'Margins',
           record_type: 'Shipment'
         }
       end
 
-      it { expect(Report.last.columns).to(eq([ 'status', 'shipper_address.zip_code', 'load_id', 'total_cost' ])) }
+      it { expect(Report.last.columns).to(eq(['status', 'shipper_address.zip_code', 'load_id', 'total_cost'])) }
     end
 
     context 'without columns' do
-      let(:report_params) { { columns: [ '' ], name: 'Empty', record_type: 'Shipment' } }
+      let(:report_params) { { columns: [''], name: 'Empty', record_type: 'Shipment' } }
 
       it { is_expected.to(have_http_status(:unprocessable_content)) }
       it { expect(assigns(:report).columns).to(eq([])) }
@@ -292,7 +295,7 @@ RSpec.describe(Broker::ReportsController) do
     context 'with a dated report' do
       let(:params) { { from: from.iso8601, id: report.id, to: to.iso8601 } }
       let(:from) { today - 10 }
-      let(:report) { create(:report, broker: user.broker, created_by: user, date_attribute: 'created_at') }
+      let(:report) { create(:report, created_by: user, date_attribute: 'created_at') }
       let(:to) { today - 6 }
       let(:today) { Time.current.in_time_zone('America/Los_Angeles').to_date }
 
@@ -321,18 +324,12 @@ RSpec.describe(Broker::ReportsController) do
 
     context 'with another user’s dated report' do
       let(:params) { { from: '2026-10-01', id: report.id, to: '2026-10-31' } }
-      let(:report) { create(:report, broker: user.broker, date_attribute: 'created_at') }
+      let(:report) { create(:report, date_attribute: 'created_at') }
 
       it { is_expected.to(have_http_status(:ok)) }
       it { expect(assigns(:from)).to(eq(Date.new(2026, 10, 1))) }
       it { expect(report.reload).to(have_attributes(from_days_ago: nil, to_days_ago: nil)) }
     end
-  end
-
-  describe 'GET #show for another broker' do
-    let(:other_report) { create(:report) }
-
-    it { expect { get(:show, params: { id: other_report.id }) }.to(raise_error(ActiveRecord::RecordNotFound)) }
   end
 
   describe 'GET #edit' do
@@ -367,7 +364,7 @@ RSpec.describe(Broker::ReportsController) do
     end
 
     context 'when another user' do
-      let(:report) { create(:report, broker: user.broker) }
+      let(:report) { create(:report) }
 
       it { is_expected.to(have_http_status(:not_found)) }
     end
@@ -377,9 +374,10 @@ RSpec.describe(Broker::ReportsController) do
     before { patch(:update, params:) }
 
     let(:params) { { id: report.id, report: report_params } }
-    let(:report) { create(:report, broker: user.broker, created_by: user, filters: { 'active' => true }) }
+    let(:report) { create(:report, created_by: user, filters: { 'active' => true }) }
 
     it { is_expected.to(redirect_to(broker_report_path(report))) }
+    it { expect(flash[:notice]).to(be_present) }
     it { expect(report.reload.name).to(eq('Margins')) }
     it { expect(report.reload.filters).to(eq({})) }
 
@@ -397,9 +395,9 @@ RSpec.describe(Broker::ReportsController) do
     end
 
     context 'with an unchanged selection' do
-      let(:columns) { [ 'status', 'shipper_address.zip_code', 'load_id' ] }
-      let(:report) { create(:report, broker: user.broker, columns:, created_by: user) }
-      let(:report_params) { { column_order: columns, columns: [ '', 'load_id', 'status', 'shipper_address.zip_code' ], name: 'Margins' } }
+      let(:columns) { ['status', 'shipper_address.zip_code', 'load_id'] }
+      let(:report) { create(:report, columns:, created_by: user) }
+      let(:report_params) { { column_order: columns, columns: ['', 'load_id', 'status', 'shipper_address.zip_code'], name: 'Margins' } }
 
       it { expect(report.reload.columns).to(eq(columns)) }
     end
@@ -422,6 +420,7 @@ RSpec.describe(Broker::ReportsController) do
     before { delete(:destroy, params: { id: report.id }) }
 
     it { is_expected.to(redirect_to(broker_reports_path)) }
+    it { expect(flash[:notice]).to(be_present) }
     it { expect(Report.exists?(report.id)).to(be(false)) }
   end
 end

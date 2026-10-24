@@ -1,9 +1,14 @@
 class Report < ApplicationRecord
   class << self
     def blank_filter?(value) = value != false && value.blank?
+    def find_runnable(id) = Report::Preset.find(id) || find(id)
   end
 
   include Report::Runnable
+
+  attribute :column_order, default: -> { [] }
+
+  before_validation { self.columns = (column_order & columns) + (columns - column_order) }
 
   belongs_to :created_by, class_name: 'User'
 
@@ -35,8 +40,8 @@ class Report < ApplicationRecord
   def validate_columns
     return if created_by.blank? || record_class.blank?
 
-    available = columns.all? { |column| ExporterService.column_available?(record_class, column, created_by) }
-    errors.add(:columns, :inclusion) unless available
+    export_columns = ExportColumns.new(record_class, created_by)
+    errors.add(:columns, :inclusion) unless columns.all? { |column| export_columns.column?(column) }
   end
 
   def validate_date_attribute

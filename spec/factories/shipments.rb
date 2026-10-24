@@ -1,8 +1,6 @@
 FactoryBot.define do
   factory :shipment do
-    transient do
-      currency { Money.default_currency.iso_code }
-    end
+    transient { currency { Money.default_currency.iso_code } }
 
     sequence(:load_id)
 
@@ -83,22 +81,16 @@ FactoryBot.define do
     before(:build) { Shipment.skip_callback(:create, :after, :notify_of_new_shipment) }
     after(:build) { Shipment.set_callback(:create, :after, :notify_of_new_shipment) }
 
-    trait :with_broker_accessorials do
-      broker_accessorials do
+    trait :with_accessorials do
+      accessorials do
         [
-          association(
-            :broker_accessorial,
-            broker: broker_customer.broker,
-            broker_customer:,
-            flat_charge_currency: currency,
-            upcharge_currency: currency,
-          )
+          association(:accessorial, broker_customer:, flat_charge_currency: currency, upcharge_cents: 1, upcharge_currency: currency)
         ]
       end
     end
 
     trait :with_items do
-      items { [ association(:item, shipment: instance, strategy: :build) ] }
+      items { [association(:item, shipment: instance, strategy: :build)] }
     end
   end
 end

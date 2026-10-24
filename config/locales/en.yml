@@ -797,6 +797,13 @@ en:
     problems:
       update:
         failure: Unable to update exception
+    reports:
+      create:
+        success: "Saved “%{name}”"
+      destroy:
+        success: "Deleted “%{name}”"
+      update:
+        success: "Saved “%{name}”"
     shipments:
       destroy:
         failure: Error deleting shipment

@@ -1,5 +1,5 @@
 class BrokerCarrierPolicy < ApplicationPolicy
-  alias_rule :view_internal_notes?, :view_markup?, to: :broker?
+  alias_rule :index?, :view_internal_notes?, :view_markup?, to: :broker?
 
   include AuthorizedAttributablePolicy
 
@@ -23,13 +23,12 @@ class BrokerCarrierPolicy < ApplicationPolicy
     admin? || any_role?(:accounts_payable, :carrier_relations)
   end
 
+  def view? = broker? || customer? || (carrier? && record.carrier == companyable)
+
   relation_scope do |relation|
     next relation if broker?
     next relation.where(carrier: companyable) if carrier?
 
     relation.none
   end
-
-  def index? = broker?
-  def view? = broker? || customer? || (carrier? && record.carrier == companyable)
 end

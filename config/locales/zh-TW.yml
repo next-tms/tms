@@ -760,6 +760,13 @@ zh-TW:
     problems:
       update:
         failure: 無法更新異常
+    reports:
+      create:
+        success: "已儲存「%{name}」"
+      destroy:
+        success: "已刪除「%{name}」"
+      update:
+        success: "已儲存「%{name}」"
     shipments:
       destroy:
         failure: 刪除貨運時發生錯誤

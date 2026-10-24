@@ -21,12 +21,6 @@ RSpec.describe(ReportsHelper) do
     it { expect(helper.report_filter_value('Jimmy')).to(eq('Jimmy')) }
   end
 
-  describe '#report_internal_columns' do
-    let(:report) { build(:report, columns: ['load_id', 'total_cost', 'broker_carrier.broker_customer.name']) }
-
-    it { expect(helper.report_internal_columns(report)).to(eq(['total_cost', 'broker_carrier.broker_customer.name'])) }
-  end
-
   describe '#report_record_name' do
     it { expect(helper.report_record_name(Shipment)).to(eq(Shipment.model_name.human(count: :other))) }
   end

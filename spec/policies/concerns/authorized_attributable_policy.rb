@@ -4,45 +4,30 @@ shared_examples_for 'authorized_attributable_policy' do
   let(:authorizable) { create(:user, companyable:) }
   let(:companyable) { nil }
   let(:policy) { described_class.new(record, authorizable:) }
-  let(:record) { create(described_class.name.delete_suffix('Policy').underscore.to_sym) }
+  let(:record) { build(described_class.name.delete_suffix('Policy').underscore.to_sym) }
 
-  context 'when broker?' do
-    let(:companyable) { create(:broker) }
+  broker_attributes = described_class::BROKER_ATTRIBUTES + described_class::BROKER_METHODS
+  customer_attributes = described_class::CUSTOMER_ATTRIBUTES + described_class::CUSTOMER_METHODS
 
-    (described_class::BROKER_ATTRIBUTES + described_class::BROKER_METHODS).each do |attribute|
-      describe "#{attribute}_attribute?" do
-        subject { policy.apply("#{attribute}_attribute?".to_sym) }
+  describe '#view_attribute?' do
+    context 'when broker?' do
+      (broker_attributes + customer_attributes).each { |attribute| it { expect(policy.view_attribute?(attribute)).to(be(true)) } }
 
-        it { is_expected.to(be(true)) }
-      end
+      it { expect(policy.view_attribute?(:unknown)).to(be(false)) }
     end
 
-    (described_class::CUSTOMER_ATTRIBUTES + described_class::CUSTOMER_METHODS).each do |attribute|
-      describe "#{attribute}_attribute?" do
-        subject { policy.apply("#{attribute}_attribute?".to_sym) }
+    context 'when carrier?' do
+      let(:companyable) { create(:carrier) }
 
-        it { is_expected.to(be(true)) }
-      end
-    end
-  end
-
-  context 'when customer?' do
-    let(:companyable) { create(:broker_customer) }
-
-    (described_class::BROKER_ATTRIBUTES + described_class::BROKER_METHODS).each do |attribute|
-      describe "#{attribute}_attribute?" do
-        subject { policy.apply("#{attribute}_attribute?".to_sym) }
-
-        it { is_expected.to(be(false)) }
-      end
+      (broker_attributes + customer_attributes).each { |attribute| it { expect(policy.view_attribute?(attribute)).to(be(false)) } }
     end
 
-    (described_class::CUSTOMER_ATTRIBUTES + described_class::CUSTOMER_METHODS).each do |attribute|
-      describe "#{attribute}_attribute?" do
-        subject { policy.apply("#{attribute}_attribute?".to_sym) }
+    context 'when customer?' do
+      let(:companyable) { create(:broker_customer) }
 
-        it { is_expected.to(be(true)) }
-      end
+      broker_attributes.each { |attribute| it { expect(policy.view_attribute?(attribute)).to(be(false)) } }
+
+      customer_attributes.each { |attribute| it { expect(policy.view_attribute?(attribute.to_s)).to(be(true)) } }
     end
   end
 end

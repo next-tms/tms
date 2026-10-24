@@ -760,6 +760,13 @@ zh-CN:
     problems:
       update:
         failure: 无法更新异常
+    reports:
+      create:
+        success: "已保存“%{name}”"
+      destroy:
+        success: "已删除“%{name}”"
+      update:
+        success: "已保存“%{name}”"
     shipments:
       destroy:
         failure: 删除货运时出错

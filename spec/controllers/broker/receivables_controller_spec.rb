@@ -1,8 +1,6 @@
 require 'rails_helper'
 
 RSpec.describe(Broker::ReceivablesController) do
-  subject { response }
-
   let(:user) { create(:root_broker_user) }
 
   before { sign_in(user) }
@@ -25,12 +23,25 @@ RSpec.describe(Broker::ReceivablesController) do
 
     context 'when sorted by total' do
       let!(:receivables) do
-        [ 200, 100 ].map { |total_cents| create(:receivable, shipment: create(:shipment, broker: user.broker), total_cents:) }
+        [200, 100].map do |total_cents|
+          create(:receivable, shipment: create(:shipment, broker_customer: create(:broker_customer, :without_receivable_documents)),
+                              total_cents:)
+        end
       end
 
       before { get(:index, params: { q: { s: 'total_cents asc' } }) }
 
       it { expect(assigns(:receivables)).to(eq(receivables.reverse)) }
     end
+  end
+
+  describe '#receivable_params' do
+    subject { controller.__send__(:receivable_params).to_h }
+
+    let(:attributes) { { invoiced: '1' } }
+
+    before { controller.params = { receivable: attributes } }
+
+    it { is_expected.to(eq(attributes.deep_stringify_keys)) }
   end
 end

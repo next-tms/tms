@@ -21,7 +21,7 @@ RSpec.describe(Report::Preset) do
     context "when #{key}" do
       subject(:preset) { described_class.find(key) }
 
-      it { expect(preset.columns).to(all(satisfy { |column| ExporterService.customer_column?(Shipment, column) })) }
+      it { expect(preset.columns).to(all(satisfy { |column| ExportColumns.customer(Shipment).column?(column) })) }
       it { expect(preset.columns).not_to(include('total_cost')) }
       it { expect(preset.description).to(be_present) }
     end

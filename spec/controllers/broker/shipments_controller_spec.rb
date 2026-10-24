@@ -1,8 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe(Broker::ShipmentsController) do
-  subject { response }
-
+  let(:current_user) { create(:root_broker_user).tap { |user| user.add_role(:dispatch) } }
   let(:headers) { ExporterService.new(Shipment.none, authorizable: user).headers }
   let!(:setting) { create(:setting, key: 'time_zone_name', value: 'America/Los_Angeles') }
   let(:shipment) { create(:shipment) }
@@ -51,9 +50,9 @@ RSpec.describe(Broker::ShipmentsController) do
 
   describe 'export filters' do
     before do
-      create(:shipment, broker: user.broker, broker_carrier: nil)
-      create(:shipment, broker: user.broker, canceled_at: 1.hour.ago)
-      create(:shipment, broker: user.broker).update!(dispatcher: user)
+      create(:shipment, broker_carrier: nil)
+      create(:shipment, canceled_at: 1.hour.ago)
+      create(:shipment).update!(dispatcher: user)
     end
 
     shared_examples 'report filter parity' do
@@ -73,7 +72,7 @@ RSpec.describe(Broker::ShipmentsController) do
       ].each do |action|
         it "lists the same shipments from a report as from ##{action}" do
           get(action)
-          report = Report.new(filters: controller.send(:export_filters), record_type: 'Shipment')
+          report = Report.new(filters: controller.__send__(:export_filters), record_type: 'Shipment')
 
           expect(report.records(user).map(&:id)).to(match_array(assigns(:shipments).map(&:id)))
         end
@@ -83,17 +82,33 @@ RSpec.describe(Broker::ShipmentsController) do
     it_behaves_like 'report filter parity'
 
     context 'when in accounts receivable with assigned customers' do
-      let(:broker_customer) { create(:broker_customer, broker: user.broker) }
+      let(:broker_customer) { create(:broker_customer) }
       let(:user) { create(:broker_user) }
 
       before do
         create(:broker_customer_sales_rep, broker_customer:, user:)
         create(:contact_role, contact: user.contact, role: :accounts_receivable)
-        create(:shipment, broker: user.broker, broker_customer:)
+        create(:shipment, broker_customer:)
       end
 
       it_behaves_like 'report filter parity'
     end
+  end
+
+  describe '#shipment_params' do
+    subject { controller.__send__(:shipment_params).to_h }
+
+    let(:attributes) do
+      {
+        items_attributes: { '0' => { quantity: '2', weight: '100' } },
+        pickup_request_attributes: { reschedule_reason: 'weather' },
+        receiver_address_attributes: { city: 'Portland' }
+      }
+    end
+
+    before { controller.params = { shipment: attributes } }
+
+    it { is_expected.to(eq(attributes.deep_stringify_keys)) }
   end
 
   describe 'GET #history' do
@@ -175,6 +190,15 @@ RSpec.describe(Broker::ShipmentsController) do
     end
   end
 
+  describe 'PATCH #upload_document' do
+    let(:document) { fixture_file_upload('pod.pdf', 'application/pdf') }
+
+    before { patch(:upload_document, params: { load_id: shipment.load_id, shipment: { document:, document_type: 'carrier_pod' } }) }
+
+    it { is_expected.to(redirect_to(documents_broker_shipment_path(shipment))) }
+    it { expect(shipment.reload.carrier_pod).to(be_attached) }
+  end
+
   describe 'GET #show' do
     before { get(:show, params: { load_id: shipment.load_id }) }
 
@@ -193,6 +217,6 @@ RSpec.describe(Broker::ShipmentsController) do
       get(:index, format: :csv, params: { q: { Shipment::SEARCH_PREDICATE => shipment.shipper_name } })
     end
 
-    it { expect(CSV.parse(response.body, headers: true).pluck('Load')).to(eq([ shipment.load_id.to_s ])) }
+    it { expect(CSV.parse(response.body, headers: true).pluck(Shipment.human_attribute_name(:load_id))).to(eq([shipment.load_id.to_s])) }
   end
 end

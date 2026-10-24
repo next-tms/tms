@@ -50,11 +50,11 @@ RSpec.describe('shared/_export_buttons') do
   it { is_expected.not_to(include('name="page"')) }
 
   it 'lists every available column' do
-    ExporterService.available_columns(Receivable, user).each { |column| expect(rendered).to(include("value=\"#{column}\"")) }
+    ExportColumns.new(Receivable, user).at.each { |column| expect(rendered).to(include("value=\"#{column}\"")) }
   end
 
   it 'checks the default columns' do
-    ExporterService.default_columns(Receivable, user).each do |column|
+    ExportColumns.new(Receivable, user).default.each do |column|
       expect(rendered).to(match(/value="#{Regexp.escape(column)}"[^>]* checked="checked"/))
     end
   end

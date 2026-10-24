@@ -5,6 +5,10 @@ RSpec.describe(ContactPolicy) do
 
   it_behaves_like 'authorized_attributable_policy'
 
+  describe '.lookup_alias' do
+    it { expect(described_class.lookup_alias(:index?)).to(eq(:broker?)) }
+  end
+
   describe '#index?' do
     subject { policy.apply(:index?) }
 

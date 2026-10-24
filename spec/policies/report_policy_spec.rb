@@ -1,7 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe(ReportPolicy) do
-  let(:authorizable) { create(:broker_user, companyable: report.broker) }
+  let(:authorizable) { create(:broker_user) }
   let(:contact_roles) { %i[dispatch] }
   let(:policy) { described_class.new(record, authorizable:) }
   let(:record) { report }
@@ -10,24 +10,26 @@ RSpec.describe(ReportPolicy) do
   before { contact_roles.each { |role| create(:contact_role, contact: authorizable.contact, role:) } }
 
   shared_examples_for 'allowed' do |*rules|
-    rules.each do |rule|
-      it { expect(policy.apply(rule)).to(be(true)) }
-    end
+    rules.each { |rule| it { expect(policy.apply(rule)).to(be(true)) } }
   end
 
   shared_examples_for 'denied' do |*rules|
-    rules.each do |rule|
-      it { expect(policy.apply(rule)).to(be(false)) }
-    end
+    rules.each { |rule| it { expect(policy.apply(rule)).to(be(false)) } }
   end
 
-  it_behaves_like 'allowed', :create?, :index?, :new?, :show?, :view?
-  it_behaves_like 'denied', :destroy?, :edit?, :manage?, :update?
+  it_behaves_like 'allowed', :index?, :show?, :view?
+  it_behaves_like 'denied', :create?, :destroy?, :edit?, :manage?, :new?, :update?
 
   context 'when the creator' do
     let(:authorizable) { report.created_by }
 
     it_behaves_like 'allowed', :destroy?, :edit?, :manage?, :update?
+  end
+
+  context 'with a new report' do
+    let(:record) { Report.new(created_by: authorizable) }
+
+    it_behaves_like 'allowed', :create?, :manage?, :new?
   end
 
   context 'when root' do
@@ -52,13 +54,6 @@ RSpec.describe(ReportPolicy) do
     let(:contact_roles) { %i[carrier_relations] }
 
     it_behaves_like 'denied', :create?, :index?, :show?
-  end
-
-  context 'when another broker' do
-    let(:authorizable) { create(:broker_user) }
-
-    it_behaves_like 'allowed', :index?
-    it_behaves_like 'denied', :destroy?, :edit?, :show?, :update?
   end
 
   context 'when a customer' do

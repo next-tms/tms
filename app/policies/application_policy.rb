@@ -1,4 +1,3 @@
-# See https://github.com/palkan/action_policy/blob/master/docs/custom_policy.md#
 class ApplicationPolicy
   include ActionPolicy::Policy::Core
   include ActionPolicy::Policy::Authorization
@@ -9,14 +8,13 @@ class ApplicationPolicy
   include ActionPolicy::Policy::Cache
   include ActionPolicy::Policy::CachedApply
 
-  # Rails-specific scoping extensions
-  extend ActionPolicy::ScopeMatchers::ActiveRecord
-  scope_matcher :active_record_relation, ActiveRecord::Relation
   extend ActionPolicy::ScopeMatchers::ActionControllerParams
-  scope_matcher :action_controller_params, ActionController::Parameters
+  extend ActionPolicy::ScopeMatchers::ActiveRecord
 
-  # Active Support notifications
   prepend ActionPolicy::Policy::Rails::Instrumentation
+
+  alias_rule :create?, :destroy?, :edit?, :new?, :update?, to: :manage?
+  alias_rule :show?, to: :view?
 
   authorize :authorizable
 
@@ -24,26 +22,20 @@ class ApplicationPolicy
 
   delegate :broker?, :carrier?, :customer?, to: :authorizable
 
-  alias_rule :create?, :destroy?, :edit?, :new?, :update?, to: :manage?
-  alias_rule :show?, to: :view?
+  scope_matcher :action_controller_params, ActionController::Parameters
+  scope_matcher :active_record_relation, ActiveRecord::Relation
 
   def admin?
     return false unless any_role?(:root)
-
     return true if broker?
 
-    record.try(authorizable.companyable.model_name.singular.to_sym) == authorizable.companyable
+    record.try(companyable.model_name.singular.to_sym) == companyable
   end
 
   def any_role?(*roles) = authorizable.any_role?(*roles)
+  def index? = false
   def manage? = admin? || owner? || party?
-
-  def owner?
-    record == authorizable.companyable ||
-      record.try(authorizable.companyable.model_name.singular.to_s.to_sym) == authorizable.companyable ||
-      record.try(:created_by) == authorizable ||
-      record.try(:user) == authorizable
-  end
+  def owner? = companyable_owner? || record.try(:created_by) == authorizable || record.try(:user) == authorizable
 
   def party?
     owner? || authorizable.roles.any? do |role|
@@ -52,4 +44,14 @@ class ApplicationPolicy
   end
 
   def view? = party?
+
+  private
+
+  def companyable = authorizable.companyable
+
+  def companyable_owner?
+    return false if broker?
+
+    record == companyable || record.try(companyable.model_name.singular.to_sym) == companyable
+  end
 end

@@ -26,22 +26,6 @@ class Broker::ShipmentsController < Broker::BrokerController
                   upload_document
                 ]
   before_action :authenticate_user!
-  before_action -> { authorize!(Shipment, to: :index?) },
-                only: %i[
-                  as_dispatcher
-                  booked
-                  delivered
-                  index
-                  missing_delivery_appointment
-                  missing_pricing
-                  missing_pro
-                  pending_delivery
-                  pending_departure
-                  pending_dispatch
-                  pending_found
-                  pending_pickup
-                  pending_quotation
-                ]
 
   def accounting
     authorize!(@shipment, to: :accounts_show?, with: DispatchAndSalesRepPolicy)
@@ -79,6 +63,8 @@ class Broker::ShipmentsController < Broker::BrokerController
   end
 
   def index
+    authorize!(Shipment, to: :index?)
+
     @q = current_user
          .shipments
          .includes(
@@ -290,6 +276,8 @@ class Broker::ShipmentsController < Broker::BrokerController
   end
 
   def missing_delivery_appointment
+    authorize!(Shipment, to: :index?)
+
     @q = current_user
          .shipments
          .broker_customers_of(current_user.id)
@@ -310,6 +298,8 @@ class Broker::ShipmentsController < Broker::BrokerController
   end
 
   def missing_pricing
+    authorize!(Shipment, to: :index?)
+
     @q = current_user
          .shipments
          .active
@@ -330,6 +320,8 @@ class Broker::ShipmentsController < Broker::BrokerController
   end
 
   def missing_pro
+    authorize!(Shipment, to: :index?)
+
     @q = current_user
          .shipments
          .active
@@ -350,6 +342,8 @@ class Broker::ShipmentsController < Broker::BrokerController
   end
 
   def booked
+    authorize!(Shipment, to: :index?)
+
     @q = current_user
          .shipments
          .active
@@ -373,6 +367,8 @@ class Broker::ShipmentsController < Broker::BrokerController
   end
 
   def pending_dispatch
+    authorize!(Shipment, to: :index?)
+
     @q = current_user
          .shipments
          .active
@@ -396,6 +392,8 @@ class Broker::ShipmentsController < Broker::BrokerController
   end
 
   def pending_delivery
+    authorize!(Shipment, to: :index?)
+
     @q = current_user
          .shipments
          .active
@@ -416,6 +414,8 @@ class Broker::ShipmentsController < Broker::BrokerController
   end
 
   def pending_departure
+    authorize!(Shipment, to: :index?)
+
     @q = current_user
          .shipments
          .active
@@ -438,6 +438,8 @@ class Broker::ShipmentsController < Broker::BrokerController
   end
 
   def pending_found
+    authorize!(Shipment, to: :index?)
+
     @q = current_user
          .shipments
          .pending_found
@@ -457,6 +459,8 @@ class Broker::ShipmentsController < Broker::BrokerController
   end
 
   def pending_pickup
+    authorize!(Shipment, to: :index?)
+
     @q = current_user
          .shipments
          .active
@@ -480,6 +484,8 @@ class Broker::ShipmentsController < Broker::BrokerController
   end
 
   def pending_quotation
+    authorize!(Shipment, to: :index?)
+
     @q = current_user
          .shipments
          .pending_quotation_or_canceled_recently
@@ -502,6 +508,8 @@ class Broker::ShipmentsController < Broker::BrokerController
   end
 
   def delivered
+    authorize!(Shipment, to: :index?)
+
     @q = current_user
          .shipments
          .active
@@ -525,6 +533,8 @@ class Broker::ShipmentsController < Broker::BrokerController
   end
 
   def as_dispatcher
+    authorize!(Shipment, to: :index?)
+
     @q = current_user
          .shipments_as_dispatcher
          .active

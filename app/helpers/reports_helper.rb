@@ -19,9 +19,5 @@ module ReportsHelper
     end
   end
 
-  def report_internal_columns(report)
-    report.columns.reject { |column| ExporterService.customer_column?(report.record_class, column) }
-  end
-
   def report_record_name(record_class) = record_class.model_name.human(count: :other)
 end

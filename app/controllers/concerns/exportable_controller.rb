@@ -25,6 +25,7 @@ module ExportableController
       format.html do
         @pagy, paginated_records = pagy(records)
         instance_variable_set(:"@#{controller_name}", paginated_records)
+        stale?(paginated_records)
       end
       format.yaml { send_export(records, :yaml) }
     end
@@ -32,7 +33,7 @@ module ExportableController
 
   def send_export(records, format)
     exporter = ExporterService.new(records, authorizable: current_user, columns: export_columns)
-    return unless stale?(etag: exporter)
+    return unless stale?(exporter)
 
     filename = "#{records.model_name.human(count: :other)} #{(exporter.updated_at || Time.current).iso8601(0)}.#{format}"
     send_data(exporter.public_send(:"to_#{format}"), filename:)

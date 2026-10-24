@@ -168,32 +168,12 @@ RSpec.describe(Shipment) do
     it { expect(search.result).to(include(shipment)) }
   end
 
-  describe '.ransackable_associations' do
-    subject { described_class.ransackable_associations(authorizable) }
-
-    let(:authorizable) { nil }
-
-    it { is_expected.to(eq([ 'broker_customer', 'receiver_address', 'shipper_address' ])) }
-
-    context 'when authorizable.broker?' do
-      let(:authorizable) { create(:broker_user) }
-
-      it { is_expected.to(eq([ 'broker_carrier', 'broker_customer', 'receiver_address', 'shipper_address', 'tracking_carrier' ])) }
-    end
-
-    context 'when authorizable.customer?' do
-      let(:authorizable) { create(:customer_user) }
-
-      it { is_expected.to(eq([ 'broker_customer', 'receiver_address', 'shipper_address' ])) }
-    end
-  end
-
   describe '.broker_customers_of' do
     let(:broker_customer_sales_rep) { create(:broker_customer_sales_rep, broker_customer: shipment.broker_customer) }
     let(:shipment) { create(:shipment) }
     let(:user) { broker_customer_sales_rep.user }
 
-    before { create(:shipment, broker: shipment.broker) }
+    before { create(:shipment) }
 
     it { expect(described_class.broker_customers_of(user.id)).to(contain_exactly(shipment)) }
     it { expect(described_class.broker_customers_of(0)).to(be_empty) }
@@ -238,6 +218,328 @@ RSpec.describe(Shipment) do
       let(:authorizable) { create(:customer_user) }
 
       it { is_expected.to(eq([])) }
+    end
+  end
+
+  describe '#destroy' do
+    subject { shipment.destroy }
+
+    let(:shipment) { create(:shipment) }
+
+    it { is_expected.to(be_destroyed) }
+
+    context 'with a receivable' do
+      before { build(:receivable, shipment:).save!(validate: false) }
+
+      it { is_expected.to(be(false)) }
+      it { expect { shipment.destroy }.not_to(change(described_class, :count)) }
+    end
+  end
+
+  describe 'helpers' do
+    let(:accessorial) { build(:accessorial, code: 'DLIF', name: 'Liftgate', transponder_code: 'liftgate_delivery') }
+    let(:loose_item) { instance_double(Item) }
+    let(:pallet_item) { instance_double(Item) }
+    let(:shipment) { build(:shipment, broker_carrier: nil, load_id: 42) }
+
+    describe '.ransackable_associations' do
+      it do
+        expect(described_class.ransackable_associations).to(eq(['broker_carrier', 'broker_customer', 'receiver_address',
+                                                                'shipper_address']))
+      end
+
+      it { expect(described_class.ransackable_associations(build(:broker_user))).to(include('tracking_carrier')) }
+      it { expect(described_class.ransackable_associations(build(:carrier_user))).not_to(include('broker_customer')) }
+      it { expect(described_class.ransackable_associations(build(:customer_user))).not_to(include('broker_carrier')) }
+    end
+
+    describe '#accessorial_codes' do
+      it { expect(shipment.accessorial_codes).to(eq([])) }
+
+      context 'when the shipment has accessorials' do
+        before do
+          shipment.shipment_accessorials.build(accessorial:)
+          shipment.shipment_accessorials.build(accessorial: build(:accessorial, code: nil, transponder_code: 'residential_delivery'))
+        end
+
+        it { expect(shipment.accessorial_codes).to(eq(['DLIF', 'residential_delivery'])) }
+      end
+    end
+
+    describe '#accessorial_codes=' do
+      let(:shipment) { create(:shipment, broker_carrier: nil) }
+      let!(:liftgate) { create(:accessorial, code: 'DLIF') }
+
+      before do
+        create(:accessorial, broker_customer: create(:broker_customer), code: 'DRES')
+        shipment.accessorial_codes = 'DLIF, DRES'
+      end
+
+      it { expect(shipment.accessorials).to(eq([liftgate])) }
+    end
+
+    describe '#assumed_accessorials' do
+      let(:service) { instance_double(BuildAssumedAccesorialsService, call: [accessorial]) }
+
+      before { allow(BuildAssumedAccesorialsService).to(receive(:new).with(shipment:).and_return(service)) }
+
+      it { expect(shipment.assumed_accessorials).to(eq([accessorial])) }
+    end
+
+    describe '#combined_accessorials' do
+      let(:custom) { build(:accessorial, code: 'WKND') }
+      let(:liftgate) { build(:accessorial, transponder_code: 'liftgate_delivery') }
+      let(:residential) { build(:accessorial, transponder_code: 'residential_delivery') }
+
+      before do
+        shipment.shipment_accessorials.build(accessorial:)
+        shipment.shipment_accessorials.build(accessorial: custom)
+        allow(shipment).to(receive(:assumed_accessorials).and_return([liftgate, residential]))
+      end
+
+      it { expect(shipment.combined_accessorials).to(eq([accessorial, custom, residential])) }
+      it { expect(shipment.combined_transponder_accessorial_codes).to(eq(['liftgate_delivery', 'residential_delivery'])) }
+    end
+
+    describe '#selected_accessorials' do
+      before do
+        shipment.shipment_accessorials.build(accessorial:)
+        shipment.shipment_accessorials.build(accessorial: build(:accessorial)).mark_for_destruction
+      end
+
+      it { expect(shipment.selected_accessorials).to(eq([accessorial])) }
+    end
+
+    describe '#broker_carrier_bol_requires_tracking_number?' do
+      it { expect(shipment.broker_carrier_bol_requires_tracking_number?).to(be(false)) }
+
+      context 'when the broker carrier requires it' do
+        before { shipment.broker_carrier = build(:broker_carrier, carrier: build(:carrier, :saia)) }
+
+        it { expect(shipment.broker_carrier_bol_requires_tracking_number?).to(be(true)) }
+      end
+    end
+
+    describe '#calculated_freight_classes' do
+      before do
+        allow(pallet_item).to(receive(:api_freight_class).with(use_declared_freight_class: false).and_return(85))
+        allow(shipment).to(receive(:items).and_return([pallet_item]))
+      end
+
+      it { expect(shipment.calculated_freight_classes).to(eq([85])) }
+    end
+
+    describe '#declared_freight_classes' do
+      before do
+        allow(pallet_item).to(receive(:api_freight_class).with(use_declared_freight_class: true).and_return(70))
+        allow(shipment).to(receive(:items).and_return([pallet_item]))
+      end
+
+      it { expect(shipment.declared_freight_classes).to(eq([70])) }
+      it { expect(shipment.freight_classes(use_declared_freight_class: true)).to(eq([70])) }
+    end
+
+    describe '#delivered?' do
+      it { expect(shipment.delivered?).to(be(true)) }
+
+      context 'when it is not delivered' do
+        before { shipment.delivered_at = nil }
+
+        it { expect(shipment.delivered?).to(be(false)) }
+      end
+    end
+
+    describe '#delivery_from' do
+      let(:delivery_date_service) { instance_double(Shipment::DeliveryDateService, delivery_from: Date.new(2026, 11, 2)) }
+
+      before { allow(Shipment::DeliveryDateService).to(receive(:new).with(shipment:).and_return(delivery_date_service)) }
+
+      it { expect(shipment.delivery_from).to(eq(Date.new(2026, 11, 2))) }
+    end
+
+    describe '#dispatcher_full_name' do
+      it { expect(shipment.dispatcher_full_name).to(eq(shipment.dispatcher.full_name)) }
+    end
+
+    describe '#eligible_broker_carriers' do
+      let!(:blanket) { create(:broker_carrier) }
+
+      before { allow(shipment.broker_customer).to(receive(:eligible_broker_carriers).with(:broker).and_return([blanket])) }
+
+      it { expect(shipment.eligible_broker_carriers(:broker)).to(eq([blanket])) }
+
+      context 'when there is no broker customer' do
+        before { shipment.broker_customer = nil }
+
+        it { expect(shipment.eligible_broker_carriers).to(contain_exactly(blanket)) }
+      end
+    end
+
+    describe '#incomplete?' do
+      it { expect(shipment.incomplete?).to(be(false)) }
+
+      context 'when the receiver name is blank' do
+        before { shipment.receiver_address.name = nil }
+
+        it { expect(shipment.incomplete?).to(be(true)) }
+      end
+    end
+
+    describe '#loose?' do
+      before { allow(shipment).to(receive_messages(items: [loose_item, pallet_item], palletized_items: [pallet_item])) }
+
+      it { expect(shipment.loose?).to(be(true)) }
+      it { expect(shipment.loose_items).to(eq([loose_item])) }
+      it { expect(shipment.palletized?).to(be(false)) }
+    end
+
+    describe '#palletized?' do
+      before { allow(shipment).to(receive_messages(items: [pallet_item], palletized_items: [pallet_item])) }
+
+      it { expect(shipment.palletized?).to(be(true)) }
+      it { expect(shipment.loose?).to(be(false)) }
+      it { expect(shipment.loose_items).to(eq([])) }
+    end
+
+    describe '#margin' do
+      before { shipment.assign_attributes(total_charges: Money.new(20_000, 'USD'), total_cost: Money.new(15_000, 'USD')) }
+
+      it { expect(shipment.margin).to(eq('25.0%')) }
+      it { expect(shipment.profit).to(eq(Money.new(5_000, 'USD'))) }
+
+      context 'without charges' do
+        before { shipment.total_charges = Money.new(0, 'USD') }
+
+        it { expect(shipment.margin).to(be_nil) }
+      end
+    end
+
+    describe '#missing_delivery_eta_on?' do
+      it { expect(shipment.missing_delivery_eta_on?).to(be(false)) }
+
+      context 'when it is blank' do
+        before { shipment.delivery_eta_on = nil }
+
+        it { expect(shipment.missing_delivery_eta_on?).to(be(true)) }
+      end
+    end
+
+    describe '#profit' do
+      before { shipment.assign_attributes(total_charges: Money.new(100, 'USD'), total_cost: Money.new(300, 'USD')) }
+
+      it { expect(shipment.profit).to(eq(Money.new(-200, 'USD'))) }
+    end
+
+    describe '#recalculate_accessorials' do
+      let(:broker_customer) { create(:broker_customer) }
+      let(:blanket) { create(:accessorial, code: 'DLIF', transponder_code: 'liftgate_delivery') }
+      let!(:customer) { create(:accessorial, broker_customer:, code: 'CLIF', transponder_code: 'liftgate_delivery') }
+      let(:custom) { create(:accessorial, code: 'WKND') }
+
+      before do
+        shipment.shipment_accessorials.build(accessorial: blanket)
+        shipment.shipment_accessorials.build(accessorial: custom)
+        shipment.broker_customer = broker_customer
+        shipment.__send__(:recalculate_accessorials)
+      end
+
+      it { expect(shipment.selected_accessorials).to(eq([customer, custom])) }
+    end
+
+    describe '#remove_applied_rate' do
+      before do
+        shipment.applied_rate = build(:rate)
+        shipment.__send__(:remove_applied_rate)
+      end
+
+      it { expect(shipment.applied_rate).to(be_nil) }
+    end
+
+    describe '#remove_tracking_events' do
+      let(:tracking_events) { double(destroy_all: []) }
+
+      before do
+        allow(shipment).to(receive(:tracking_events).and_return(tracking_events))
+        shipment.__send__(:remove_tracking_events)
+      end
+
+      it { expect(tracking_events).to(have_received(:destroy_all)) }
+    end
+
+    describe '#suggested_accessorials' do
+      let(:residential) { build(:accessorial, transponder_code: 'residential_delivery') }
+
+      before { allow(shipment).to(receive(:assumed_accessorials).and_return([accessorial, residential])) }
+
+      it { expect(shipment.suggested_accessorials).to(eq([accessorial, residential])) }
+
+      context 'when the shipment already has an accessorial with the same Transponder code' do
+        before do
+          shipment.shipment_accessorials.build(accessorial: build(:accessorial, code: 'LIFT', transponder_code: 'liftgate_delivery'))
+        end
+
+        it { expect(shipment.suggested_accessorials).to(eq([residential])) }
+      end
+    end
+
+    describe '#to_param' do
+      it { expect(shipment.to_param).to(eq('42')) }
+    end
+
+    describe '#unbook' do
+      before { shipment.__send__(:unbook) }
+
+      it { expect(shipment.booked_at).to(be_nil) }
+    end
+
+    describe '#uncancel' do
+      before { shipment.__send__(:uncancel) }
+
+      it { expect(shipment.canceled_at).to(be_nil) }
+    end
+  end
+
+  describe '#validate_pro_and_tracking_carrier_pro' do
+    let(:broker_carrier) { create(:broker_carrier, carrier: create(:carrier, :saia)) }
+    let(:carrier_name) { broker_carrier.carrier.name }
+    let(:pro) { '12345678901' }
+    let(:shipment) do
+      build(:shipment, broker_carrier:, pro:, tracking_carrier:, tracking_carrier_pickup_confirmation: nil, tracking_carrier_pro:)
+    end
+    let(:tracking_carrier) { nil }
+    let(:tracking_carrier_pro) { nil }
+
+    before { shipment.__send__(:validate_pro_and_tracking_carrier_pro) }
+
+    it { expect(shipment.errors).to(be_empty) }
+
+    context 'when the pro does not match the carrier pattern' do
+      let(:pro) { '1234' }
+
+      it { expect(shipment.errors[:base]).to(eq(["Pro 1234 is invalid for #{broker_carrier.carrier.name}"])) }
+    end
+
+    context 'when the carrier is custom' do
+      let(:broker_carrier) { create(:broker_carrier) }
+      let(:pro) { '1234' }
+
+      it { expect(shipment.errors).to(be_empty) }
+    end
+
+    context 'when the tracking carrier pro matches the pro' do
+      let(:tracking_carrier) { create(:carrier) }
+      let(:tracking_carrier_pro) { pro }
+
+      it { expect(shipment.errors[:tracking_carrier_pro]).to(eq(["cannot match pro #{pro} from #{broker_carrier.carrier.name}"])) }
+    end
+
+    context 'when the tracking carrier pickup confirmation matches the pickup confirmation' do
+      let(:shipment) do
+        build(:shipment, broker_carrier:, pickup_confirmation: 'PU1', pro:, tracking_carrier:, tracking_carrier_pickup_confirmation: 'PU1')
+      end
+      let(:tracking_carrier) { create(:carrier) }
+
+      it { expect(shipment.errors[:tracking_carrier_pickup_confirmation]).to(eq(["cannot match pickup ref PU1 from #{carrier_name}"])) }
     end
   end
 
@@ -500,8 +802,6 @@ RSpec.describe(Shipment) do
 
     let(:shipment) { build(:shipment, picked_up_at: nil, pickup_driver_assigned_at: 2.days.ago, pickup_on: 2.days.ago) }
 
-    before { create(:setting, key: 'time_zone_name', value: 'America/Los_Angeles') }
-
     it { is_expected.to(be(true)) }
 
     context 'when the freight was picked up' do
@@ -685,32 +985,31 @@ RSpec.describe(Shipment) do
     end
   end
 
-  describe '#total_broker_accessorial_charge' do
-    subject { shipment.total_broker_accessorial_charge }
+  describe '#total_accessorial_charge' do
+    let(:shipment) { build(:shipment) }
 
-    let(:shipment) { create(:shipment, :with_broker_accessorials) }
+    it { expect(shipment.total_accessorial_charge).to(eq(Money.zero)) }
 
-    it { is_expected.to(eq(Money.new(1))) }
+    context 'with accessorials' do
+      before do
+        shipment.shipment_accessorials.build(accessorial: build(:accessorial), charge: 10, cost: 4)
+        shipment.shipment_accessorials.build(accessorial: build(:accessorial), charge: nil, cost: nil)
+        shipment.shipment_accessorials.build(accessorial: build(:accessorial), charge: 5, cost: 2)
+      end
 
-    context 'without broker accessorials' do
-      let(:shipment) { create(:shipment) }
-
-      it { is_expected.to(eq(Money.new(0))) }
+      it { expect(shipment.total_accessorial_charge).to(eq(Money.from_amount(15))) }
+      it { expect(shipment.total_accessorial_cost).to(eq(Money.from_amount(6))) }
     end
   end
 
-  describe '#total_broker_accessorial_cost' do
-    subject { shipment.total_broker_accessorial_cost }
-
-    let(:shipment) { create(:shipment, :with_broker_accessorials) }
-
-    it { is_expected.to(eq(Money.new(0))) }
+  describe '#total_accessorial_cost' do
+    it { expect(build(:shipment).total_accessorial_cost).to(eq(Money.zero)) }
   end
 
   describe '#total_charges' do
     subject { shipment.total_charges }
 
-    let(:shipment) { create(:shipment, :with_broker_accessorials, carrier_charge_cents: 1_000) }
+    let(:shipment) { create(:shipment, :with_accessorials, carrier_charge_cents: 1_000) }
 
     it { is_expected.to(eq(Money.new(1_001))) }
   end
@@ -860,8 +1159,6 @@ RSpec.describe(Shipment) do
 
   describe '.missed_pickup' do
     let!(:shipment) { create(:shipment, picked_up_at: nil, pickup_driver_assigned_at: 2.days.ago, pickup_on: 2.days.ago) }
-
-    before { create(:setting, key: 'time_zone_name', value: 'America/Los_Angeles') }
 
     it { expect(described_class.missed_pickup).to(include(shipment)) }
 

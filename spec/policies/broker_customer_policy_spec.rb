@@ -8,6 +8,7 @@ RSpec.describe(BrokerCustomerPolicy) do
   it_behaves_like 'authorized_attributable_policy'
 
   describe '.lookup_alias' do
+    it { expect(described_class.lookup_alias(:index?)).to(eq(:broker?)) }
     it { expect(described_class.lookup_alias(:view_internal_notes?)).to(eq(:broker?)) }
     it { expect(described_class.lookup_alias(:view_markup?)).to(eq(:broker?)) }
   end

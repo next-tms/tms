@@ -761,6 +761,13 @@ es:
     problems:
       update:
         failure: No se pudo actualizar la excepción
+    reports:
+      create:
+        success: "Se guardó “%{name}”"
+      destroy:
+        success: "Se eliminó “%{name}”"
+      update:
+        success: "Se guardó “%{name}”"
     shipments:
       destroy:
         failure: Error al eliminar el envío

@@ -1,4 +1,12 @@
 class Report::Preset
+  class << self
+    delegate :model_name, to: :Report
+
+    def all = DEFINITIONS.keys.map { |key| new(key) }
+    def find(key) = (new(key) if DEFINITIONS.key?(key))
+    def policy_class = ReportPolicy
+  end
+
   include Report::Runnable
 
   DEFINITIONS = {
@@ -53,14 +61,9 @@ class Report::Preset
     }
   }.freeze
 
-  class << self
-    def all = DEFINITIONS.keys.map { |key| new(key) }
-    def find(key) = (new(key) if DEFINITIONS.key?(key))
-    delegate :model_name, to: :Report
-    def policy_class = ReportPolicy
-  end
-
   attr_reader :key
+
+  delegate :model_name, to: :class
 
   def initialize(key)
     @key = key
@@ -73,12 +76,10 @@ class Report::Preset
   def filters = definition[:filters]
   def from_days_ago = nil
   def headers = definition[:headers]
-  delegate :model_name, to: :class
   def name = definition[:name]
   def persisted? = true
   def preset? = true
   def record_type = 'Shipment'
-
   def to_days_ago = nil
   def to_model = self
   def to_param = key

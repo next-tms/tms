@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.describe('Broker reports') do
   let(:report_params) do
     {
-      columns: [ '', 'load_id', 'broker_customer.office_address.city' ],
+      columns: ['', 'load_id', 'broker_customer.office_address.city'],
       date_attribute: 'delivered_at',
       filters: { 'active' => 'true', 'pending_delivery' => 'true' },
       name: 'Deliveries',
@@ -32,11 +32,11 @@ RSpec.describe('Broker reports') do
       get(
         '/broker/reports/new',
         params: {
-          columns: [ 'load_id', 'broker_customer.name' ],
+          columns: ['load_id', 'broker_customer.name'],
           filters: { active: true, dispatched_by: user.id, pending_delivery: true },
           q: { Shipment::SEARCH_PREDICATE => 'Acme' },
           record_type: 'Shipment'
-        },
+        }
       )
     end
 
@@ -63,11 +63,11 @@ RSpec.describe('Broker reports') do
       it 'saves what the form sent' do
         expect(Report.last).to(
           have_attributes(
-            columns: [ 'load_id', 'broker_customer.office_address.city' ],
+            columns: ['load_id', 'broker_customer.office_address.city'],
             date_attribute: 'delivered_at',
             filters: { 'active' => 'true', 'pending_delivery' => 'true' },
-            record_type: 'Shipment',
-          ),
+            record_type: 'Shipment'
+          )
         )
       end
     end
@@ -81,7 +81,7 @@ RSpec.describe('Broker reports') do
     end
 
     context 'when previewing an invalid report' do
-      let(:params) { { preview: 'Preview', report: report_params.merge(columns: [ '' ]) } }
+      let(:params) { { preview: 'Preview', report: report_params.merge(columns: ['']) } }
 
       it { expect(response).to(have_http_status(:unprocessable_content)) }
       it { expect(response.body).to(include('Unable to preview')) }
@@ -97,16 +97,19 @@ RSpec.describe('Broker reports') do
   end
 
   describe 'PATCH /broker/reports/:id' do
-    let(:report) { create(:report, broker: user.broker, created_by: user, filters: { 'active' => true }) }
+    let(:report) { create(:report, created_by: user, filters: { 'active' => true }) }
 
-    before { patch("/broker/reports/#{report.id}", params: { commit: 'Save', from: '2026-10-01', report: report_params.except(:filters), to: '2026-10-15' }) }
+    before do
+      patch("/broker/reports/#{report.id}",
+            params: { commit: 'Save', from: '2026-10-01', report: report_params.except(:filters), to: '2026-10-15' })
+    end
 
     it { expect(response).to(redirect_to("/broker/reports/#{report.id}?from=2026-10-01&to=2026-10-15")) }
     it { expect(report.reload).to(have_attributes(filters: {}, name: 'Deliveries')) }
   end
 
   describe 'GET /broker/reports/:id' do
-    let(:report) { create(:report, broker: user.broker, created_by: user, date_attribute: 'created_at') }
+    let(:report) { create(:report, created_by: user, date_attribute: 'created_at') }
 
     before { get("/broker/reports/#{report.id}") }
 
