@@ -103,9 +103,20 @@ RSpec.describe('Broker::Carriers::BrokerCarriers') do
       { encrypted_ach_account_number: '1234', encrypted_ach_bank_name: 'First Bank', encrypted_ach_routing_number: '123456789' }
     end
 
-    before { patch("#{path}/#{broker_carrier.id}", params: { broker_carrier: ach_attributes }) }
+    let(:broker_carrier_attributes) { ach_attributes }
+
+    before { patch("#{path}/#{broker_carrier.id}", params: { broker_carrier: broker_carrier_attributes }) }
 
     it { is_expected.to(redirect_to("#{path}/#{broker_carrier.id}")) }
     it { expect(broker_carrier.reload).to(have_attributes(ach_attributes)) }
+
+    context 'when API credentials change' do
+      let(:broker_carrier) { create(:broker_carrier, carrier:, password: 'old', shipments: [shipment], username: 'acme') }
+      let(:broker_carrier_attributes) { { password: 'new' } }
+      let(:carrier) { create(:carrier, :saia) }
+      let(:shipment) { create(:shipment) }
+
+      it { expect(Shipment::TrackManyJob).to(have_been_enqueued.with([shipment.id])) }
+    end
   end
 end
