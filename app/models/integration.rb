@@ -1,6 +1,6 @@
 class Integration < ApplicationRecord
   class << self
-    def connected?(kind) = where(kind:).any?(&:connected?)
+    def enabled?(kind) = where(kind:).any?(&:connected?)
   end
 
   SERVICES = { quickbooks: 'Accounting::QuickBooks::Service', wave: 'Accounting::Wave::Service' }.freeze
