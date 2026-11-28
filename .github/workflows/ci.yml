@@ -104,7 +104,14 @@ jobs:
           restore-keys: bootsnap-${{ runner.os }}-
       - name: Set up database
         run: bin/rails db:create db:schema:load
+      - name: Cache assets
+        id: cache-assets
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          key: assets-${{ runner.os }}-${{ hashFiles('Gemfile.lock', 'app/assets/stylesheets/**', 'config/initializers/assets.rb', 'vendor/assets/stylesheets/**') }}
+          path: app/assets/builds
       - name: Build assets
+        if: steps.cache-assets.outputs.cache-hit != 'true'
         run: bin/rails dartsass:build
       - name: Run tests
         run: bundle exec rspec
