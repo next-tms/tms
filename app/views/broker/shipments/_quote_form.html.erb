@@ -16,7 +16,7 @@
     <div class="col-sm-6 col-md-3">
       <p class="col-title"><%= icon 'solid', 'industry', 'Shipper' %></p>
 
-      <div data-autofill-shipper-target="shipperAddress" data-controller="address">
+      <div data-autofill-shipper-target="shipperAddress" <%= tag.attributes(data: address_controller_data) %>>
         <%= f.fields_for :shipper_address do |shipper_address_form| %>
           <%= shipper_address_form.select :country_alpha2, country_options(Grid::ORM::Country.order(:name), shipper_address_form.object.country_alpha2), { selected: (shipper_address_form.object.country_alpha2.blank? ? Setting.mailing_address!.country_alpha2 : shipper_address_form.object.country_alpha2) }, data: { action: 'address#handle', 'address-target': 'country' }, class: 'form-select' %>
           <%= shipper_address_form.text_field :zip_code, data: { address_target: 'postalCode' } %>
@@ -29,7 +29,7 @@
     <div class="col-sm-6 col-md-3">
       <p class="col-title"><%= icon 'solid', 'cart-arrow-down', 'Receiver' %></p>
 
-      <div data-controller="address">
+      <div <%= tag.attributes(data: address_controller_data) %>>
         <%= f.fields_for :receiver_address do |receiver_address_form| %>
           <%= receiver_address_form.select :country_alpha2, country_options(BrokerCountry.countries.order(:name), receiver_address_form.object.country_alpha2), { selected: (receiver_address_form.object.country_alpha2.blank? ? Setting.mailing_address!.country_alpha2 : receiver_address_form.object.country_alpha2) }, data: { action: 'address#handle', 'address-target': 'country' }, class: 'form-select' %>
           <%= receiver_address_form.text_field :zip_code, data: { address_target: 'postalCode' } %>

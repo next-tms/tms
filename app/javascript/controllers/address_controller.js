@@ -12,6 +12,8 @@ export default class extends Controller {
         'validateAddressSuccess'
     ]
 
+    static values = { regionMismatch: String }
+
     connect(e) {
         this.handle()
 
@@ -200,8 +202,9 @@ export default class extends Controller {
             return
         }
 
-        const region = select.selectedOptions[0]?.text
-        window.alert(this.postalCodeLabel + ' ' + this.postalCodeTarget.value + ' is not in ' + region + '.')
+        const values = { postal_code: this.postalCodeTarget.value, postal_code_label: this.postalCodeLabel, region: select.selectedOptions[0]?.text }
+
+        window.alert(this.regionMismatchValue.replace(/%\{(\w+)\}/g, (match, key) => values[key] ?? match))
     }
 
     updatePostalCodes(country) {

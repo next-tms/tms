@@ -631,6 +631,8 @@ eo:
           attributes:
             nmfc:
               invalid: ne havas la ĝustan formaton
+  addresses:
+    region_mismatch: "%{postal_code_label} %{postal_code} ne estas en %{region}."
   api_key_mailer:
     expiring:
       body: Via API-ŝlosilo “%{name}” eksvalidiĝos je %{expires_at}. Petoj, kiuj uzas ĝin, malsukcesos poste. Renovigu la ŝlosilon por ricevi anstataŭaĵon.
@@ -788,6 +790,17 @@ eo:
       lane_changed: "La poŝtkodo de la sendinto aŭ ricevonto diferencas de la prezigita sendaĵo. Prezigu la sendaĵon denove."
       picked_up: "La sendaĵo jam estis prenita, do ĝi ne povas esti ŝanĝita aŭ nuligita."
       unbookable_rate: "Prezoferto “%{rate_quote_id}” ne povas esti mendita. Ĝi estas nekonata, eksvalidiĝinta aŭ jam mendita."
+  countries:
+    postal_code_labels:
+      at: PLZ
+      br: CEP
+      ch: PLZ
+      de: PLZ
+      gb: Poŝtkodo
+      ie: Eircode
+      in: PIN
+      it: CAP
+      us: ZIP Code
   date:
     formats:
       numeric: "%Y-%m-%d"
@@ -914,10 +927,62 @@ eo:
         password: Nova pasvorto
         password_confirmation: Konfirmu la novan pasvorton
         phone: Via telefono
+  layouts:
+    footer:
+      trademarks:
+        zip_code: ZIP Code™ estas varmarko de United States Postal Service.
   locale_name: Esperanto
   mcp:
     errors:
       rate_limited: Tro da petoj. Atendu la nombron da sekundoj en la kapo Retry-After, poste reprovu.
+  report_presets:
+    customer-report:
+      description: Liveritaj sendaĵoj kun referencoj, itineroj, datoj, varoj kaj prezo.
+      headers:
+        accessorial_list: Kromaj servoj
+        average_density: Meza denso
+        bol: BOL
+        carrier_name: Transportisto
+        customer_reference: PO
+        delivery_date: Liverdato
+        freight_class_list: Frajta(j) klaso(j)
+        item_summaries: Priskribo
+        load_id: Ŝarĝo
+        loose_pieces_count: Kvanto de malfiksaj pecoj
+        palletized_count: Kvanto sur paledoj/en kestoj
+        pickup_date: Ŝarĝiga dato
+        receiver_address:
+          city: Cela urbo
+          zip_code: Cela ZIP Code
+        receiver_name: Celo
+        receiver_state: Cela ŝtato
+        shipper_address:
+          city: Origina urbo
+          zip_code: Origina ZIP Code
+        shipper_name: Origino
+        shipper_reference: SO
+        shipper_state: Origina ŝtato
+        status: Stato
+        total_charges: Prezo
+        total_item_weight: Tuta pezo (funtoj)
+      name: Klienta raporto
+    freight-report:
+      description: Sendaĵoj kun itineroj, varpriskriboj, denso, pezo, frajtaj klasoj kaj prezo.
+      headers:
+        accessorial_list: Kromaj servoj
+        average_density: Denso
+        calculated_freight_class_list: Frajta(j) klaso(j)
+        item_description_list: Priskribo
+        load_id: Ŝarĝo
+        loose_pieces_count: Ne sur paledoj/en kestoj
+        palletized_count: Sur paledoj/en kestoj
+        receiver_address:
+          zip_code: Cela ZIP Code
+        shipper_address:
+          zip_code: Origina ZIP Code
+        total_charges: Prezo
+        total_item_weight: Pezo (lb)
+      name: Frajta raporto
   settings:
     automatically_authorize_receivables: Ĉu aŭtomate rajtigi ricevendaĵon post kreado?
     automatically_update_shipment_tracking_based_on_carrier_apis: Ĉu aŭtomate ĝisdatigi la spurajn informojn de sendaĵoj laŭ la API-oj de transportistoj?

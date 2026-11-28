@@ -1,14 +1,9 @@
 class CountriesController < ApplicationController
   before_action :set_country
 
-  def show
-    respond_to do |format|
-      format.json do
-        expires_in(1.day, public: true)
-        stale?(@country, @regions, public: true)
-      end
-    end
-  end
+  etag { I18n.locale }
+
+  def show = stale?(@country, @regions)
 
   private
 

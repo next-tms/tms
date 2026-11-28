@@ -11,53 +11,49 @@ class Report::Preset
 
   DEFINITIONS = {
     'customer-report' => {
-      description: 'Delivered shipments with references, lanes, dates, items, and price.',
-      headers: {
-        'load_id' => 'Load',
-        'shipper_reference' => 'SO',
-        'customer_reference' => 'PO',
-        'bol' => 'BOL',
-        'carrier_name' => 'Carrier',
-        'shipper_name' => 'Origin',
-        'shipper_address.city' => 'Origin City',
-        'shipper_state' => 'Origin State',
-        'shipper_address.zip_code' => 'Origin ZIP Code',
-        'receiver_name' => 'Destination',
-        'receiver_address.city' => 'Destination City',
-        'receiver_state' => 'Destination State',
-        'receiver_address.zip_code' => 'Destination ZIP Code',
-        'pickup_date' => 'Pickup Date',
-        'delivery_date' => 'Delivery Date',
-        'item_summaries' => 'Description',
-        'average_density' => 'Average Density',
-        'total_item_weight' => 'Total Weight (Pounds)',
-        'palletized_count' => 'Palletized/Crated Count',
-        'loose_pieces_count' => 'Loose Pieces Count',
-        'total_charges' => 'Price',
-        'freight_class_list' => 'Freight Class(es)',
-        'accessorial_list' => 'Accessorials',
-        'status' => 'Status'
-      },
-      filters: { 'status_in' => ['delivered'] },
-      name: 'Customer Report'
+      columns: [
+        'load_id',
+        'shipper_reference',
+        'customer_reference',
+        'bol',
+        'carrier_name',
+        'shipper_name',
+        'shipper_address.city',
+        'shipper_state',
+        'shipper_address.zip_code',
+        'receiver_name',
+        'receiver_address.city',
+        'receiver_state',
+        'receiver_address.zip_code',
+        'pickup_date',
+        'delivery_date',
+        'item_summaries',
+        'average_density',
+        'total_item_weight',
+        'palletized_count',
+        'loose_pieces_count',
+        'total_charges',
+        'freight_class_list',
+        'accessorial_list',
+        'status'
+      ],
+      filters: { 'status_in' => ['delivered'] }
     },
     'freight-report' => {
-      description: 'Shipments with lanes, item descriptions, density, weight, freight classes, and price.',
-      headers: {
-        'load_id' => 'Load',
-        'shipper_address.zip_code' => 'Origin ZIP Code',
-        'receiver_address.zip_code' => 'Destination ZIP Code',
-        'item_description_list' => 'Description',
-        'average_density' => 'Density',
-        'total_item_weight' => 'Weight (lbs)',
-        'palletized_count' => 'Palletized/Crated',
-        'loose_pieces_count' => 'Non-Palletized/Crated',
-        'calculated_freight_class_list' => 'Freight Class(es)',
-        'accessorial_list' => 'Accessorials',
-        'total_charges' => 'Price'
-      },
-      filters: {},
-      name: 'Freight Report'
+      columns: [
+        'load_id',
+        'shipper_address.zip_code',
+        'receiver_address.zip_code',
+        'item_description_list',
+        'average_density',
+        'total_item_weight',
+        'palletized_count',
+        'loose_pieces_count',
+        'calculated_freight_class_list',
+        'accessorial_list',
+        'total_charges'
+      ],
+      filters: {}
     }
   }.freeze
 
@@ -69,14 +65,14 @@ class Report::Preset
     @key = key
   end
 
-  def cache_key = "report/presets/#{key}/#{Digest::MD5.hexdigest(definition.to_json)}"
-  def columns = headers.keys
+  def cache_key = "report/presets/#{key}/#{Digest::MD5.hexdigest([definition, description, headers, name].to_json)}"
+  def columns = definition[:columns]
   def date_attribute = 'created_at'
-  def description = definition[:description]
+  def description = translate(:description)
   def filters = definition[:filters]
   def from_days_ago = nil
-  def headers = definition[:headers]
-  def name = definition[:name]
+  def headers = columns.index_with { |column| translate("headers.#{column}") }
+  def name = translate(:name)
   def persisted? = true
   def preset? = true
   def record_type = 'Shipment'
@@ -87,4 +83,5 @@ class Report::Preset
   private
 
   def definition = DEFINITIONS.fetch(key)
+  def translate(attribute) = I18n.t(attribute, scope: [:report_presets, key])
 end

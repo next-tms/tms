@@ -1,7 +1,7 @@
 <div class="form-group form-row">
   <label class="col-form-label col-sm-2">Address</label>
 
-  <div class="col-sm-10" data-controller="address">
+  <div class="col-sm-10" <%= tag.attributes(data: address_controller_data) %>>
     <%= f.fields_for :address do |address_form| %>
       <%= address_form.select :country_alpha2, country_options(BrokerCountry.countries.order(:name), address_form.object.country_alpha2), { hide_label: true }, data: { action: 'address#handle', 'address-target': 'country' }, class: 'form-select' %>
       <%= address_form.text_field :street, hide_label: true, placeholder: true %>

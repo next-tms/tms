@@ -27,9 +27,9 @@ en:
             accessorials:
               unserviceable: "are not offered: %{codes}"
             consignee_zip:
-              unknown: is not a known zip code
+              unknown: is not a known ZIP Code
             shipper_zip:
-              unknown: is not a known zip code
+              unknown: is not a known ZIP Code
         broker_ware/shipment_payload:
           attributes:
             shipment_status:
@@ -668,6 +668,8 @@ en:
           attributes:
             nmfc:
               invalid: is not in the correct format
+  addresses:
+    region_mismatch: "%{postal_code_label} %{postal_code} is not in %{region}."
   api_key_mailer:
     expiring:
       body: Your API key “%{name}” expires %{expires_at}. Requests that use it will fail after that. Roll the key to get a replacement.
@@ -822,9 +824,20 @@ en:
     shipments:
       index:
         unknown_status: Status “%{status}” is unknown.
-      lane_changed: The shipper or consignee zip code differs from the rated shipment. Rate the shipment again.
+      lane_changed: The shipper or consignee ZIP Code differs from the rated shipment. Rate the shipment again.
       picked_up: The shipment was already picked up, so it cannot be changed or canceled.
       unbookable_rate: Rate quote “%{rate_quote_id}” cannot be booked. It is unknown, expired, or already booked.
+  countries:
+    postal_code_labels:
+      at: PLZ
+      br: CEP
+      ch: PLZ
+      de: PLZ
+      gb: Postcode
+      ie: Eircode
+      in: PIN
+      it: CAP
+      us: ZIP Code
   date:
     formats:
       numeric: "%m/%d/%y"
@@ -951,10 +964,62 @@ en:
         password: New password
         password_confirmation: Confirm new password
         phone: Your phone
+  layouts:
+    footer:
+      trademarks:
+        zip_code: ZIP Code™ is a trademark of the United States Postal Service.
   locale_name: English (US)
   mcp:
     errors:
       rate_limited: Too many requests. Wait for the number of seconds in the Retry-After header, then try again.
+  report_presets:
+    customer-report:
+      description: Delivered shipments with references, lanes, dates, items, and price.
+      headers:
+        accessorial_list: Accessorials
+        average_density: Average Density
+        bol: BOL
+        carrier_name: Carrier
+        customer_reference: PO
+        delivery_date: Delivery Date
+        freight_class_list: Freight Class(es)
+        item_summaries: Description
+        load_id: Load
+        loose_pieces_count: Loose Pieces Count
+        palletized_count: Palletized/Crated Count
+        pickup_date: Pickup Date
+        receiver_address:
+          city: Destination City
+          zip_code: Destination ZIP Code
+        receiver_name: Destination
+        receiver_state: Destination State
+        shipper_address:
+          city: Origin City
+          zip_code: Origin ZIP Code
+        shipper_name: Origin
+        shipper_reference: SO
+        shipper_state: Origin State
+        status: Status
+        total_charges: Price
+        total_item_weight: Total Weight (Pounds)
+      name: Customer Report
+    freight-report:
+      description: Shipments with lanes, item descriptions, density, weight, freight classes, and price.
+      headers:
+        accessorial_list: Accessorials
+        average_density: Density
+        calculated_freight_class_list: Freight Class(es)
+        item_description_list: Description
+        load_id: Load
+        loose_pieces_count: Non-Palletized/Crated
+        palletized_count: Palletized/Crated
+        receiver_address:
+          zip_code: Destination ZIP Code
+        shipper_address:
+          zip_code: Origin ZIP Code
+        total_charges: Price
+        total_item_weight: Weight (lbs)
+      name: Freight Report
   settings:
     automatically_authorize_receivables: Automatically authorize receivable after creation?
     automatically_update_shipment_tracking_based_on_carrier_apis: Automatically update shipment tracking information based on carrier API's?
