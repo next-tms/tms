@@ -24,7 +24,7 @@
           <% end %>
 
           <% unless real_pro(@receivable.shipment).blank? %>
-            <th>Pro</th>
+            <th><%= Shipment.human_attribute_name(:pro) %></th>
           <% end %>
 
           <th>Due</th>

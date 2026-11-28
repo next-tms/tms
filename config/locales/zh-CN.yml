@@ -78,7 +78,7 @@ zh-CN:
         encrypted_ach_bank_name: ACH 银行名称
         encrypted_ach_routing_number: ACH 路由号
         encrypted_api_key: API 密钥
-        ignore_bol_requires_tracking_number: 无 PRO 号时生成提单
+        ignore_bol_requires_tracking_number: 无跟踪号时生成提单
         password: 密码
         quote_padding: 报价附加额
         username: 用户名
@@ -225,14 +225,14 @@ zh-CN:
         notes: 备注
         paid: 已付金额
         payment: 付款
-        pro: PRO 号
+        pro: 跟踪号
         shipment: 货运
         shipment_load_id: 货运
       pickup:
         confirmed_at: 确认时间
         dispatcher: 调度员
         pickup_confirmation: 提货确认号
-        pro: PRO 号
+        pro: 跟踪号
         rate: 运价
         requested_at: 请求时间
         shipment: 货运
@@ -315,6 +315,7 @@ zh-CN:
         charges_confirmed: 费用已确认
         created_by: 创建人
         customer_notes: 客户备注
+        customer_pro: 跟踪号
         customer_reference: 采购订单号
         delivered_at: 送达时间
         delivery_appointment_at: 送货预约时间
@@ -341,7 +342,7 @@ zh-CN:
         pickup_on: 提货日期
         pickup_request: 提货请求
         priority: 优先级
-        pro: PRO 号
+        pro: 跟踪号
         promised_delivery_by: 承诺送达
         public_notes: 公开备注
         quote_id: 报价号
@@ -364,7 +365,7 @@ zh-CN:
         tracking_carrier: 跟踪承运商
         tracking_carrier_id: 跟踪承运商
         tracking_carrier_pickup_confirmation: 跟踪承运商提货确认号
-        tracking_carrier_pro: 跟踪承运商 PRO 号
+        tracking_carrier_pro: 跟踪承运商跟踪号
         truckload: 整车
         updated_by: 更新人
         value: 申报价值
@@ -631,6 +632,12 @@ zh-CN:
           attributes:
             nmfc:
               invalid: 格式不正确
+        shipment:
+          attributes:
+            pro:
+              invalid_for_carrier: "%{value} 对 %{carrier} 无效"
+            tracking_carrier_pro:
+              matches_pro: 不能与 %{carrier} 的跟踪号 %{value} 相同
   addresses:
     region_mismatch: "%{postal_code_label} %{postal_code} 不在 %{region}。"
   api_key_mailer:
@@ -685,7 +692,6 @@ zh-CN:
         bol: 提单号
         customer_reference: 采购订单号
         pickup_confirmation: 提货号
-        pro: PRO 号
         quote_id: 报价号
         shipper_reference: 销售订单号
   broker:
@@ -773,6 +779,10 @@ zh-CN:
       destroy:
         failure: 删除货运时出错
         success: 货运已删除
+      menu:
+        missing_pro: 缺少跟踪号
+      missing_pro:
+        title: 缺少跟踪号
     users:
       update:
         success: 用户已成功更新

@@ -516,7 +516,7 @@ RSpec.describe(Shipment) do
     context 'when the pro does not match the carrier pattern' do
       let(:pro) { '1234' }
 
-      it { expect(shipment.errors[:base]).to(eq(["Pro 1234 is invalid for #{broker_carrier.carrier.name}"])) }
+      it { expect(shipment.errors).to(be_added(:pro, :invalid_for_carrier, carrier: broker_carrier.carrier.name)) }
     end
 
     context 'when the carrier is custom' do
@@ -530,7 +530,7 @@ RSpec.describe(Shipment) do
       let(:tracking_carrier) { create(:carrier) }
       let(:tracking_carrier_pro) { pro }
 
-      it { expect(shipment.errors[:tracking_carrier_pro]).to(eq(["cannot match pro #{pro} from #{broker_carrier.carrier.name}"])) }
+      it { expect(shipment.errors).to(be_added(:tracking_carrier_pro, :matches_pro, carrier: broker_carrier.carrier.name)) }
     end
 
     context 'when the tracking carrier pickup confirmation matches the pickup confirmation' do

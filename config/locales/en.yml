@@ -92,7 +92,7 @@ en:
         encrypted_ach_bank_name: ACH bank name
         encrypted_ach_routing_number: "ACH routing #"
         encrypted_api_key: API key
-        ignore_bol_requires_tracking_number: Generate BOL without PRO
+        ignore_bol_requires_tracking_number: Generate BOL without tracking number
         password: Password
         quote_padding: Quote padding
         username: Username
@@ -239,14 +239,14 @@ en:
         notes: Remark
         paid: Paid
         payment: Payment
-        pro: "PRO #"
+        pro: "Tracking #"
         shipment: Load
         shipment_load_id: Load
       pickup:
         confirmed_at: Confirmed
         dispatcher: Dispatcher
         pickup_confirmation: "PU #"
-        pro: "PRO #"
+        pro: "Tracking #"
         rate: Rate
         requested_at: Requested
         shipment: Load
@@ -336,7 +336,7 @@ en:
         charges_confirmed: Charges confirmed
         created_by: Created by
         customer_notes: Customer notes
-        customer_pro: "PRO #"
+        customer_pro: "Tracking #"
         customer_reference: "PO #"
         delivered_at: Delivered
         delivery_appointment_at: Delivery appointment time
@@ -370,7 +370,7 @@ en:
         pickup_on: Pickup date
         pickup_request: Pickup request
         priority: Priority
-        pro: "PRO #"
+        pro: "Tracking #"
         promised_delivery_by: Promised delivery
         public_notes: Public notes
         quote_id: "Quote #"
@@ -398,7 +398,7 @@ en:
         tracking_carrier: Tracking carrier
         tracking_carrier_id: Tracking carrier
         tracking_carrier_pickup_confirmation: "Tracking carrier PU #"
-        tracking_carrier_pro: "Tracking carrier PRO #"
+        tracking_carrier_pro: "Tracking carrier tracking #"
         truckload: Truckload
         updated_by: Updated by
         value: Declared value
@@ -668,6 +668,12 @@ en:
           attributes:
             nmfc:
               invalid: is not in the correct format
+        shipment:
+          attributes:
+            pro:
+              invalid_for_carrier: "%{value} is not valid for %{carrier}"
+            tracking_carrier_pro:
+              matches_pro: "cannot match the %{carrier} tracking # %{value}"
   addresses:
     region_mismatch: "%{postal_code_label} %{postal_code} is not in %{region}."
   api_key_mailer:
@@ -722,7 +728,6 @@ en:
         bol: "BOL #"
         customer_reference: "PO #"
         pickup_confirmation: "Pickup #"
-        pro: "Pro #"
         quote_id: "Quote #"
         shipper_reference: "SO #"
   broker:
@@ -810,6 +815,10 @@ en:
       destroy:
         failure: Error deleting shipment
         success: Shipment deleted
+      menu:
+        missing_pro: "Missing Tracking #"
+      missing_pro:
+        title: "Missing Tracking #"
     users:
       update:
         success: Successfully Updated User
@@ -859,6 +868,9 @@ en:
       sailed: "%{model_name} left %{city}, %{region_abbreviation} %{country_alpha2} by ship"
       trailer_closed: "%{model_name} was in a closed trailer in %{city}, %{region_abbreviation} %{country_alpha2}"
       trailer_unloaded: "%{model_name} was unloaded in %{city}, %{region_abbreviation} %{country_alpha2}"
+  documents:
+    shipment:
+      pro: PRO
   dsdc:
     bols:
       broker_bol_failed: The bill of lading PDF could not be created. Download it later from the shipment.

@@ -32,7 +32,7 @@
           <% end %>
 
           <% unless real_pro(@shipment).blank? %>
-            <th>Pro</th>
+            <th><%= Shipment.human_attribute_name(:pro) %></th>
           <% end %>
         </tr>
       </thead>
