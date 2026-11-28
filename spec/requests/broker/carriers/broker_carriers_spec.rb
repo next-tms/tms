@@ -25,6 +25,22 @@ RSpec.describe('Broker::Carriers::BrokerCarriers') do
     it { is_expected.to(have_http_status(:ok)) }
     it { expect(assigns(:broker_carriers)).to(contain_exactly(broker_carrier, other_broker_carrier)) }
     it { expect(response.body).to(include(ERB::Util.html_escape(customer_name), "#{path}/#{broker_carrier.id}")) }
+
+    context 'when CSV' do
+      before { get("#{path}.csv") }
+
+      it { is_expected.to(have_http_status(:ok)) }
+      it { expect(response.media_type).to(eq('text/csv')) }
+      it { expect(response.body).to(include(broker_carrier.name)) }
+      it { expect(response.body).not_to(include(BrokerCarrier.human_attribute_name(:password))) }
+    end
+
+    context 'when YAML' do
+      before { get("#{path}.yaml") }
+
+      it { is_expected.to(have_http_status(:ok)) }
+      it { expect(response.media_type).to(eq('application/x-yaml')) }
+    end
   end
 
   describe 'GET /broker/carriers/:carrier_id/accounts/:id' do

@@ -1,11 +1,13 @@
 class BrokerCustomer < ApplicationRecord
   class << self
     def companyable_order = joins(:customer).order('customers.name')
-    def ransackable_associations(_auth_object = nil) = ['customer']
+    def method_preloads = { name: :customer }
+    def ransackable_associations(_auth_object = nil) = ['customer', 'office_address', 'primary_pickup_address']
   end
 
   include ::Instigatable
   include AccountingSyncable
+  include AuthorizedAttributable
   include BrokerCustomer::Instigatable
   include Companyable
 

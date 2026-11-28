@@ -301,11 +301,16 @@ en:
         description: Description
       region:
         iso_3166_2: ISO 3166-2
+      report:
+        broker_customer_id: Customer
+        date_attribute: Date
       setting:
         key: Key
         value: Value
       shipment:
+        accessorial_list: Accessorials
         applied_rate: Rate
+        average_density: Average density
         bol: "BOL #"
         bol_notes: BOL notes
         booked_at: Booked
@@ -321,18 +326,22 @@ en:
         broker_label: Shipping label
         broker_notes: Internal notes
         broker_quote: Quote
+        calculated_freight_class_list: Calculated freight classes
         canceled_at: Canceled
         carrier_bol: Scanned bill of lading
         carrier_charge: Linehaul charge
         carrier_cost: Linehaul cost
+        carrier_name: Carrier
         carrier_pod: Proof of delivery
         charges_confirmed: Charges confirmed
         created_by: Created by
         customer_notes: Customer notes
+        customer_pro: "PRO #"
         customer_reference: "PO #"
         delivered_at: Delivered
         delivery_appointment_at: Delivery appointment time
         delivery_appointment_on: Delivery appointment
+        delivery_date: Delivery date
         delivery_eta_on: Delivery ETA
         delivery_hours_end_at: Delivery hours end
         delivery_hours_start_at: Delivery hours start
@@ -340,14 +349,20 @@ en:
         dispatched_at: Dispatched
         dispatcher: Dispatcher
         dispatcher_id: Dispatcher
+        freight_class_list: Freight classes
+        item_description_list: Item descriptions
+        item_summaries: Items
         lift_gate_delivery: Lift gate delivery
         lift_gate_pickup: Lift gate pickup
         load_id: "Load #"
+        loose_pieces_count: Loose pieces
         lost_on: Lost on
         out_for_delivery_at: Out for delivery
+        palletized_count: Palletized or crated pieces
         pending_appointment_since: Appointment pending since
         picked_up_at: Picked up
         pickup_confirmation: "PU #"
+        pickup_date: Pickup date
         pickup_driver_assigned_at: Driver assigned
         pickup_eta_at: Pickup ETA
         pickup_hours_end_at: Pickup hours end
@@ -365,16 +380,21 @@ en:
         receiver_contact_email: Receiver email
         receiver_contact_name: Receiver contact
         receiver_contact_phone: Receiver phone
+        receiver_name: Receiver name
+        receiver_state: Destination state
         shipper_address: Shipper
         shipper_contact_email: Shipper email
         shipper_contact_name: Shipper contact
         shipper_contact_phone: Shipper phone
+        shipper_name: Shipper name
         shipper_reference: "SO #"
+        shipper_state: Origin state
         status: Status
         total_charges: Charge
         total_charges_cents: Charge
         total_cost: Carrier cost
         total_cost_cents: Carrier cost
+        total_item_weight: Total weight (lbs)
         tracking_carrier: Tracking carrier
         tracking_carrier_id: Tracking carrier
         tracking_carrier_pickup_confirmation: "Tracking carrier PU #"
@@ -546,6 +566,9 @@ en:
       receivable_item:
         one: Receivable Item
         other: Receivable Items
+      report:
+        one: Report
+        other: Reports
       setting:
         one: Setting
         other: Settings
@@ -774,6 +797,13 @@ en:
     problems:
       update:
         failure: Unable to update exception
+    reports:
+      create:
+        success: "Saved “%{name}”"
+      destroy:
+        success: "Deleted “%{name}”"
+      update:
+        success: "Saved “%{name}”"
     shipments:
       destroy:
         failure: Error deleting shipment

@@ -1,6 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe(Receivable) do
+  it_behaves_like 'authorized_attributable'
   it_behaves_like 'discussable'
   it_behaves_like 'monetized sums', :balance, :total
 
@@ -8,6 +9,8 @@ RSpec.describe(Receivable) do
     it { expect(described_class.ransackable_attributes(build(:customer_user))).to(include(*described_class::CHARGE_COLUMNS)) }
     it { expect(described_class.ransackable_attributes(build(:carrier_user))).not_to(include('total_cents')) }
     it { expect(described_class.ransackable_attributes).not_to(include('total_cents')) }
+    it { expect(described_class.ransackable_attributes(create(:broker_user))).to(include('balance_cents', 'total_cents')) }
+    it { expect(described_class.ransackable_attributes(create(:broker_user))).not_to(include('balance', 'total')) }
   end
 
   describe '#missing_carrier_bol?' do

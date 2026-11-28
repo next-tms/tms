@@ -1,8 +1,8 @@
 FactoryBot.define do
   factory :accessorial do
     broker_only { false }
-    code { 'MyString' }
+    sequence(:code) { |number| "CODE#{number}" }
     fee { false }
-    name { 'MyString' }
+    sequence(:name) { |number| "Accessorial #{number}" }
   end
 end

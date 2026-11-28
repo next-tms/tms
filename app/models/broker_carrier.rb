@@ -1,10 +1,12 @@
 class BrokerCarrier < ApplicationRecord
   class << self
     def companyable_order = joins(:carrier).merge(Carrier.order(:name))
+    def method_preloads = { name: [:carrier, { broker_customer: :customer }] }
     def ransackable_associations(auth_object = nil) = ['broker_customer', 'carrier'] - private_associations(auth_object)
   end
 
   include AccountingSyncable
+  include AuthorizedAttributable
 
   CREDENTIAL_TYPE_COLUMNS = {
     api: %i[username password],

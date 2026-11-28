@@ -761,6 +761,13 @@ tl:
     problems:
       update:
         failure: Hindi ma-update ang exception
+    reports:
+      create:
+        success: "Na-save ang “%{name}”"
+      destroy:
+        success: "Na-delete ang “%{name}”"
+      update:
+        success: "Na-save ang “%{name}”"
     shipments:
       destroy:
         failure: Nagka-error sa pagbura ng kargamento

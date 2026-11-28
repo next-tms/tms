@@ -1,8 +1,6 @@
 class Item < ApplicationRecord
   FREIGHT_CLASSES = [55, 60, 65, 70, 77.5, 85, 92.5, 100, 110, 125, 150, 175, 200, 250, 300, 400].freeze
 
-  scope :packaging, ->(packaging) { where(packaging:) }
-
   audited associated_with: :shipment
 
   belongs_to :packaging
@@ -57,6 +55,12 @@ class Item < ApplicationRecord
   end
 
   def pallet_or_crate? = ['crate', 'drum', 'pallet', 'tote'].include?(packaging.name)
+
+  def summary
+    dimensions = [l, w, h].all?(&:present?) ? "#{l}x#{w}x#{h}" : '<Unspecified Dimensions>'
+
+    "#{quantity} #{packaging&.name} #{desc} #{dimensions} Class #{display_freight_class}".squish
+  end
 
   def short_side
     return [l, w].min if l && w && h

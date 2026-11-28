@@ -1,0 +1,12 @@
+<% provide :title, 'Edit' %>
+
+<%= render 'member_header' %>
+
+<%= render 'form' %>
+
+<%= button_to 'Delete',
+              [ :broker, @report ],
+              class: 'btn btn-danger',
+              form: { data: { turbo_confirm: "Delete #{@report.name_was}?" } },
+              method: :delete
+%>

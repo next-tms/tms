@@ -760,6 +760,13 @@ eo:
     problems:
       update:
         failure: Ne eblis ĝisdatigi la escepton
+    reports:
+      create:
+        success: "Konservis “%{name}”"
+      destroy:
+        success: "Forigis “%{name}”"
+      update:
+        success: "Konservis “%{name}”"
     shipments:
       destroy:
         failure: Eraro dum forigo de la sendaĵo

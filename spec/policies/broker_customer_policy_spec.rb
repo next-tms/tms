@@ -1,11 +1,14 @@
 require 'rails_helper'
 
 RSpec.describe(BrokerCustomerPolicy) do
-  let(:broker_customer) { create(:broker_customer) }
-  let!(:other_broker_customer) { create(:broker_customer) }
   let(:policy) { described_class.new(broker_customer, authorizable:) }
+  let!(:other_broker_customer) { create(:broker_customer) }
+  let(:broker_customer) { create(:broker_customer) }
+
+  it_behaves_like 'authorized_attributable_policy'
 
   describe '.lookup_alias' do
+    it { expect(described_class.lookup_alias(:index?)).to(eq(:broker?)) }
     it { expect(described_class.lookup_alias(:view_internal_notes?)).to(eq(:broker?)) }
     it { expect(described_class.lookup_alias(:view_markup?)).to(eq(:broker?)) }
   end
@@ -29,6 +32,22 @@ RSpec.describe(BrokerCustomerPolicy) do
       let(:authorizable) { build(:customer_user, companyable: broker_customer) }
 
       it { is_expected.to(contain_exactly(broker_customer)) }
+    end
+  end
+
+  describe '#index?' do
+    subject { policy.apply(:index?) }
+
+    context 'when authorizable.broker?' do
+      let(:authorizable) { build(:broker_user) }
+
+      it { is_expected.to(be(true)) }
+    end
+
+    context 'when authorizable.customer?' do
+      let(:authorizable) { build(:customer_user) }
+
+      it { is_expected.to(be(false)) }
     end
   end
 

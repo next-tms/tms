@@ -1,0 +1,35 @@
+<% if exportable? %>
+  <% default_columns = ExportColumns.new(export_record_class, current_user).default %>
+  <% modal_id = "export-modal-#{export_record_class.model_name.param_key}" %>
+
+  <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#<%= modal_id %>">
+    <%= icon('solid', 'download', 'Export') %>
+  </button>
+
+  <div class="modal fade" id="<%= modal_id %>" tabindex="-1" aria-labelledby="<%= modal_id %>-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+      <%= form_with url: url_for(format: :csv), method: :get, class: 'modal-content', data: { turbo: false } do %>
+        <%= query_hidden_fields(request.query_parameters.except('columns', 'page')) %>
+
+        <div class="modal-header">
+          <h5 class="modal-title" id="<%= modal_id %>-title">Export <%= export_record_class.model_name.human(count: :other) %></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body">
+          <%= hidden_field_tag 'columns[]', '', id: nil %>
+          <%= render 'shared/export_columns', association: nil, name: 'columns[]', record_class: export_record_class, selected: default_columns %>
+        </div>
+
+        <div class="modal-footer">
+          <% if allowed_to?(:manage?, Report.new(created_by: current_user)) %>
+            <%= hidden_field_tag :record_type, export_record_class.name, id: nil %>
+            <%= query_hidden_fields(export_filters, 'filters') %>
+            <%= button_tag 'Create Report', class: 'btn btn-secondary me-auto', formaction: url_for([ :new, :broker, :report ]), name: nil %>
+          <% end %>
+          <%= render 'shared/format_buttons', label: 'Export' %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% end %>

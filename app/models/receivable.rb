@@ -11,6 +11,7 @@ class Receivable < ApplicationRecord
   end
 
   include AccountingSyncable
+  include AuthorizedAttributable
   include Discussable
   include Suppressible
 

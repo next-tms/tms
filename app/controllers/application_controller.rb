@@ -1,5 +1,6 @@
 class ApplicationController < ActionController::Base
   include ConditionalRequests
+  include ExportableController
   include Localization
   include Pagy::Method
 

@@ -1,5 +1,7 @@
 FactoryBot.define do
   factory :shipment do
+    transient { currency { Money.default_currency.iso_code } }
+
     sequence(:load_id)
 
     applied_rate_id { nil }
@@ -11,9 +13,9 @@ FactoryBot.define do
     broker_notes { Faker::Lorem.sentences(number: rand(10)).join(' ') }
     canceled_at { nil }
     carrier_charge_cents { 1 }
-    carrier_charge_currency { 'USD' }
+    carrier_charge_currency { currency }
     carrier_cost_cents { 1 }
-    carrier_cost_currency { 'USD' }
+    carrier_cost_currency { currency }
     created_by_id { nil }
     customer_notes { Faker::Lorem.sentences(number: rand(10)).join(' ') }
     customer_reference { Faker::Number.number }
@@ -43,7 +45,7 @@ FactoryBot.define do
     promised_delivery_by { 1.week.ago }
     public_notes { Faker::Lorem.sentences(number: rand(10)).join(' ') }
     quote_id { Faker::Number.number }
-    quote_only { [true, false].sample }
+    quote_only { false }
     quoted_delivery_by { 1.week.ago }
     receiver_address { create(:address) }
     receiver_available_at { 2.weeks.ago }
@@ -60,12 +62,12 @@ FactoryBot.define do
     shipper_reference { Faker::Number.number }
     shipper_unavailable_at { 13.days.ago }
     total_charges_cents { Faker::Number.between(from: 100, to: 5_000).ceil }
-    total_charges_currency { 'USD' }
+    total_charges_currency { currency }
     total_cost_cents { Faker::Number.between(from: 100, to: 5_000).ceil }
-    total_cost_currency { 'USD' }
+    total_cost_currency { currency }
     truckload { [true, false].sample }
     value_cents { Faker::Number.between(from: 100, to: 5_000).ceil }
-    value_currency { 'USD' }
+    value_currency { currency }
 
     after(:build) do |record|
       user = build(:broker_user)
@@ -78,5 +80,17 @@ FactoryBot.define do
 
     before(:build) { Shipment.skip_callback(:create, :after, :notify_of_new_shipment) }
     after(:build) { Shipment.set_callback(:create, :after, :notify_of_new_shipment) }
+
+    trait :with_accessorials do
+      accessorials do
+        [
+          association(:accessorial, broker_customer:, flat_charge_currency: currency, upcharge_cents: 1, upcharge_currency: currency)
+        ]
+      end
+    end
+
+    trait :with_items do
+      items { [association(:item, shipment: instance, strategy: :build)] }
+    end
   end
 end

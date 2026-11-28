@@ -7,6 +7,8 @@ RSpec.describe(PaymentPolicy) do
 
   describe '.lookup_alias' do
     it { expect(described_class.lookup_alias(:index?)).to(eq(:manage?)) }
+    it { expect(described_class.lookup_alias(:show?)).to(eq(:manage?)) }
+    it { expect(described_class.lookup_alias(:view?)).to(eq(:manage?)) }
   end
 
   describe '#apply_scope' do

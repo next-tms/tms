@@ -5,14 +5,25 @@ class Shipment < ApplicationRecord
     def last_load_id = maximum(:load_id) || Setting.first_load_id.to_i
     def lock_load_ids = connection.execute("SELECT pg_advisory_xact_lock(hashtext('shipments.load_id'))")
     def ransack_aliases(auth_object = nil) = customer_authorizable?(auth_object) ? CUSTOMER_REFERENCE_ALIASES : {}
-    def ransackable_associations(auth_object = nil) = RANSACKABLE_ASSOCIATIONS - private_associations(auth_object)
+
+    def ransackable_associations(auth_object = nil)
+      associations = RANSACKABLE_ASSOCIATIONS - private_associations(auth_object)
+      return associations unless broker_authorizable?(auth_object)
+
+      (associations + ['tracking_carrier']).sort
+    end
+
     def ransackable_attributes(auth_object = nil) = super - (customer_authorizable?(auth_object) ? CUSTOMER_HIDDEN_COLUMNS : [])
+    def ransackable_scopes(auth_object = nil) = broker_authorizable?(auth_object) ? RANSACKABLE_SCOPES : []
+    def ransackable_scopes_skip_sanitize_args = ['broker_customers_of', 'dispatched_by']
   end
 
+  include AuthorizedAttributable
   include Discussable
   include Documentable
   include Problematic
 
+  include Shipment::Exportable
   include Shipment::Fingerprintable
   include Shipment::HasPaymentTransactions
   include Shipment::HasReceivables
@@ -22,7 +33,43 @@ class Shipment < ApplicationRecord
   CUSTOMER_REFERENCE_ALIASES = { 'pro' => 'customer_pro', 'tracking_carrier_pro' => 'customer_pro' }.freeze
   DOCUMENTABLE_TYPES = %i[broker_bol broker_ebol broker_label broker_dispatch_sheet broker_quote].freeze
   RANSACKABLE_ASSOCIATIONS = ['broker_carrier', 'broker_customer', 'receiver_address', 'shipper_address'].freeze
+  RANSACKABLE_SCOPES = [
+    'active',
+    'booked',
+    'broker_customers_of',
+    'delivered',
+    'dispatched_by',
+    'missing_delivery_appointment',
+    'missing_pricing',
+    'missing_pro',
+    'pending_delivery',
+    'pending_departure',
+    'pending_dispatch',
+    'pending_found',
+    'pending_pickup',
+    'pending_quotation',
+    'pending_quotation_or_canceled_recently'
+  ].freeze
   REFERENCE_ATTRIBUTES = %i[bol customer_reference pickup_confirmation pro quote_id shipper_reference].freeze
+  SEARCH_ATTRIBUTES = [
+    'bol_notes',
+    'broker_carrier_carrier_name',
+    'broker_carrier_carrier_scac',
+    'broker_customer_customer_name',
+    'broker_notes',
+    'load_id_text',
+    'pro',
+    'receiver_address_city',
+    'receiver_address_name',
+    'receiver_address_zip_code',
+    'receiver_contact_name',
+    'shipper_address_city',
+    'shipper_address_name',
+    'shipper_address_zip_code',
+    'shipper_contact_name',
+    'tracking_carrier_pro'
+  ].freeze
+  SEARCH_PREDICATE = :"#{SEARCH_ATTRIBUTES.join('_or_')}_i_cont"
 
   attr_accessor :dispatch_pickup
 
@@ -185,8 +232,12 @@ class Shipment < ApplicationRecord
   }
   scope :active,                        -> { not_canceled } # TODO: Remove, use :not_canceled
   scope :booked,                        -> { active.where.not(booked_at: nil).where(dispatched_at: nil) }
+  scope :broker_customers_of,           ->(user_id) {
+    where(broker_customer: User.find_by(id: user_id)&.broker_customers || BrokerCustomer.none)
+  }
   scope :canceled_recently,             -> { where('canceled_at > ?', 1.day.ago) }
   scope :delivered_to,                  ->(zip_code) { joins(:receiver_address).merge(Address.with_zip_code(zip_code)) }
+  scope :dispatched_by,                 ->(dispatcher_id) { where(dispatcher_id:) }
   scope :late,                          -> { where(id: late_per_promised_delivery_by).or(where(id: late_per_delivery_eta_on)).distinct }
   scope :late_per_delivery_eta_on,      -> { not_delivered.where(delivery_eta_on: ...Date.current) }
   scope :late_per_promised_delivery_by, -> { not_delivered.where(promised_delivery_by: ...Date.current) }
@@ -219,6 +270,7 @@ class Shipment < ApplicationRecord
     where(broker_carrier: nil, canceled_at: nil).or(where(broker_carrier: nil).where(id: canceled_recently))
   }
   scope :shipped_from, ->(zip_code) { joins(:shipper_address).merge(Address.with_zip_code(zip_code)) }
+  scope :pending_quotation_or_canceled_recently, -> { active.pending_quotation.or(canceled_recently) }
 
   validates :load_id, presence: true, uniqueness: true
 

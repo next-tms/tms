@@ -1,6 +1,9 @@
 require 'rails_helper'
 
 RSpec.describe(Shipment) do
+  before { create(:setting, key: 'time_zone_name', value: 'America/Los_Angeles') }
+
+  it_behaves_like 'authorized_attributable'
   it_behaves_like 'discussable'
   it_behaves_like 'documentable'
 
@@ -156,6 +159,68 @@ RSpec.describe(Shipment) do
     it { is_expected.to(have_many(:tracking_events)) }
   end
 
+  describe '::SEARCH_PREDICATE' do
+    subject(:search) { described_class.ransack({ described_class::SEARCH_PREDICATE => shipment.shipper_name }, auth_object:) }
+
+    let(:auth_object) { create(:broker_user) }
+    let(:shipment) { create(:shipment) }
+
+    it { expect(search.result).to(include(shipment)) }
+  end
+
+  describe '.broker_customers_of' do
+    let(:broker_customer_sales_rep) { create(:broker_customer_sales_rep, broker_customer: shipment.broker_customer) }
+    let(:shipment) { create(:shipment) }
+    let(:user) { broker_customer_sales_rep.user }
+
+    before { create(:shipment) }
+
+    it { expect(described_class.broker_customers_of(user.id)).to(contain_exactly(shipment)) }
+    it { expect(described_class.broker_customers_of(0)).to(be_empty) }
+  end
+
+  describe '.dispatched_by' do
+    let(:dispatcher) { shipment.dispatcher }
+    let(:shipment) { create(:shipment) }
+
+    before { create(:shipment) }
+
+    it { expect(described_class.dispatched_by(dispatcher.id)).to(contain_exactly(shipment)) }
+    it { expect(described_class.ransack({ dispatched_by: dispatcher.id }, auth_object: dispatcher).result).to(contain_exactly(shipment)) }
+  end
+
+  describe '.pending_quotation_or_canceled_recently' do
+    subject { described_class.pending_quotation_or_canceled_recently }
+
+    let!(:canceled_recently) { create(:shipment, canceled_at: 1.hour.ago) }
+    let!(:pending_quotation) { create(:shipment, broker_carrier: nil) }
+
+    before { create(:shipment, canceled_at: 2.days.ago) }
+
+    it { is_expected.to(contain_exactly(canceled_recently, pending_quotation)) }
+  end
+
+  describe '.ransackable_scopes' do
+    subject { described_class.ransackable_scopes(authorizable) }
+
+    let(:authorizable) { nil }
+
+    it { is_expected.to(eq([])) }
+
+    context 'when authorizable.broker?' do
+      let(:authorizable) { create(:broker_user) }
+
+      it { is_expected.to(eq(described_class::RANSACKABLE_SCOPES)) }
+      it { is_expected.to(all(satisfy { |scope| described_class.respond_to?(scope) })) }
+    end
+
+    context 'when authorizable.customer?' do
+      let(:authorizable) { create(:customer_user) }
+
+      it { is_expected.to(eq([])) }
+    end
+  end
+
   describe '#destroy' do
     subject { shipment.destroy }
 
@@ -183,6 +248,7 @@ RSpec.describe(Shipment) do
                                                                 'shipper_address']))
       end
 
+      it { expect(described_class.ransackable_associations(build(:broker_user))).to(include('tracking_carrier')) }
       it { expect(described_class.ransackable_associations(build(:carrier_user))).not_to(include('broker_customer')) }
       it { expect(described_class.ransackable_associations(build(:customer_user))).not_to(include('broker_carrier')) }
     end
@@ -736,8 +802,6 @@ RSpec.describe(Shipment) do
 
     let(:shipment) { build(:shipment, picked_up_at: nil, pickup_driver_assigned_at: 2.days.ago, pickup_on: 2.days.ago) }
 
-    before { create(:setting, key: 'time_zone_name', value: 'America/Los_Angeles') }
-
     it { is_expected.to(be(true)) }
 
     context 'when the freight was picked up' do
@@ -929,8 +993,8 @@ RSpec.describe(Shipment) do
     context 'with accessorials' do
       before do
         shipment.shipment_accessorials.build(accessorial: build(:accessorial), charge: 10, cost: 4)
-        shipment.shipment_accessorials.build(accessorial: build(:accessorial), charge: 5, cost: 2)
         shipment.shipment_accessorials.build(accessorial: build(:accessorial), charge: nil, cost: nil)
+        shipment.shipment_accessorials.build(accessorial: build(:accessorial), charge: 5, cost: 2)
       end
 
       it { expect(shipment.total_accessorial_charge).to(eq(Money.from_amount(15))) }
@@ -940,6 +1004,14 @@ RSpec.describe(Shipment) do
 
   describe '#total_accessorial_cost' do
     it { expect(build(:shipment).total_accessorial_cost).to(eq(Money.zero)) }
+  end
+
+  describe '#total_charges' do
+    subject { shipment.total_charges }
+
+    let(:shipment) { create(:shipment, :with_accessorials, carrier_charge_cents: 1_000) }
+
+    it { is_expected.to(eq(Money.new(1_001))) }
   end
 
   describe '#total_cubic_ft' do
@@ -1087,8 +1159,6 @@ RSpec.describe(Shipment) do
 
   describe '.missed_pickup' do
     let!(:shipment) { create(:shipment, picked_up_at: nil, pickup_driver_assigned_at: 2.days.ago, pickup_on: 2.days.ago) }
-
-    before { create(:setting, key: 'time_zone_name', value: 'America/Los_Angeles') }
 
     it { expect(described_class.missed_pickup).to(include(shipment)) }
 

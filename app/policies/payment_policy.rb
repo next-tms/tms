@@ -1,5 +1,5 @@
 class PaymentPolicy < ApplicationPolicy
-  alias_rule :index?, to: :manage?
+  alias_rule :index?, :show?, :view?, to: :manage?
 
   def manage? = broker? && Accounting.payables? && authorizable.any_role?(:accounts_payable, :root)
 

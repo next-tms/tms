@@ -63,6 +63,8 @@ class Broker::ShipmentsController < Broker::BrokerController
   end
 
   def index
+    authorize!(Shipment, to: :index?)
+
     @q = current_user
          .shipments
          .includes(
@@ -77,7 +79,7 @@ class Broker::ShipmentsController < Broker::BrokerController
          .ransack(params[:q], auth_object: current_user)
     @q.sorts = 'created_at desc' if @q.sorts.blank?
 
-    @pagy, @shipments = pagy(@q.result)
+    respond_with_export(@q.result)
   end
 
   def duplicate
@@ -274,9 +276,11 @@ class Broker::ShipmentsController < Broker::BrokerController
   end
 
   def missing_delivery_appointment
+    authorize!(Shipment, to: :index?)
+
     @q = current_user
          .shipments
-         .where(broker_customer_id: current_user.broker_customers.ids)
+         .broker_customers_of(current_user.id)
          .missing_delivery_appointment
          .includes(
            [
@@ -290,10 +294,12 @@ class Broker::ShipmentsController < Broker::BrokerController
          .ransack(params[:q], auth_object: current_user)
     @q.sorts = 'picked_up_at asc' if @q.sorts.blank?
 
-    @pagy, @shipments = pagy(@q.result)
+    respond_with_export(@q.result, filters: { broker_customers_of: current_user.id, missing_delivery_appointment: true })
   end
 
   def missing_pricing
+    authorize!(Shipment, to: :index?)
+
     @q = current_user
          .shipments
          .active
@@ -310,10 +316,12 @@ class Broker::ShipmentsController < Broker::BrokerController
          .ransack(params[:q], auth_object: current_user)
     @q.sorts = 'picked_up_at asc' if @q.sorts.blank?
 
-    @pagy, @shipments = pagy(@q.result)
+    respond_with_export(@q.result, filters: { active: true, missing_pricing: true })
   end
 
   def missing_pro
+    authorize!(Shipment, to: :index?)
+
     @q = current_user
          .shipments
          .active
@@ -330,10 +338,12 @@ class Broker::ShipmentsController < Broker::BrokerController
          .ransack(params[:q], auth_object: current_user)
     @q.sorts = 'picked_up_at asc' if @q.sorts.blank?
 
-    @pagy, @shipments = pagy(@q.result)
+    respond_with_export(@q.result, filters: { active: true, missing_pro: true })
   end
 
   def booked
+    authorize!(Shipment, to: :index?)
+
     @q = current_user
          .shipments
          .active
@@ -353,10 +363,12 @@ class Broker::ShipmentsController < Broker::BrokerController
          .ransack(params[:q], auth_object: current_user)
     @q.sorts = 'booked_at desc' if @q.sorts.blank?
 
-    @pagy, @shipments = pagy(@q.result)
+    respond_with_export(@q.result, filters: { active: true, booked: true })
   end
 
   def pending_dispatch
+    authorize!(Shipment, to: :index?)
+
     @q = current_user
          .shipments
          .active
@@ -376,10 +388,12 @@ class Broker::ShipmentsController < Broker::BrokerController
          .ransack(params[:q], auth_object: current_user)
     @q.sorts = 'created_at desc' if @q.sorts.blank?
 
-    @pagy, @shipments = pagy(@q.result)
+    respond_with_export(@q.result, filters: { active: true, pending_dispatch: true })
   end
 
   def pending_delivery
+    authorize!(Shipment, to: :index?)
+
     @q = current_user
          .shipments
          .active
@@ -396,10 +410,12 @@ class Broker::ShipmentsController < Broker::BrokerController
          .ransack(params[:q], auth_object: current_user)
     @q.sorts = 'picked_up_at desc, promised_delivery_by desc' if @q.sorts.blank?
 
-    @pagy, @shipments = pagy(@q.result)
+    respond_with_export(@q.result, filters: { active: true, pending_delivery: true })
   end
 
   def pending_departure
+    authorize!(Shipment, to: :index?)
+
     @q = current_user
          .shipments
          .active
@@ -418,10 +434,12 @@ class Broker::ShipmentsController < Broker::BrokerController
          .ransack(params[:q], auth_object: current_user)
     @q.sorts = 'picked_up_at asc' if @q.sorts.blank?
 
-    @pagy, @shipments = pagy(@q.result)
+    respond_with_export(@q.result, filters: { active: true, pending_departure: true })
   end
 
   def pending_found
+    authorize!(Shipment, to: :index?)
+
     @q = current_user
          .shipments
          .pending_found
@@ -437,10 +455,12 @@ class Broker::ShipmentsController < Broker::BrokerController
          .ransack(params[:q], auth_object: current_user)
     @q.sorts = 'created_at asc' if @q.sorts.blank?
 
-    @pagy, @shipments = pagy(@q.result)
+    respond_with_export(@q.result, filters: { pending_found: true })
   end
 
   def pending_pickup
+    authorize!(Shipment, to: :index?)
+
     @q = current_user
          .shipments
          .active
@@ -460,19 +480,15 @@ class Broker::ShipmentsController < Broker::BrokerController
          .ransack(params[:q], auth_object: current_user)
     @q.sorts = 'pickup_on' if @q.sorts.blank?
 
-    @pagy, @shipments = pagy(@q.result)
+    respond_with_export(@q.result, filters: { active: true, pending_pickup: true })
   end
 
   def pending_quotation
+    authorize!(Shipment, to: :index?)
+
     @q = current_user
          .shipments
-         .active
-         .pending_quotation
-         .or(
-           current_user
-           .shipments
-           .canceled_recently
-         )
+         .pending_quotation_or_canceled_recently
          .includes(
            [
              :items,
@@ -488,10 +504,12 @@ class Broker::ShipmentsController < Broker::BrokerController
          .ransack(params[:q], auth_object: current_user)
     @q.sorts = 'created_at desc' if @q.sorts.blank?
 
-    @pagy, @shipments = pagy(@q.result(distinct: true))
+    respond_with_export(@q.result(distinct: true), filters: { pending_quotation_or_canceled_recently: true })
   end
 
   def delivered
+    authorize!(Shipment, to: :index?)
+
     @q = current_user
          .shipments
          .active
@@ -511,10 +529,12 @@ class Broker::ShipmentsController < Broker::BrokerController
          .ransack(params[:q], auth_object: current_user)
     @q.sorts = 'delivered_at desc' if @q.sorts.blank?
 
-    @pagy, @shipments = pagy(@q.result)
+    respond_with_export(@q.result, filters: { active: true, delivered: true })
   end
 
   def as_dispatcher
+    authorize!(Shipment, to: :index?)
+
     @q = current_user
          .shipments_as_dispatcher
          .active
@@ -531,7 +551,7 @@ class Broker::ShipmentsController < Broker::BrokerController
          .ransack(params[:q], auth_object: current_user)
     @q.sorts = 'created_at desc' if @q.sorts.blank?
 
-    @pagy, @shipments = pagy(@q.result)
+    respond_with_export(@q.result, filters: { active: true, dispatched_by: current_user.id })
   end
 
   def claims
