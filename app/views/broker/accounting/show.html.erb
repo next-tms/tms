@@ -1,20 +1,24 @@
-<% provide :title, 'Accounting' %>
+<% provide :title, t('.title') %>
 
 <div class="page-header">
-  <h1>Settings</h1>
+  <h1><%= t('.heading') %></h1>
   <p class="lead"><%= yield :title %></p>
 </div>
 
 <% if Accounting.connected? %>
   <div class="alert alert-info">
-    <p>Connected to <%= Accounting.integration.kind.titleize %></p>
+    <p><%= t('.connected', name: enum_l(Accounting.integration, :kind)) %></p>
   </div>
 <% else %>
   <div class="alert alert-warning">
-    <p>No accounting integration is connected</p>
+    <p><%= t('.disconnected') %></p>
   </div>
 
   <% AccountingConnectionsController::PROVIDERS.each_key do |kind| %>
-    <%= link_to "Connect #{kind.titleize}", send("connect_#{kind}_accounting_path"), class: 'btn btn-primary', data: { turbo: false } %>
+    <%= link_to t('.connect', name: enum_i18n(Integration, :kind, kind)),
+                [:"connect_#{kind}", :accounting],
+                class: 'btn btn-primary',
+                data: { turbo: false }
+    %>
   <% end %>
 <% end %>

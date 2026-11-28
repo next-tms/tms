@@ -15,7 +15,7 @@ class ApplicationController < ActionController::Base
 
   delegate :homepage, private: true, to: :helpers
 
-  etag { [current_user, operator_notice, Setting.all] }
+  etag { [current_user, current_user&.companyable, current_user&.roles, Setting.all] }
 
   helper_method :operator_notice
 

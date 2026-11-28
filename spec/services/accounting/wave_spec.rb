@@ -18,7 +18,7 @@ RSpec.describe(Accounting::Wave) do
     it { expect(described_class.address_from(nil)).to(be_nil) }
     it { expect(described_class.address_from({})).to(be_nil) }
 
-    context 'when Wave has no province or country' do
+    context 'when Wave Accounting has no province or country' do
       let(:node) { { 'city' => 'Reno', 'country' => nil, 'province' => nil } }
 
       it { expect(address).to(have_attributes(city: 'Reno', country: nil, region: nil)) }

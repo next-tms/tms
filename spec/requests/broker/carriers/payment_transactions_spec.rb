@@ -30,5 +30,14 @@ RSpec.describe('Broker::Carriers::PaymentTransactions') do
 
       it { is_expected.to(have_http_status(:not_found)) }
     end
+
+    context 'when Wave Accounting is connected' do
+      before do
+        create(:integration, :wave)
+        get("/broker/carriers/#{broker_carrier.carrier_id}/bills")
+      end
+
+      it { is_expected.to(have_http_status(:not_found)) }
+    end
   end
 end

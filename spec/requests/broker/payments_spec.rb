@@ -3,6 +3,30 @@ require 'rails_helper'
 RSpec.describe('Broker::Payments') do
   before { sign_in(create(:root_broker_user)) }
 
+  describe 'GET /broker/payments/due' do
+    before do
+      seed_settings
+      get('/broker/payments/due')
+    end
+
+    it { is_expected.to(have_http_status(:ok)) }
+
+    context 'with a matching ETag' do
+      before { get('/broker/payments/due', headers: { 'If-None-Match' => response.headers['ETag'] }) }
+
+      it { is_expected.to(have_http_status(:not_modified)) }
+    end
+
+    context 'when Wave Accounting is connected' do
+      before do
+        create(:integration, :wave)
+        get('/broker/payments/due')
+      end
+
+      it { is_expected.to(have_http_status(:not_found)) }
+    end
+  end
+
   describe 'POST /broker/payment/due_payment_transactions' do
     let(:broker_carrier) { create(:broker_carrier) }
 

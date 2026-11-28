@@ -590,6 +590,10 @@ zh-CN:
         kinds:
           carrier_bol: 提单扫描件
           carrier_pod: 签收证明
+      integration:
+        kinds:
+          quickbooks: QuickBooks Online
+          wave: Wave Accounting
       pickup_request:
         reschedule_reasons:
           capacity: 承运商运力不足
@@ -683,6 +687,13 @@ zh-CN:
         quote_id: 报价号
         shipper_reference: 销售订单号
   broker:
+    accounting:
+      show:
+        connect: "连接 %{name}"
+        connected: "已连接到 %{name}"
+        disconnected: 未连接任何会计集成
+        heading: 设置
+        title: 会计
     banks:
       update:
         failure: 无法更新银行

@@ -73,6 +73,24 @@ RSpec.describe('Broker::Shipments') do
     end
   end
 
+  describe 'GET /broker/shipments/:load_id/accounting' do
+    let(:titles) { Nokogiri::HTML(response.body).css('.col-title').map(&:text) }
+
+    before { get(accounting_broker_shipment_path(shipment)) }
+
+    it { expect(titles).to(include('Payments')) }
+
+    context 'when Wave Accounting is connected' do
+      before do
+        create(:integration, :wave)
+        get(accounting_broker_shipment_path(shipment))
+      end
+
+      it { expect(titles).not_to(include('Payments')) }
+      it { expect(titles).to(include('Receivables')) }
+    end
+  end
+
   describe 'GET /broker/shipments/:load_id/documents' do
     before do
       ActiveJob::Base.queue_adapter.enqueued_jobs.clear

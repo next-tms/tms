@@ -590,6 +590,10 @@ eo:
         kinds:
           carrier_bol: Skanita konosamento
           carrier_pod: Pruvo de liverado
+      integration:
+        kinds:
+          quickbooks: QuickBooks Online
+          wave: Wave Accounting
       pickup_request:
         reschedule_reasons:
           capacity: Kapacito de transportisto
@@ -683,6 +687,13 @@ eo:
         quote_id: Prezoferto-numero
         shipper_reference: Vendmendo-numero
   broker:
+    accounting:
+      show:
+        connect: "Konekti %{name}"
+        connected: "Konektita al %{name}"
+        disconnected: Neniu kontada integriĝo estas konektita
+        heading: Agordoj
+        title: Kontado
     banks:
       update:
         failure: Ne eblis ĝisdatigi la bankon

@@ -1,18 +1,21 @@
 class PaymentTransactionPolicy < ApplicationPolicy
+  alias_rule :index?, to: :payables?
+
+  def manage? = payables? || (carrier? && (record.broker_carrier.nil? || record.broker_carrier.carrier == companyable))
+  def payables? = accounts_payable? && Accounting.payables?
+
+  def view?
+    return false unless record
+    return true if payables?
+
+    carrier? && record.broker_carrier&.carrier == companyable
+  end
+
   relation_scope do |relation|
     next relation if accounts_payable?
     next relation.where(broker_carrier: companyable.broker_carriers) if carrier?
 
     relation.none
-  end
-
-  def manage? = carrier? && (record.broker_carrier.nil? || record.broker_carrier.carrier == companyable)
-
-  def view?
-    return false unless record
-    return true if accounts_payable?
-
-    carrier? && record.broker_carrier&.carrier == companyable
   end
 
   private

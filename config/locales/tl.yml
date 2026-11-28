@@ -591,6 +591,10 @@ tl:
         kinds:
           carrier_bol: Na-scan na Bill of Lading
           carrier_pod: Patunay ng Paghahatid
+      integration:
+        kinds:
+          quickbooks: QuickBooks Online
+          wave: Wave Accounting
       pickup_request:
         reschedule_reasons:
           capacity: Kapasidad ng carrier
@@ -684,6 +688,13 @@ tl:
         quote_id: "Blg. ng Quote"
         shipper_reference: "Blg. ng SO"
   broker:
+    accounting:
+      show:
+        connect: "Ikonekta ang %{name}"
+        connected: "Nakakonekta sa %{name}"
+        disconnected: Walang nakakonektang accounting integration
+        heading: Mga Setting
+        title: Accounting
     banks:
       update:
         failure: Hindi ma-update ang bangko

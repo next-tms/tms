@@ -591,6 +591,10 @@ es:
         kinds:
           carrier_bol: Conocimiento de embarque escaneado
           carrier_pod: Comprobante de entrega
+      integration:
+        kinds:
+          quickbooks: QuickBooks Online
+          wave: Wave Accounting
       pickup_request:
         reschedule_reasons:
           capacity: Capacidad del transportista
@@ -684,6 +688,13 @@ es:
         quote_id: "N.º de cotización"
         shipper_reference: "N.º de OV"
   broker:
+    accounting:
+      show:
+        connect: "Conectar %{name}"
+        connected: "Conectado a %{name}"
+        disconnected: No hay ninguna integración contable conectada
+        heading: Configuración
+        title: Contabilidad
     banks:
       update:
         failure: No se pudo actualizar el banco

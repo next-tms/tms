@@ -5,6 +5,7 @@ module Accounting
   class << self
     def connected? = integration.present?
     def integration = Integration.where(kind: KINDS).find(&:connected?)
+    def payables? = !connected? || supports?(:bill)
 
     def money(value)
       case value

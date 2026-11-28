@@ -14,9 +14,13 @@ Layout/LineLength:
 Naming/PredicateMethod:
   AllowedMethods:
     - call
+    - due
     - edit
+    - import
     - index
     - new
+    - paid
+    - pay
     - show
 Rails/ActionOrder:
   Enabled: false

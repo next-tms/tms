@@ -8,6 +8,22 @@ RSpec.describe(Accounting) do
     it { expect(described_class.money(nil)).to(be_nil) }
   end
 
+  describe('.payables?') do
+    it { expect(described_class.payables?).to(be(true)) }
+
+    context('when QuickBooks Online is connected') do
+      before { create(:integration) }
+
+      it { expect(described_class.payables?).to(be(true)) }
+    end
+
+    context('when Wave Accounting is connected') do
+      before { create(:integration, :wave) }
+
+      it { expect(described_class.payables?).to(be(false)) }
+    end
+  end
+
   describe('.record_class') do
     before { create(:integration, :wave, credentials: { access_token: 'access', business_id: 'biz' }) }
 
