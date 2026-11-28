@@ -5,6 +5,10 @@ RSpec.describe(ShipmentPolicy) do
   let(:policy) { described_class.new(shipment, authorizable:) }
   let(:shipment) { build(:shipment) }
 
+  describe '.lookup_alias' do
+    it { expect(described_class.lookup_alias(:view_internal_notes?)).to(eq(:broker?)) }
+  end
+
   describe '#apply_scope' do
     subject { policy.apply_scope(Shipment.all, type: :active_record_relation) }
 
@@ -214,6 +218,45 @@ RSpec.describe(ShipmentPolicy) do
       let(:authorizable) { build(:customer_user) }
 
       it { is_expected.to(be(false)) }
+    end
+  end
+
+  describe '#view_payables?' do
+    subject { policy.apply(:view_payables?) }
+
+    let(:authorizable) { create(:broker_user) }
+    let(:shipment) { create(:shipment) }
+
+    it { is_expected.to(be(false)) }
+
+    context 'when authorizable.customer?' do
+      let(:authorizable) { create(:customer_user, companyable: shipment.broker_customer) }
+
+      it { is_expected.to(be(false)) }
+    end
+
+    context 'when authorizable.sales_rep_for?' do
+      before { BrokerCustomerSalesRep.create!(broker_customer: shipment.broker_customer, commission_percent: 5, user: authorizable) }
+
+      it { is_expected.to(be(true)) }
+    end
+
+    context 'with a dispatch user' do
+      before { authorizable.add_role(:dispatch) }
+
+      it { is_expected.to(be(true)) }
+    end
+
+    context 'with an accounts payable user' do
+      before { authorizable.add_role(:accounts_payable) }
+
+      it { is_expected.to(be(true)) }
+
+      context 'when Wave Accounting is connected' do
+        before { create(:integration, :wave) }
+
+        it { is_expected.to(be(false)) }
+      end
     end
   end
 

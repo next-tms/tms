@@ -1,5 +1,5 @@
 class BrokerPolicy < ApplicationPolicy
-  relation_scope { |relation| broker? ? relation : relation.none }
+  alias_rule :show?, to: :broker?
 
-  def show? = broker?
+  relation_scope { |relation| broker? ? relation : relation.none }
 end

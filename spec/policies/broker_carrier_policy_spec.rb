@@ -5,6 +5,11 @@ RSpec.describe(BrokerCarrierPolicy) do
   let!(:other_broker_carrier) { create(:broker_carrier) }
   let(:policy) { described_class.new(broker_carrier, authorizable:) }
 
+  describe '.lookup_alias' do
+    it { expect(described_class.lookup_alias(:view_internal_notes?)).to(eq(:broker?)) }
+    it { expect(described_class.lookup_alias(:view_markup?)).to(eq(:broker?)) }
+  end
+
   describe '#apply_scope' do
     subject { policy.apply_scope(BrokerCarrier.where(id: [broker_carrier.id, other_broker_carrier.id]), type: :active_record_relation) }
 

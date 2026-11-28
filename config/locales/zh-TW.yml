@@ -590,6 +590,10 @@ zh-TW:
         kinds:
           carrier_bol: 提單掃描檔
           carrier_pod: 簽收證明
+      integration:
+        kinds:
+          quickbooks: QuickBooks Online
+          wave: Wave Accounting
       pickup_request:
         reschedule_reasons:
           capacity: 承運商運能不足
@@ -683,6 +687,13 @@ zh-TW:
         quote_id: 報價號碼
         shipper_reference: 銷售訂單號碼
   broker:
+    accounting:
+      show:
+        connect: "連線 %{name}"
+        connected: "已連線至 %{name}"
+        disconnected: 未連線任何會計整合
+        heading: 設定
+        title: 會計
     banks:
       update:
         failure: 無法更新銀行

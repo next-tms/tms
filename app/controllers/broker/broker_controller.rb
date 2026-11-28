@@ -3,6 +3,8 @@ class Broker::BrokerController < ApplicationController
 
   before_action :restrict_to_broker_users
 
+  etag { [Accounting.payables?, operator_notice] }
+
   def settings
     @broker_countries = BrokerCountry.all.sort_by { |broker_country| broker_country.country.name }
     @unserviced_countries = Grid::ORM::Country.order(:name).to_a - @broker_countries.map(&:country)

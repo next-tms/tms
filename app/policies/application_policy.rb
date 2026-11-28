@@ -19,6 +19,8 @@ class ApplicationPolicy
 
   default_rule :manage?
 
+  delegate :broker?, :carrier?, :customer?, to: :authorizable
+
   scope_matcher :action_controller_params, ActionController::Parameters
   scope_matcher :active_record_relation, ActiveRecord::Relation
 
@@ -28,8 +30,5 @@ class ApplicationPolicy
 
   private
 
-  def broker? = authorizable.broker?
-  def carrier? = authorizable.carrier?
   def companyable = authorizable.companyable
-  def customer? = authorizable.customer?
 end

@@ -6,6 +6,6 @@ namespace :wave do
     integration = Integration.where(kind: :wave).first_or_initialize(name: 'default')
     integration.service.connect_with_token!(access_token:)
 
-    puts "Connected Wave business #{integration.reload.credentials['business_id']}"
+    puts "Connected Wave Accounting business #{integration.reload.credentials['business_id']}"
   end
 end

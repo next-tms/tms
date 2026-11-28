@@ -5,6 +5,5 @@ class Broker::Carriers::BaseController < Broker::BrokerController
 
   private
 
-  def authorize_accounts_payable = authorize!(current_user, to: :accounts_payable_show?, with: AccountingPolicy)
   def set_carrier = @carrier = Carrier.where(id: BrokerCarrier.select(:carrier_id)).find(params.expect(:carrier_id))
 end

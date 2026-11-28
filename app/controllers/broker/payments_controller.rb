@@ -1,23 +1,37 @@
 class Broker::PaymentsController < Broker::BrokerController
-  before_action :set_payment, only: %i[edit pay show update]
   before_action :authenticate_user!
-  before_action :require_accounts_payable
+  before_action :set_payment, only: %i[edit pay show update]
+  before_action :set_payments, only: %i[due paid]
 
   def due
-    @q = Payment.due.includes(required_includes).ransack(params[:q], auth_object: current_user)
+    authorize!(Payment, to: :index?)
+
+    @q = @payments.due.includes(required_includes).ransack(params[:q], auth_object: current_user)
     @q.sorts = 'due_on asc' if @q.sorts.blank?
     @pagy, @payments = pagy(@q.result(distinct: true))
+
+    stale?(@payments)
   end
 
   def paid
-    @q = Payment.paid.includes(required_includes).ransack(params[:q], auth_object: current_user)
+    authorize!(Payment, to: :index?)
+
+    @q = @payments.paid.includes(required_includes).ransack(params[:q], auth_object: current_user)
     @q.sorts = 'paid_on desc' if @q.sorts.blank?
     @pagy, @payments = pagy(@q.result(distinct: true))
+
+    stale?(@payments)
   end
 
-  def edit; end
+  def edit
+    authorize!(@payment, to: :manage?)
+
+    stale?(@payment, @payment.payment_transactions)
+  end
 
   def update
+    authorize!(@payment, to: :manage?)
+
     unless @payment.update(payment_params)
       flash[:error] = t('.failure')
       render(:edit)
@@ -28,23 +42,35 @@ class Broker::PaymentsController < Broker::BrokerController
   end
 
   def pay
+    authorize!(@payment, to: :manage?)
+
     @banks = Bank.order(:name)
     @payment_methods = PaymentMethod.order(:name)
     selected_bank = @payment.bank || @banks.first
 
     @selected_payment_method = selected_bank.applicable_payment_method
     @bank_payment_method_ids = @banks.map { |bank| bank.applicable_payment_method.id }.join
+
+    stale?(@payment, @banks, @payment_methods)
   end
 
   def show
+    authorize!(@payment, to: :view?)
+
     @q = @payment.payment_transactions.includes(:shipment).ransack(params[:q], auth_object: current_user)
     @q.sorts = 'due_on desc' if @q.sorts.blank?
 
     @pagy, @payment_transactions = pagy(@q.result)
+
+    stale?(@payment, @payment_transactions)
   end
 
   def new
     @payment = Payment.new
+
+    authorize!(@payment, to: :manage?)
+
+    stale?
   end
 
   def create
@@ -53,6 +79,8 @@ class Broker::PaymentsController < Broker::BrokerController
     payment_transactions = broker_carrier.payment_transactions.where(payment: nil).where(due_on: ..cutoff_date.to_date)
 
     @payment = Payment.new(broker_carrier:, due_on: cutoff_date, payment_transactions:)
+
+    authorize!(@payment, to: :manage?)
 
     unless @payment.save
       render(:new)
@@ -64,6 +92,8 @@ class Broker::PaymentsController < Broker::BrokerController
   end
 
   def due_payment_transactions
+    authorize!(Payment, to: :manage?)
+
     @broker_carrier = BrokerCarrier.find(params[:broker_carrier_id])
     @cutoff_date = params[:cutoff_date].to_date
     @payment_transactions = @broker_carrier.payment_transactions.where(payment: nil).where(due_on: ..@cutoff_date)
@@ -71,14 +101,12 @@ class Broker::PaymentsController < Broker::BrokerController
 
   private
 
-  def require_accounts_payable
-    require_role('accounts_payable')
-  end
-
   # Use callbacks to share common setup or constraints between actions.
   def set_payment
     @payment = Payment.find(params[:id])
   end
+
+  def set_payments = @payments = authorized_scope(Payment.all)
 
   # Never trust parameters from the scary internet, only allow the white list through.
   def payment_params

@@ -6,6 +6,10 @@ RSpec.describe(PaymentTransactionPolicy) do
   let(:payment_transaction) { create(:payment_transaction, broker_carrier:) }
   let(:policy) { described_class.new(payment_transaction, authorizable:) }
 
+  describe '.lookup_alias' do
+    it { expect(described_class.lookup_alias(:index?)).to(eq(:payables?)) }
+  end
+
   describe '#apply_scope' do
     subject { policy.apply_scope(PaymentTransaction.all, type: :active_record_relation) }
 
@@ -44,6 +48,24 @@ RSpec.describe(PaymentTransactionPolicy) do
 
     it { is_expected.to(be(true)) }
 
+    context 'with an accounts payable user' do
+      let(:authorizable) { create(:broker_user).tap { |broker_user| broker_user.add_role(:accounts_payable) } }
+
+      it { is_expected.to(be(true)) }
+
+      context 'when Wave Accounting is connected' do
+        before { create(:integration, :wave) }
+
+        it { is_expected.to(be(false)) }
+      end
+    end
+
+    context 'with a broker user' do
+      let(:authorizable) { create(:broker_user) }
+
+      it { is_expected.to(be(false)) }
+    end
+
     context 'with a customer user' do
       let(:authorizable) { create(:customer_user) }
 
@@ -63,6 +85,32 @@ RSpec.describe(PaymentTransactionPolicy) do
     end
   end
 
+  describe '#payables?' do
+    subject { policy.apply(:payables?) }
+
+    let(:authorizable) { create(:broker_user).tap { |broker_user| broker_user.add_role(:accounts_payable) } }
+
+    it { is_expected.to(be(true)) }
+
+    context 'when Wave Accounting is connected' do
+      before { create(:integration, :wave) }
+
+      it { is_expected.to(be(false)) }
+    end
+
+    context 'with a broker user' do
+      let(:authorizable) { create(:broker_user) }
+
+      it { is_expected.to(be(false)) }
+    end
+
+    context 'with a carrier user' do
+      let(:authorizable) { create(:carrier_user) }
+
+      it { is_expected.to(be(false)) }
+    end
+  end
+
   describe '#view?' do
     subject { policy.apply(:view?) }
 
@@ -78,6 +126,12 @@ RSpec.describe(PaymentTransactionPolicy) do
       let(:authorizable) { create(:broker_user).tap { |broker_user| broker_user.add_role(:root) } }
 
       it { is_expected.to(be(true)) }
+
+      context 'when Wave Accounting is connected' do
+        before { create(:integration, :wave) }
+
+        it { is_expected.to(be(false)) }
+      end
     end
 
     context 'with another carrier' do

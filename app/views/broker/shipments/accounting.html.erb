@@ -3,8 +3,8 @@
 <%= render 'member_header' %>
 <h2>Accounting</h2>
 
-<% if current_user.role?(:accounts_payable) || current_user.sales_rep_for?(@shipment.broker_customer) || current_user.dispatcher_for?(@shipment) %>
-  <p class="col-title">Payments</p>
+<% if allowed_to?(:view_payables?, @shipment) %>
+  <p class="col-title"><%= Payment.model_name.human(count: 2) %></p>
   <% unless @shipment.payments.blank? %>
     <%= render 'show_many_payment_transactions', payment_transactions: @shipment.payment_transactions, link_to_payment: true, q: @payment_transactions_q %>
   <% else %>

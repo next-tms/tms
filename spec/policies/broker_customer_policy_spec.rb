@@ -5,6 +5,11 @@ RSpec.describe(BrokerCustomerPolicy) do
   let!(:other_broker_customer) { create(:broker_customer) }
   let(:policy) { described_class.new(broker_customer, authorizable:) }
 
+  describe '.lookup_alias' do
+    it { expect(described_class.lookup_alias(:view_internal_notes?)).to(eq(:broker?)) }
+    it { expect(described_class.lookup_alias(:view_markup?)).to(eq(:broker?)) }
+  end
+
   describe '#apply_scope' do
     subject { policy.apply_scope(BrokerCustomer.where(id: [broker_customer.id, other_broker_customer.id]), type: :active_record_relation) }
 

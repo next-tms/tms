@@ -604,6 +604,10 @@ en:
         kinds:
           carrier_bol: Scanned Bill of Lading
           carrier_pod: Proof of Delivery
+      integration:
+        kinds:
+          quickbooks: QuickBooks Online
+          wave: Wave Accounting
       pickup_request:
         reschedule_reasons:
           capacity: Carrier capacity
@@ -697,6 +701,13 @@ en:
         quote_id: "Quote #"
         shipper_reference: "SO #"
   broker:
+    accounting:
+      show:
+        connect: "Connect %{name}"
+        connected: "Connected to %{name}"
+        disconnected: No accounting integration is connected
+        heading: Settings
+        title: Accounting
     banks:
       update:
         failure: Unable to update bank

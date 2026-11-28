@@ -3,6 +3,10 @@ require 'rails_helper'
 RSpec.describe(RatePolicy) do
   let(:policy) { described_class.new(build(:rate), authorizable:) }
 
+  describe '.lookup_alias' do
+    it { expect(described_class.lookup_alias(:view_costs?)).to(eq(:broker?)) }
+  end
+
   describe '#view_charges?' do
     subject { policy.apply(:view_charges?) }
 

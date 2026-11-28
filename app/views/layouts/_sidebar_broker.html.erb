@@ -49,13 +49,18 @@
     <% end %>
 
     <% if current_user.any_role?(:accounts_payable, :accounts_receivable, :controller) %>
-      <% if current_user.role?(:accounts_payable) %>
+      <% if allowed_to?(:index?, PaymentTransaction) %>
         <li class="mb-2 p-2">
-          <%= link_to icon('solid', 'money-bills', 'Bills'), due_broker_payment_transactions_path, class: 'payment-transactions' %>
+          <%= link_to icon('solid', 'money-bills', PaymentTransaction.model_name.human(count: 2)),
+                      [:due, :broker, PaymentTransaction],
+                      class: 'payment-transactions'
+          %>
         </li>
+      <% end %>
 
+      <% if allowed_to?(:index?, Payment) %>
         <li class="mb-2 p-2">
-          <%= link_to icon('solid', 'file-invoice', 'Payments'), due_broker_payments_path, class: 'payments' %>
+          <%= link_to icon('solid', 'file-invoice', Payment.model_name.human(count: 2)), [:due, :broker, Payment], class: 'payments' %>
         </li>
       <% end %>
 
