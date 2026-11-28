@@ -23,7 +23,7 @@ RSpec.describe(PaymentTransaction) do
     let(:line_item) { payment_transaction.__send__(:accounting_bill_line_item) }
 
     it { expect(line_item).to(have_attributes(amount: 123.45, kind: :account_based_expense)) }
-    it { expect(line_item.description).to(eq('Shipping (Acme Freight Load 42 / Saia Pro 12345678901)')) }
+    it { expect(line_item.description).to(eq("Shipping (Acme Freight Load 42 / Saia #{I18n.t('documents.shipment.pro')} 12345678901)")) }
   end
 
   describe '#accounting_bill_mailing_address' do

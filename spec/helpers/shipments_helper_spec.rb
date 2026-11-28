@@ -36,6 +36,20 @@ RSpec.describe(ShipmentsHelper) do
     it { is_expected.to(include('datetime="2026-07-14T10:00:00-07:00" data-controller="time"')) }
   end
 
+  describe '#table_data_display_name' do
+    subject { helper.table_data_display_name(table_data) }
+
+    let(:table_data) { ShipmentsHelper::TABLE_DATA[:pro] }
+
+    it { is_expected.to(eq(Shipment.human_attribute_name(:pro))) }
+
+    context 'when the column has a display name' do
+      let(:table_data) { ShipmentsHelper::TABLE_DATA[:status] }
+
+      it { is_expected.to(eq(table_data[:display_name])) }
+    end
+  end
+
   describe '#website_homepage_host' do
     subject { helper.website_homepage_host }
 

@@ -79,7 +79,7 @@ tl:
         encrypted_ach_bank_name: Pangalan ng ACH bank
         encrypted_ach_routing_number: "Blg. ng ACH routing"
         encrypted_api_key: API key
-        ignore_bol_requires_tracking_number: Gumawa ng BOL kahit walang PRO
+        ignore_bol_requires_tracking_number: Gumawa ng BOL kahit walang tracking number
         password: Password
         quote_padding: Dagdag sa quote
         username: Username
@@ -226,14 +226,14 @@ tl:
         notes: Puna
         paid: Bayad
         payment: Bayad
-        pro: "Blg. ng PRO"
+        pro: "Blg. ng tracking"
         shipment: Karga
         shipment_load_id: Karga
       pickup:
         confirmed_at: Nakumpirma
         dispatcher: Dispatcher
         pickup_confirmation: "Blg. ng PU"
-        pro: "Blg. ng PRO"
+        pro: "Blg. ng tracking"
         rate: Rate
         requested_at: Hiniling
         shipment: Karga
@@ -316,6 +316,7 @@ tl:
         charges_confirmed: Nakumpirma ang mga singil
         created_by: Ginawa ni
         customer_notes: Mga tala ng kustomer
+        customer_pro: "Blg. ng tracking"
         customer_reference: "Blg. ng PO"
         delivered_at: Naihatid
         delivery_appointment_at: Oras ng appointment sa paghahatid
@@ -342,7 +343,7 @@ tl:
         pickup_on: Petsa ng pickup
         pickup_request: Kahilingan sa pickup
         priority: Priyoridad
-        pro: "Blg. ng PRO"
+        pro: "Blg. ng tracking"
         promised_delivery_by: Ipinangakong paghahatid
         public_notes: Mga pampublikong tala
         quote_id: "Blg. ng quote"
@@ -365,7 +366,7 @@ tl:
         tracking_carrier: Tracking carrier
         tracking_carrier_id: Tracking carrier
         tracking_carrier_pickup_confirmation: "Blg. ng PU ng tracking carrier"
-        tracking_carrier_pro: "Blg. ng PRO ng tracking carrier"
+        tracking_carrier_pro: "Blg. ng tracking ng tracking carrier"
         truckload: Truckload
         updated_by: In-update ni
         value: Idineklarang halaga
@@ -632,6 +633,12 @@ tl:
           attributes:
             nmfc:
               invalid: ay wala sa tamang format
+        shipment:
+          attributes:
+            pro:
+              invalid_for_carrier: "%{value} ay hindi wasto para sa %{carrier}"
+            tracking_carrier_pro:
+              matches_pro: ay hindi puwedeng kapareho ng tracking number %{value} ng %{carrier}
   addresses:
     region_mismatch: "Ang %{postal_code_label} %{postal_code} ay wala sa %{region}."
   api_key_mailer:
@@ -686,7 +693,6 @@ tl:
         bol: "Blg. ng BOL"
         customer_reference: "Blg. ng PO"
         pickup_confirmation: "Blg. ng Pickup"
-        pro: "Blg. ng Pro"
         quote_id: "Blg. ng Quote"
         shipper_reference: "Blg. ng SO"
   broker:
@@ -774,6 +780,10 @@ tl:
       destroy:
         failure: Nagka-error sa pagbura ng kargamento
         success: Nabura ang kargamento
+      menu:
+        missing_pro: Walang Tracking Number
+      missing_pro:
+        title: Walang Tracking Number
     users:
       update:
         success: Matagumpay na Na-update ang User

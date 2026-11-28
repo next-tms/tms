@@ -101,7 +101,7 @@ class PaymentTransaction < ApplicationRecord
 
   def accounting_bill_description
     parts = ["#{Setting.value!(:name)} Load #{shipment.load_id}"]
-    parts << "#{broker_carrier.name} Pro #{shipment.pro}" if shipment.pro.present?
+    parts << "#{broker_carrier.name} #{I18n.t('documents.shipment.pro', locale: :en)} #{shipment.pro}" if shipment.pro.present?
 
     "Shipping (#{parts.join(' / ')})"
   end

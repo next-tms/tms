@@ -78,7 +78,7 @@ zh-TW:
         encrypted_ach_bank_name: ACH 銀行名稱
         encrypted_ach_routing_number: ACH 銀行代碼
         encrypted_api_key: API 金鑰
-        ignore_bol_requires_tracking_number: 無 PRO 號碼時產生提單
+        ignore_bol_requires_tracking_number: 無追蹤號碼時產生提單
         password: 密碼
         quote_padding: 報價附加額
         username: 使用者名稱
@@ -225,14 +225,14 @@ zh-TW:
         notes: 備註
         paid: 已付金額
         payment: 付款
-        pro: PRO 號碼
+        pro: 追蹤號碼
         shipment: 貨運
         shipment_load_id: 貨運
       pickup:
         confirmed_at: 確認時間
         dispatcher: 調度員
         pickup_confirmation: 取貨確認號碼
-        pro: PRO 號碼
+        pro: 追蹤號碼
         rate: 運價
         requested_at: 請求時間
         shipment: 貨運
@@ -315,6 +315,7 @@ zh-TW:
         charges_confirmed: 費用已確認
         created_by: 建立者
         customer_notes: 客戶備註
+        customer_pro: 追蹤號碼
         customer_reference: 採購單號碼
         delivered_at: 送達時間
         delivery_appointment_at: 送貨預約時間
@@ -341,7 +342,7 @@ zh-TW:
         pickup_on: 取貨日期
         pickup_request: 取貨請求
         priority: 優先順序
-        pro: PRO 號碼
+        pro: 追蹤號碼
         promised_delivery_by: 承諾送達
         public_notes: 公開備註
         quote_id: 報價號碼
@@ -364,7 +365,7 @@ zh-TW:
         tracking_carrier: 追蹤承運商
         tracking_carrier_id: 追蹤承運商
         tracking_carrier_pickup_confirmation: 追蹤承運商取貨確認號碼
-        tracking_carrier_pro: 追蹤承運商 PRO 號碼
+        tracking_carrier_pro: 追蹤承運商追蹤號碼
         truckload: 整車
         updated_by: 更新者
         value: 申報價值
@@ -631,6 +632,12 @@ zh-TW:
           attributes:
             nmfc:
               invalid: 格式不正確
+        shipment:
+          attributes:
+            pro:
+              invalid_for_carrier: "%{value} 對 %{carrier} 無效"
+            tracking_carrier_pro:
+              matches_pro: 不能與 %{carrier} 的追蹤號碼 %{value} 相同
   addresses:
     region_mismatch: "%{postal_code_label} %{postal_code} 不在 %{region}。"
   api_key_mailer:
@@ -685,7 +692,6 @@ zh-TW:
         bol: 提單號碼
         customer_reference: 採購單號碼
         pickup_confirmation: 取貨號碼
-        pro: PRO 號碼
         quote_id: 報價號碼
         shipper_reference: 銷售訂單號碼
   broker:
@@ -773,6 +779,10 @@ zh-TW:
       destroy:
         failure: 刪除貨運時發生錯誤
         success: 貨運已刪除
+      menu:
+        missing_pro: 缺少追蹤號碼
+      missing_pro:
+        title: 缺少追蹤號碼
     users:
       update:
         success: 使用者已成功更新

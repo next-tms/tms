@@ -52,7 +52,7 @@
       </td>
       <% if !shipment.broker_carrier.blank? && !shipment.pro.blank? %>
         <td class="text-end">
-          <h2>Pro <%= shipment.pro %></h2>
+          <h2><%= t('documents.shipment.pro') %> <%= shipment.pro %></h2>
         </td>
       <% end %>
     </tr>

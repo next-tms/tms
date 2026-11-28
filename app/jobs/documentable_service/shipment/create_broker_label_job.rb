@@ -9,7 +9,7 @@ module DocumentableService
                             'Piece'
                           end
         pro = shipment.tracking_carrier_pro.presence || shipment.pro
-        pro = pro.present? ? "Pro: #{pro}" : "\n"
+        pro = pro.present? ? "#{I18n.t('documents.shipment.pro', locale: :en)}: #{pro}" : "\n"
 
         labels = []
         i = 1

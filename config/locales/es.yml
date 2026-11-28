@@ -79,7 +79,7 @@ es:
         encrypted_ach_bank_name: Nombre del banco ACH
         encrypted_ach_routing_number: "N.º de ruta ACH"
         encrypted_api_key: Clave de API
-        ignore_bol_requires_tracking_number: Generar BOL sin PRO
+        ignore_bol_requires_tracking_number: Generar BOL sin número de seguimiento
         password: Contraseña
         quote_padding: Margen de cotización
         username: Usuario
@@ -226,14 +226,14 @@ es:
         notes: Observación
         paid: Pagado
         payment: Pago
-        pro: "N.º de PRO"
+        pro: "N.º de seguimiento"
         shipment: Carga
         shipment_load_id: Carga
       pickup:
         confirmed_at: Confirmada
         dispatcher: Despachador
         pickup_confirmation: "N.º de recolección"
-        pro: "N.º de PRO"
+        pro: "N.º de seguimiento"
         rate: Tarifa
         requested_at: Solicitada
         shipment: Carga
@@ -316,6 +316,7 @@ es:
         charges_confirmed: Cargos confirmados
         created_by: Creada por
         customer_notes: Notas del cliente
+        customer_pro: "N.º de seguimiento"
         customer_reference: "N.º de OC"
         delivered_at: Entregada
         delivery_appointment_at: Hora de la cita de entrega
@@ -342,7 +343,7 @@ es:
         pickup_on: Fecha de recolección
         pickup_request: Solicitud de recolección
         priority: Prioridad
-        pro: "N.º de PRO"
+        pro: "N.º de seguimiento"
         promised_delivery_by: Entrega prometida
         public_notes: Notas públicas
         quote_id: "N.º de cotización"
@@ -365,7 +366,7 @@ es:
         tracking_carrier: Transportista de rastreo
         tracking_carrier_id: Transportista de rastreo
         tracking_carrier_pickup_confirmation: "N.º de recolección del transportista de rastreo"
-        tracking_carrier_pro: "N.º de PRO del transportista de rastreo"
+        tracking_carrier_pro: "N.º de seguimiento del transportista de rastreo"
         truckload: Carga completa
         updated_by: Actualizada por
         value: Valor declarado
@@ -632,6 +633,12 @@ es:
           attributes:
             nmfc:
               invalid: no tiene el formato correcto
+        shipment:
+          attributes:
+            pro:
+              invalid_for_carrier: "%{value} no es válido para %{carrier}"
+            tracking_carrier_pro:
+              matches_pro: no puede coincidir con el n.º de seguimiento %{value} de %{carrier}
   addresses:
     region_mismatch: "%{postal_code_label} %{postal_code} no está en %{region}."
   api_key_mailer:
@@ -686,7 +693,6 @@ es:
         bol: "N.º de BOL"
         customer_reference: "N.º de OC"
         pickup_confirmation: "N.º de recolección"
-        pro: "N.º de PRO"
         quote_id: "N.º de cotización"
         shipper_reference: "N.º de OV"
   broker:
@@ -774,6 +780,10 @@ es:
       destroy:
         failure: Error al eliminar el envío
         success: Envío eliminado
+      menu:
+        missing_pro: Sin n.º de seguimiento
+      missing_pro:
+        title: Sin n.º de seguimiento
     users:
       update:
         success: Usuario actualizado correctamente

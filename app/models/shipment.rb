@@ -702,7 +702,7 @@ class Shipment < ApplicationRecord
   def validate_pro_and_tracking_carrier_pro
     return unless (pro_changed? || tracking_carrier_pro_changed?) && broker_carrier.present? && pro.present?
 
-    errors.add(:base, "Pro #{pro} is invalid for #{broker_carrier.carrier.name}") unless broker_carrier.carrier.valid_tracking_number?(pro)
+    errors.add(:pro, :invalid_for_carrier, carrier: broker_carrier.carrier.name) unless broker_carrier.carrier.valid_tracking_number?(pro)
 
     return if tracking_carrier.blank?
 
@@ -713,7 +713,7 @@ class Shipment < ApplicationRecord
       )
     end
 
-    errors.add(:tracking_carrier_pro, "cannot match pro #{pro} from #{broker_carrier.carrier.name}") if tracking_carrier_pro == pro
+    errors.add(:tracking_carrier_pro, :matches_pro, carrier: broker_carrier.carrier.name) if tracking_carrier_pro == pro
   end
 
   def remove_tracking_events = tracking_events.destroy_all

@@ -78,7 +78,7 @@ eo:
         encrypted_ach_bank_name: Nomo de ACH-banko
         encrypted_ach_routing_number: ACH-vojiga numero
         encrypted_api_key: API-ŝlosilo
-        ignore_bol_requires_tracking_number: Krei BOL sen PRO-numero
+        ignore_bol_requires_tracking_number: Krei BOL sen spurnumero
         password: Pasvorto
         quote_padding: Prezoferta aldono
         username: Uzantnomo
@@ -225,14 +225,14 @@ eo:
         notes: Rimarko
         paid: Pagita
         payment: Pago
-        pro: PRO-numero
+        pro: Spurnumero
         shipment: Ŝarĝo
         shipment_load_id: Ŝarĝo
       pickup:
         confirmed_at: Konfirmita
         dispatcher: Ekspedisto
         pickup_confirmation: Ŝarĝpreno-numero
-        pro: PRO-numero
+        pro: Spurnumero
         rate: Tarifo
         requested_at: Petita
         shipment: Ŝarĝo
@@ -315,6 +315,7 @@ eo:
         charges_confirmed: Kostoj konfirmitaj
         created_by: Kreita de
         customer_notes: Klientaj notoj
+        customer_pro: Spurnumero
         customer_reference: Aĉetmendo-numero
         delivered_at: Liverita
         delivery_appointment_at: Horo de liverada rendevuo
@@ -341,7 +342,7 @@ eo:
         pickup_on: Dato de ŝarĝpreno
         pickup_request: Peto de ŝarĝpreno
         priority: Prioritato
-        pro: PRO-numero
+        pro: Spurnumero
         promised_delivery_by: Promesita liverado
         public_notes: Publikaj notoj
         quote_id: Prezoferto-numero
@@ -364,7 +365,7 @@ eo:
         tracking_carrier: Spura transportisto
         tracking_carrier_id: Spura transportisto
         tracking_carrier_pickup_confirmation: Ŝarĝpreno-numero de spura transportisto
-        tracking_carrier_pro: PRO-numero de spura transportisto
+        tracking_carrier_pro: Spurnumero de spura transportisto
         truckload: Plena kamionŝarĝo
         updated_by: Ĝisdatigita de
         value: Deklarita valoro
@@ -631,6 +632,12 @@ eo:
           attributes:
             nmfc:
               invalid: ne havas la ĝustan formaton
+        shipment:
+          attributes:
+            pro:
+              invalid_for_carrier: "%{value} ne validas por %{carrier}"
+            tracking_carrier_pro:
+              matches_pro: ne povas egali la spurnumeron %{value} de %{carrier}
   addresses:
     region_mismatch: "%{postal_code_label} %{postal_code} ne estas en %{region}."
   api_key_mailer:
@@ -685,7 +692,6 @@ eo:
         bol: BOL-numero
         customer_reference: Aĉetmendo-numero
         pickup_confirmation: Ŝarĝpreno-numero
-        pro: PRO-numero
         quote_id: Prezoferto-numero
         shipper_reference: Vendmendo-numero
   broker:
@@ -773,6 +779,10 @@ eo:
       destroy:
         failure: Eraro dum forigo de la sendaĵo
         success: Sendaĵo forigita
+      menu:
+        missing_pro: Mankas spurnumero
+      missing_pro:
+        title: Mankas spurnumero
     users:
       update:
         success: Uzanto sukcese ĝisdatigita

@@ -81,7 +81,7 @@
       <% end %>
 
       <% unless real_pro(@receivable.shipment).blank? %>
-        <% parts << "Pro: #{real_pro(@receivable.shipment)}" %>
+        <% parts << "#{Shipment.human_attribute_name(:pro)}: #{real_pro(@receivable.shipment)}" %>
       <% end %>
 
       <%== parts.join('<br>') %>
