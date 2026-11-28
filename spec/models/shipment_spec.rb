@@ -58,6 +58,21 @@ RSpec.describe(Shipment) do
     end
   end
 
+  describe 'discussion subscriptions' do
+    subject { record.discussion.subscriptions.map(&:contact) }
+
+    let(:broker_customer) { create(:broker_customer) }
+    let(:customer_contact) { create(:contact, companyable: broker_customer) }
+    let(:record) { build(:shipment, broker_customer: nil) }
+
+    before do
+      record.broker_customer = customer_contact.companyable
+      record.save!
+    end
+
+    it { is_expected.to(include(customer_contact)) }
+  end
+
   describe 'load ID assignment' do
     before { create(:shipment, load_id: 4000) }
 
@@ -1201,9 +1216,33 @@ RSpec.describe(Shipment) do
   end
 
   describe '#eligible_discussable_contacts' do
+    subject { record.eligible_discussable_contacts }
+
     let(:record) { create(:shipment, broker_customer: nil, updated_by: nil) }
 
-    it { expect(record.eligible_discussable_contacts).to(include(record.dispatcher.contact)) }
+    it { is_expected.to(include(record.dispatcher.contact)) }
+
+    context 'with a broker customer' do
+      let(:broker_customer) { create(:broker_customer) }
+      let(:customer_contact) { create(:contact, companyable: broker_customer) }
+      let(:dispatcher) { create(:broker_user) }
+      let(:record) { create(:shipment, broker_customer:, updated_by:) }
+      let(:sales_rep) { create(:broker_customer_sales_rep, broker_customer:).user }
+      let(:updated_by) { create(:broker_user) }
+
+      before { broker_customer.dispatchers << dispatcher }
+
+      it { is_expected.to(include(customer_contact, dispatcher.contact, sales_rep.contact, updated_by.contact)) }
+    end
+
+    context 'without any eligible contact' do
+      let!(:record) { create(:shipment, broker_customer: nil, updated_by: nil) }
+      let!(:root_user) { create(:root_broker_user) }
+
+      before { ContactRole.where(role: :dispatch).delete_all }
+
+      it { is_expected.to(contain_exactly(root_user.contact)) }
+    end
   end
 
   describe '#requires_charges_confirmed_on_receivables?' do

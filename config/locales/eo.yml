@@ -488,6 +488,9 @@ eo:
       customer:
         one: Kliento
         other: Klientoj
+      discussion:
+        one: Fluo
+        other: Fluo
       document_preference:
         one: Dokumenta prefero
         other: Dokumentaj preferoj
@@ -800,6 +803,12 @@ eo:
       lane_changed: "La poŝtkodo de la sendinto aŭ ricevonto diferencas de la prezigita sendaĵo. Prezigu la sendaĵon denove."
       picked_up: "La sendaĵo jam estis prenita, do ĝi ne povas esti ŝanĝita aŭ nuligita."
       unbookable_rate: "Prezoferto “%{rate_quote_id}” ne povas esti mendita. Ĝi estas nekonata, eksvalidiĝinta aŭ jam mendita."
+  comment_mailer:
+    created:
+      unsubscribe: "Malaboni ĉi tiun temon"
+  comments:
+    notification:
+      view: Vidi la diskuton
   countries:
     postal_code_labels:
       at: PLZ
@@ -815,6 +824,9 @@ eo:
     formats:
       numeric: "%Y-%m-%d"
   discussion_topics:
+    discussion_topic:
+      subscribe: "Aboni"
+      unsubscribe: "Malaboni"
     tracking_event:
       arrived_at_terminal: "%{model_name} alvenis proksime de %{city}, %{region_abbreviation} %{country_alpha2}"
       delivered: "%{model_name} estis liverita"
@@ -916,6 +928,8 @@ eo:
         tasks: Serĉi taskojn kun nedevigaj filtriloj, ordigo kaj paĝigo
   helpers:
     placeholder:
+      comment:
+        body: Skribu komenton
       item:
         h: A
         l: L
@@ -937,6 +951,9 @@ eo:
         password: Nova pasvorto
         password_confirmation: Konfirmu la novan pasvorton
         phone: Via telefono
+    submit:
+      comment:
+        create: Komenti
   layouts:
     footer:
       trademarks:
@@ -945,6 +962,9 @@ eo:
   mcp:
     errors:
       rate_limited: Tro da petoj. Atendu la nombron da sekundoj en la kapo Retry-After, poste reprovu.
+  notifiers:
+    comment_notifier:
+      message: "%{name} komentis pri %{topic}"
   report_presets:
     customer-report:
       description: Liveritaj sendaĵoj kun referencoj, itineroj, datoj, varoj kaj prezo.
@@ -1012,3 +1032,9 @@ eo:
   time:
     formats:
       tag: "%Y-%m-%d %H:%M %Z"
+  unsubscribes:
+    show:
+      confirm: "Ĉu ĉesi ricevi retmesaĝojn pri “%{topic}”?"
+      title: "Malaboni"
+      unsubscribe: "Malaboni"
+      unsubscribed: "Vi ne plu ricevos retmesaĝojn pri “%{topic}”."

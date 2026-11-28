@@ -488,6 +488,9 @@ zh-CN:
       customer:
         one: 客户
         other: 客户
+      discussion:
+        one: 动态
+        other: 动态
       document_preference:
         one: 文件偏好
         other: 文件偏好
@@ -800,6 +803,12 @@ zh-CN:
       lane_changed: "发货人或收货人邮政编码与已报价的货运不同。请重新为货运报价。"
       picked_up: "该货运已提货，因此无法更改或取消。"
       unbookable_rate: "运价报价“%{rate_quote_id}”无法预订。它未知、已到期或已被预订。"
+  comment_mailer:
+    created:
+      unsubscribe: "退订此主题"
+  comments:
+    notification:
+      view: 查看讨论
   countries:
     postal_code_labels:
       at: PLZ
@@ -815,6 +824,9 @@ zh-CN:
     formats:
       numeric: "%Y/%m/%d"
   discussion_topics:
+    discussion_topic:
+      subscribe: "订阅"
+      unsubscribe: "退订"
     tracking_event:
       arrived_at_terminal: "%{model_name}已到达 %{city}, %{region_abbreviation} %{country_alpha2} 附近"
       delivered: "%{model_name}已送达"
@@ -916,6 +928,8 @@ zh-CN:
         tasks: 使用可选的筛选、排序和分页搜索任务
   helpers:
     placeholder:
+      comment:
+        body: 写评论
       item:
         h: 高
         l: 长
@@ -937,6 +951,9 @@ zh-CN:
         password: 新密码
         password_confirmation: 确认新密码
         phone: 您的电话
+    submit:
+      comment:
+        create: 评论
   layouts:
     footer:
       trademarks:
@@ -945,6 +962,9 @@ zh-CN:
   mcp:
     errors:
       rate_limited: 请求过多。请等待 Retry-After 请求头中的秒数后重试。
+  notifiers:
+    comment_notifier:
+      message: "%{name} 评论了 %{topic}"
   report_presets:
     customer-report:
       description: 已送达的货运，包括参考号、线路、日期、货物和价格。
@@ -1012,3 +1032,9 @@ zh-CN:
   time:
     formats:
       tag: "%Y年%-m月%-d日 %H:%M %Z"
+  unsubscribes:
+    show:
+      confirm: "不再接收关于“%{topic}”的邮件？"
+      title: "退订"
+      unsubscribe: "退订"
+      unsubscribed: "你将不再收到关于“%{topic}”的邮件。"

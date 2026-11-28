@@ -31,6 +31,8 @@ Rails.application.routes.draw do
   get 'contact-card', to: 'brokers#contact_card'
   get 'tracking' => 'tracking#show'
 
+  resource :unsubscribe, only: %i[create show]
+
   post 'fetch_address_by_broker_customer', to: 'geocoder#fetch_address_by_broker_customer', defaults: { format: :json }
   post 'validate_address', to: 'geocoder#validate_address', defaults: { format: :json }
 
@@ -203,6 +205,13 @@ Rails.application.routes.draw do
     resources :shipments, path: 'shipments', as: :shipments, param: :load_id do
       # Stupid, but required for some AJAX without PATCH
       get 'update' => 'shipments#update', as: :update
+
+      resource :discussion, module: :shipments, only: %i[show]
+
+      resources :discussion_topics, module: :shipments, only: [], path: 'discussion-topics' do
+        resources :comments, module: :discussion_topics, only: %i[create]
+        resource :subscription, module: :discussion_topics, only: %i[create destroy]
+      end
 
       resource :tracking_events, module: :shipments, only: %i[edit show update], path: 'tracking'
 

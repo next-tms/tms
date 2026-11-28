@@ -1,0 +1,14 @@
+<% provide :title, t('.title') %>
+
+<div class="page-header mb-4">
+  <h1><%= yield :title %></h1>
+</div>
+
+<% topic = @subscription.record.discussable_topic_description %>
+
+<% if @subscription.canceled_at.present? %>
+  <%= render 'layouts/message', classes: 'alert-success', message: t('.unsubscribed', topic:) %>
+<% else %>
+  <p><%= t('.confirm', topic:) %></p>
+  <%= button_to t('.unsubscribe'), unsubscribe_path(token: params[:token]), class: 'btn btn-primary' %>
+<% end %>

@@ -489,6 +489,9 @@ es:
       customer:
         one: Cliente
         other: Clientes
+      discussion:
+        one: Actividad
+        other: Actividad
       document_preference:
         one: Preferencia de documentos
         other: Preferencias de documentos
@@ -801,6 +804,12 @@ es:
       lane_changed: "El código postal del remitente o del destinatario difiere del envío cotizado. Vuelve a cotizar el envío."
       picked_up: "El envío ya se recogió, por lo que no se puede cambiar ni cancelar."
       unbookable_rate: "La cotización de tarifa “%{rate_quote_id}” no se puede reservar. Es desconocida, venció o ya se reservó."
+  comment_mailer:
+    created:
+      unsubscribe: "Cancelar la suscripción a este tema"
+  comments:
+    notification:
+      view: Ver la conversación
   countries:
     postal_code_labels:
       at: PLZ
@@ -816,6 +825,9 @@ es:
     formats:
       numeric: "%d/%m/%y"
   discussion_topics:
+    discussion_topic:
+      subscribe: "Suscribirse"
+      unsubscribe: "Cancelar suscripción"
     tracking_event:
       arrived_at_terminal: "%{model_name} llegó cerca de %{city}, %{region_abbreviation} %{country_alpha2}"
       delivered: "%{model_name} fue entregada"
@@ -917,6 +929,8 @@ es:
         tasks: Buscar tareas con filtros, orden y paginación opcionales
   helpers:
     placeholder:
+      comment:
+        body: Escribe un comentario
       item:
         h: Al
         l: L
@@ -938,6 +952,9 @@ es:
         password: Nueva contraseña
         password_confirmation: Confirma la nueva contraseña
         phone: Tu teléfono
+    submit:
+      comment:
+        create: Comentar
   layouts:
     footer:
       trademarks:
@@ -946,6 +963,9 @@ es:
   mcp:
     errors:
       rate_limited: Demasiadas solicitudes. Espera la cantidad de segundos del encabezado Retry-After y vuelve a intentarlo.
+  notifiers:
+    comment_notifier:
+      message: "%{name} comentó en %{topic}"
   report_presets:
     customer-report:
       description: Envíos entregados con referencias, rutas, fechas, artículos y precio.
@@ -1013,3 +1033,9 @@ es:
   time:
     formats:
       tag: "%-d %b %Y, %H:%M %Z"
+  unsubscribes:
+    show:
+      confirm: "¿Dejar de recibir correos sobre “%{topic}”?"
+      title: "Cancelar suscripción"
+      unsubscribe: "Cancelar suscripción"
+      unsubscribed: "Ya no recibirás correos sobre “%{topic}”."

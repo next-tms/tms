@@ -521,6 +521,9 @@ en:
       customer:
         one: Customer
         other: Customers
+      discussion:
+        one: Feed
+        other: Feed
       document_preference:
         one: Document Preference
         other: Document Preferences
@@ -836,6 +839,12 @@ en:
       lane_changed: The shipper or consignee ZIP Code differs from the rated shipment. Rate the shipment again.
       picked_up: The shipment was already picked up, so it cannot be changed or canceled.
       unbookable_rate: Rate quote “%{rate_quote_id}” cannot be booked. It is unknown, expired, or already booked.
+  comment_mailer:
+    created:
+      unsubscribe: "Unsubscribe from this topic"
+  comments:
+    notification:
+      view: View discussion
   countries:
     postal_code_labels:
       at: PLZ
@@ -851,6 +860,9 @@ en:
     formats:
       numeric: "%m/%d/%y"
   discussion_topics:
+    discussion_topic:
+      subscribe: "Subscribe"
+      unsubscribe: "Unsubscribe"
     tracking_event:
       arrived_at_terminal: "%{model_name} arrived near %{city}, %{region_abbreviation} %{country_alpha2}"
       delivered: "%{model_name} was delivered"
@@ -955,6 +967,8 @@ en:
         tasks: Search tasks with optional filters, sorting, and pagination
   helpers:
     placeholder:
+      comment:
+        body: Write a comment
       item:
         h: H
         l: L
@@ -976,6 +990,9 @@ en:
         password: New password
         password_confirmation: Confirm new password
         phone: Your phone
+    submit:
+      comment:
+        create: Comment
   layouts:
     footer:
       trademarks:
@@ -984,6 +1001,9 @@ en:
   mcp:
     errors:
       rate_limited: Too many requests. Wait for the number of seconds in the Retry-After header, then try again.
+  notifiers:
+    comment_notifier:
+      message: "%{name} commented on %{topic}"
   report_presets:
     customer-report:
       description: Delivered shipments with references, lanes, dates, items, and price.
@@ -1051,3 +1071,9 @@ en:
   time:
     formats:
       tag: "%b %-d, %Y, %-l:%M %p %Z"
+  unsubscribes:
+    show:
+      confirm: "Stop getting emails about “%{topic}”?"
+      title: "Unsubscribe"
+      unsubscribe: "Unsubscribe"
+      unsubscribed: "You will no longer get emails about “%{topic}”."

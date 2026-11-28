@@ -58,6 +58,30 @@ RSpec.describe(TrackingEvent) do
     end
   end
 
+  describe '#eligible_discussable_contacts' do
+    subject { record.eligible_discussable_contacts }
+
+    let(:broker_contact) { create(:contact, companyable: nil) }
+    let(:customer_contact) { create(:contact, companyable: create(:broker_customer)) }
+    let(:public_by_default) { false }
+    let(:record) { build(:tracking_event, shipment: create(:shipment)) }
+
+    before do
+      record.discussion.subscriptions.create!(contact: broker_contact)
+      record.discussion.subscriptions.create!(contact: customer_contact)
+      allow(record.event).to(receive(:public_by_default?).and_return(public_by_default))
+    end
+
+    it { is_expected.to(include(broker_contact)) }
+    it { is_expected.not_to(include(customer_contact)) }
+
+    context 'when Event#public_by_default?' do
+      let(:public_by_default) { true }
+
+      it { is_expected.to(include(broker_contact, customer_contact)) }
+    end
+  end
+
   describe '#region' do
     let(:record) { build(:tracking_event) }
 

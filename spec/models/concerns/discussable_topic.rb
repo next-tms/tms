@@ -14,6 +14,7 @@ shared_examples_for 'discussable_topic' do
     it { expect(record).to(respond_to(:discussion)) }
 
     it { expect(record).to(respond_to(:build_discussable_topic?)) }
+    it { expect(record).to(respond_to(:contact_scope)) }
     it { expect(record).to(respond_to(:discussable_topic_description)) }
     it { expect(record).to(respond_to(:discussable?)) }
     it { expect(record).to(respond_to(:eligible_discussable_contacts)) }
@@ -48,6 +49,9 @@ shared_examples_for 'discussable_topic' do
       end
 
       it { expect(record.__send__(:build_discussion_topic)).to(be_a(DiscussionTopic)) }
+      it { expect(record.__send__(:build_discussion_topic).contact_scope).to(eq(record.contact_scope.to_s)) }
+
+      it { expect(record.__send__(:build_discussion_topic).subscriptions).to(be_empty) }
 
       it 'sets #discussion' do
         record.__send__(:build_discussion_topic)
