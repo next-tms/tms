@@ -15,7 +15,7 @@ production:
     schedule: every hour at minute 12
 
   cancel_shipments:
-    class: CancelShipmentsJob
+    class: Shipment::CancelManyJob
     schedule: "30 * * * *"
   create_payments:
     class: CreatePaymentsJob
