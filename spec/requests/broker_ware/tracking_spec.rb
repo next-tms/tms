@@ -9,7 +9,6 @@ RSpec.describe('BrokerWare tracking') do
   let(:shipment) do
     create(
       :shipment,
-      :usd,
       broker_carrier: create(:broker_carrier, carrier: create(:carrier, name: 'AAA Cooper Transportation', scac: 'AACT')),
       broker_customer:,
       carrier_charge_cents: 50_000,

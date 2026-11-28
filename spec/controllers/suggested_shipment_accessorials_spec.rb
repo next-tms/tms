@@ -21,7 +21,7 @@ RSpec.describe(SuggestedShipmentAccessorials) do
     let(:format) { :html }
     let(:quote_only) { false }
     let(:request) { instance_double(ActionDispatch::Request, format: Mime[format]) }
-    let(:shipment) { build(:shipment, :usd, broker_carrier: nil, quote_only:) }
+    let(:shipment) { build(:shipment, broker_carrier: nil, quote_only:) }
     let(:suggested) { shipment.shipment_accessorials.select(&:suggested) }
 
     before do

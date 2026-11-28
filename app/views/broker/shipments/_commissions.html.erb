@@ -8,7 +8,6 @@
       <th>Paid?</th>
     </thead>
     <tbody>
-      <% total_amount_cents = 0 %>
       <% total_percent = 0 %>
       <% commissions = if current_user.any_role?(:accounts_payable, :accounts_receivable, :dispatch)
                          shipment.commissions.order(:name)
@@ -18,7 +17,6 @@
       %>
 
       <% commissions.find_each do |commission| %>
-        <% total_amount_cents += commission.amount_cents %>
         <% total_percent += commission.percent %>
         <tr>
           <td><%= commission.user.full_name %></td>
@@ -34,7 +32,7 @@
       <tr class="bg-light font-weight-bold">
         <td></td>
         <td><%= total_percent * 100 %></td>
-        <td><%= humanized_money_with_symbol Money.new(total_amount_cents), no_cents_if_whole: false %></td>
+        <td><%= humanized_money_with_symbol commissions.sum_amounts, no_cents_if_whole: false %></td>
         <td></td>
       </tr>
     </tfoot>

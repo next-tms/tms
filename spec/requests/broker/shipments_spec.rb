@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe('Broker::Shipments') do
   let(:current_user) { create(:root_broker_user).tap { |user| user.add_role(:dispatch) } }
-  let(:shipment) { create(:shipment, :usd, broker_carrier: nil, load_id: 4242, quote_only: false) }
+  let(:shipment) { create(:shipment, broker_carrier: nil, load_id: 4242, quote_only: false) }
 
   before do
     create(:item, shipment:)
@@ -49,9 +49,7 @@ RSpec.describe('Broker::Shipments') do
         broker_shipment_path(shipment, shipment: { shipment_accessorials_attributes: [{ accessorial_key: 'airport_delivery' }] })
       end
       let(:receiver_address) { build(:address, name: 'Airport') }
-      let(:shipment) do
-        create(:shipment, :usd, broker_carrier: nil, dispatched_at: nil, load_id: 4242, quote_only: false, receiver_address:)
-      end
+      let(:shipment) { create(:shipment, broker_carrier: nil, dispatched_at: nil, load_id: 4242, quote_only: false, receiver_address:) }
 
       it { expect(alert.at_css('a')['href']).to(eq(href)) }
       it { expect(alert.at_css('a[data-turbo-method="patch"]').text).to(eq('Add Airport Delivery')) }
@@ -62,7 +60,7 @@ RSpec.describe('Broker::Shipments') do
           broker_shipment_path(shipment, shipment: { shipment_accessorials_attributes: [{ accessorial_key: accessorial.key }] })
         end
         let(:shipment) do
-          create(:shipment, :usd, broker_carrier: nil, dispatched_at: nil, load_id: 4242, quote_only: false, receiver_address:).tap do
+          create(:shipment, broker_carrier: nil, dispatched_at: nil, load_id: 4242, quote_only: false, receiver_address:).tap do
             create(:accessorial, code: 'DAIR', name: 'Airport', transponder_code: 'airport_delivery')
           end
         end
@@ -101,7 +99,7 @@ RSpec.describe('Broker::Shipments') do
     it { expect(DocumentableService::Shipment::CreateBrokerEBOLJob).not_to(have_been_enqueued) }
 
     context 'with a carrier' do
-      let(:shipment) { create(:shipment, :usd, broker_carrier: create(:broker_carrier), load_id: 4242, quote_only: false) }
+      let(:shipment) { create(:shipment, broker_carrier: create(:broker_carrier), load_id: 4242, quote_only: false) }
 
       it { expect(DocumentableService::Shipment::CreateBrokerEBOLJob).to(have_been_enqueued.with(shipment)) }
     end

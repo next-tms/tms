@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.describe(EBOL::Importer::Accessorials) do
   subject(:accessorials) { described_class.new(['LFTD', 'XYZ'], shipment) }
 
-  let(:shipment) { create(:shipment, :usd, picked_up_at: nil) }
+  let(:shipment) { create(:shipment, picked_up_at: nil) }
 
   describe '#accessorials' do
     it { expect(accessorials.accessorials.map(&:transponder_code)).to(eq(['liftgate_delivery'])) }

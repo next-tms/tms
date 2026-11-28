@@ -5,7 +5,7 @@ RSpec.describe(DSDC::InvoicePayload) do
 
   let(:body) { JSON.parse(file_fixture('dsdc/invoice_request.json').read.sub('SHIPMENT_ID', shipment.load_id.to_s)) }
   let(:broker_carrier) { create(:broker_carrier, days_to_pay_after_invoice_date: 15) }
-  let(:shipment) { create(:shipment, :usd, broker_carrier:, pro: 'A7770123') }
+  let(:shipment) { create(:shipment, broker_carrier:, pro: 'A7770123') }
 
   describe '#balance' do
     it { expect(payload.balance).to(eq(Money.from_amount(425.50, 'USD'))) }
@@ -68,7 +68,7 @@ RSpec.describe(DSDC::InvoicePayload) do
 
     context 'when the shipment is on another account of the carrier' do
       let(:other_broker_carrier) { create(:broker_carrier, broker_customer: create(:broker_customer), carrier: broker_carrier.carrier) }
-      let(:shipment) { create(:shipment, :usd, broker_carrier: other_broker_carrier, pro: 'A7770123') }
+      let(:shipment) { create(:shipment, broker_carrier: other_broker_carrier, pro: 'A7770123') }
 
       it { expect(attributes[:broker_carrier]).to(eq(other_broker_carrier)) }
     end
@@ -105,7 +105,7 @@ RSpec.describe(DSDC::InvoicePayload) do
 
     context 'with a PRO shared by two shipments' do
       before do
-        create(:shipment, :usd, broker_carrier:, pro: 'A7770123')
+        create(:shipment, broker_carrier:, pro: 'A7770123')
         body['shipmentID'] = 'A7770123'
       end
 

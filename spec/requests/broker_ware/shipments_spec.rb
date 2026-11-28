@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe('BrokerWare shipments') do
   let(:api_key) { create(:api_key, user: create(:customer_user, companyable: broker_customer)) }
-  let(:booked_shipment) { create(:shipment, :usd, **open_attributes, quote_only: false) }
+  let(:booked_shipment) { create(:shipment, **open_attributes, quote_only: false) }
   let(:broker_customer) { create(:broker_customer) }
   let(:headers) { { 'Authorization' => "Bearer #{api_key.access_token}" } }
   let(:json) { JSON.parse(response.body, symbolize_names: true) }
@@ -156,7 +156,7 @@ RSpec.describe('BrokerWare shipments') do
   describe 'POST /api/v1/createshipment with a rate quote' do
     let(:broker_carrier) { create(:broker_carrier) }
     let(:params) { super().merge(rateQuoteId: rate.uid) }
-    let(:quote) { create(:shipment, :usd, **open_attributes, booked_at: nil, quote_only: true) }
+    let(:quote) { create(:shipment, **open_attributes, booked_at: nil, quote_only: true) }
     let(:rate) { create(:rate, broker_carrier:, cost_cents: 10_000, cost_currency: 'USD', expires_at: 1.day.from_now, shipment: quote) }
 
     before do

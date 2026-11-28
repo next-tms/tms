@@ -32,31 +32,11 @@ class Payment < ApplicationRecord
 
   validates :due_on, presence: true
 
-  def balance
-    Money.new(payment_transactions.sum(:balance_cents))
-  end
-
-  def due?
-    !paid?
-  end
-
-  def overdue?
-    due? && due_on < Setting.time_zone.now.to_date
-  end
-
-  def paid
-    payment_transactions.sum(&:paid)
-  end
-
-  def paid?
-    paid_on.present?
-  end
-
-  def shipment_carrier_costs
-    Money.new(shipments.sum(:carrier_cost_cents))
-  end
-
-  def variance
-    balance - paid
-  end
+  def balance = payment_transactions.sum_balances
+  def due? = !paid?
+  def overdue? = due? && due_on < Setting.time_zone.now.to_date
+  def paid = payment_transactions.sum_paid
+  def paid? = paid_on.present?
+  def shipment_carrier_costs = shipments.sum_carrier_costs
+  def variance = balance - paid
 end

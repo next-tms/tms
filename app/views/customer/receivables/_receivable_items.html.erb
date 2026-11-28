@@ -24,7 +24,7 @@
           <tfoot>
             <tr>
               <th>&nbsp;</th>
-              <th><%= humanized_money_with_symbol Money.new(receivable_items.sum(:charge_cents)), no_cents_if_whole: false %></th>
+              <th><%= humanized_money_with_symbol receivable_items.sum_charges, no_cents_if_whole: false %></th>
             </tr>
           </tfoot>
         </table>

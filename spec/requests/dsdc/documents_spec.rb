@@ -20,7 +20,7 @@ RSpec.describe('DSDC::Documents') do
   let(:json) { response.parsed_body }
   let(:pdf) { Base64.strict_encode64("%PDF-1.4\n1 0 obj << /Type /Catalog >> endobj\ntrailer << /Root 1 0 R >>\n%%EOF\n") }
   let(:png) { 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==' }
-  let(:shipment) { create(:shipment, :usd, broker_carrier:) }
+  let(:shipment) { create(:shipment, broker_carrier:) }
 
   let!(:payment_transaction) do
     create(
@@ -137,7 +137,7 @@ RSpec.describe('DSDC::Documents') do
 
     context 'when the shipment already has a POD' do
       let(:shipment) do
-        create(:shipment, :usd, broker_carrier:).tap do |shipment|
+        create(:shipment, broker_carrier:).tap do |shipment|
           shipment.carrier_pod.attach(io: StringIO.new('existing'), filename: 'existing.pdf')
         end
       end

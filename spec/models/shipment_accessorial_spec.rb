@@ -54,6 +54,12 @@ RSpec.describe(ShipmentAccessorial) do
       let(:accessorial) { create(:accessorial, upcharge_cents: 500, upcharge_percent: 10) }
 
       it { is_expected.to(eq(Money.from_amount(115))) }
+
+      context 'without a cost' do
+        subject { shipment.shipment_accessorials.build(accessorial:, cost: nil).tap { it.run_callbacks(:create) }.charge }
+
+        it { is_expected.to(eq(Money.from_amount(5))) }
+      end
     end
   end
 end

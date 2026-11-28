@@ -19,9 +19,9 @@ class Shipment::RatesService
     def carrier = broker_carrier.carrier
 
     def cost(pricing_rule, pallet_count)
-      return Money.new(0) if pricing_rule.blank?
+      return Money.zero if pricing_rule.blank?
 
-      cost = Money.new(pricing_rule.cost_per_pallet * pallet_count)
+      cost = pricing_rule.cost_per_pallet * pallet_count
       broker_carrier.quote_padding.present? ? cost + broker_carrier.quote_padding : cost
     end
 

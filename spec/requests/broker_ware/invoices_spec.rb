@@ -7,7 +7,7 @@ RSpec.describe('BrokerWare invoices') do
   let(:json) { JSON.parse(response.body, symbolize_names: true) }
   let(:path) { '/api/v1/invoice' }
   let(:query) { {} }
-  let(:receivable) { create(:receivable, receivable_items:, shipment: create(:shipment, :usd, broker_customer:)) }
+  let(:receivable) { create(:receivable, receivable_items:, shipment: create(:shipment, broker_customer:)) }
   let(:receivable_items) do
     [
       ReceivableItem.new(charge_cents: 37_500, charge_currency: 'USD', description: 'Linehaul'),
