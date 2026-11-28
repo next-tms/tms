@@ -62,12 +62,7 @@ class TrackingEvent < ApplicationRecord
     shipment&.discussion
   end
 
-  def eligible_discussable_contacts
-    contacts = Contact.where(id: discussion.subscriptions.active.pluck(:contact_id))
-    return contacts.broker unless event.public_by_default?
-
-    contacts
-  end
+  def eligible_discussable_contacts = event.public_by_default? ? super : super.broker
 
   def pretty_location
     "#{city}, #{region.abbreviation}"

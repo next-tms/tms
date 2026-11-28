@@ -489,6 +489,9 @@ tl:
       customer:
         one: Kustomer
         other: Mga Kustomer
+      discussion:
+        one: Feed
+        other: Feed
       document_preference:
         one: Kagustuhan sa Dokumento
         other: Mga Kagustuhan sa Dokumento
@@ -801,6 +804,12 @@ tl:
       lane_changed: "Iba ang ZIP Code ng shipper o consignee sa kargamentong na-rate. I-rate muli ang kargamento."
       picked_up: "Na-pickup na ang kargamento, kaya hindi na ito mababago o makakansela."
       unbookable_rate: "Hindi ma-book ang rate quote na “%{rate_quote_id}”. Hindi ito kilala, expired na, o naka-book na."
+  comment_mailer:
+    created:
+      unsubscribe: "Mag-unsubscribe sa paksang ito"
+  comments:
+    notification:
+      view: Tingnan ang usapan
   countries:
     postal_code_labels:
       at: PLZ
@@ -816,6 +825,9 @@ tl:
     formats:
       numeric: "%m/%d/%y"
   discussion_topics:
+    discussion_topic:
+      subscribe: "Mag-subscribe"
+      unsubscribe: "Mag-unsubscribe"
     tracking_event:
       arrived_at_terminal: "Dumating ang %{model_name} malapit sa %{city}, %{region_abbreviation} %{country_alpha2}"
       delivered: "Naihatid ang %{model_name}"
@@ -917,6 +929,8 @@ tl:
         tasks: Maghanap ng mga task gamit ang opsyonal na filter, pag-uuri, at pagination
   helpers:
     placeholder:
+      comment:
+        body: Sumulat ng komento
       item:
         h: H
         l: L
@@ -938,6 +952,9 @@ tl:
         password: Bagong password
         password_confirmation: Kumpirmahin ang bagong password
         phone: Ang iyong telepono
+    submit:
+      comment:
+        create: Magkomento
   layouts:
     footer:
       trademarks:
@@ -946,6 +963,9 @@ tl:
   mcp:
     errors:
       rate_limited: Masyadong maraming request. Maghintay ng bilang ng segundo sa Retry-After header, pagkatapos ay subukang muli.
+  notifiers:
+    comment_notifier:
+      message: "Nagkomento si %{name} sa %{topic}"
   report_presets:
     customer-report:
       description: Mga naihatid na kargamento na may mga reference, ruta, petsa, item, at presyo.
@@ -1013,3 +1033,9 @@ tl:
   time:
     formats:
       tag: "%b %-d, %Y, %-l:%M %p %Z"
+  unsubscribes:
+    show:
+      confirm: "Ihinto ang pagtanggap ng email tungkol sa “%{topic}”?"
+      title: "Mag-unsubscribe"
+      unsubscribe: "Mag-unsubscribe"
+      unsubscribed: "Hindi ka na makakatanggap ng email tungkol sa “%{topic}”."

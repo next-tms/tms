@@ -1,0 +1,10 @@
+<% provide :title, "#{Discussion.model_name.human} — Load #{@shipment.load_id}" %>
+
+<%= render 'broker/shipments/member_header' %>
+
+<% if @discussion_topics.any? %>
+  <%= render partial: 'discussion_topics/discussion_topic', collection: @discussion_topics %>
+  <%= render 'layouts/pagy', pagy: @pagy %>
+<% else %>
+  <%= render 'layouts/no_content' %>
+<% end %>

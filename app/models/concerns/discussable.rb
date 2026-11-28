@@ -8,20 +8,12 @@ module Discussable
     has_many :comments, through: :discussion_topics
 
     after_initialize :build_discussion, if: -> { new_record? && discussion.blank? }
-
-    def build_discussion(*)
-      return super if eligible_discussable_contacts.blank?
-
-      record = super
-
-      # Attributes from calling model
-      record.subscriptions = eligible_discussable_contacts.select(&:active?).map { |contact| record.subscriptions.new(contact:) }
-
-      record
-    end
-
-    def discussable?
-      discussion.present?
-    end
+    before_create :subscribe_eligible_contacts, if: :discussion
   end
+
+  def discussable? = discussion.present?
+
+  private
+
+  def subscribe_eligible_contacts = eligible_discussable_contacts.active.each { |contact| discussion.subscriptions.build(contact:) }
 end

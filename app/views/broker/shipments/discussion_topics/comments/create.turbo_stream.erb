@@ -1,0 +1,8 @@
+<% if @comment.persisted? %>
+  <%= turbo_stream.prepend dom_id(@discussion_topic, :comments), partial: 'comments/comment', locals: { comment: @comment } %>
+<% end %>
+
+<%= turbo_stream.replace dom_id(@discussion_topic, :new_comment),
+                         partial: 'broker/shipments/discussion_topics/comments/form',
+                         locals: { comment: @comment.persisted? ? @discussion_topic.comments.build : @comment }
+%>

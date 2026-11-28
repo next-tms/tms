@@ -33,6 +33,8 @@ class Contact < ApplicationRecord
   phony_normalize :mobile_phone, default_country_code: 'US'
   phony_normalize :work_phone, default_country_code: 'US'
 
+  scope :active, -> { where.not(id: User.where(deactivated: true).where.not(contact_id: nil).select(:contact_id)) }
+
   validate :validate_email
   validate :validate_first_name_and_last_name
 

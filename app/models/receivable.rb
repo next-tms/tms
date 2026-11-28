@@ -110,22 +110,13 @@ class Receivable < ApplicationRecord
   end
 
   def eligible_discussable_contacts
-    broker_contact_ids = User.with_role('accounting').broker.pluck(:contact_id) +
-                         User.with_role('accounts_receivable').broker.pluck(:contact_id)
+    broker_users = User.broker.with_any_role(:accounting, :accounts_receivable)
+    broker_users = User.broker.with_role(:root) unless broker_users.exists?
+    contacts = Contact.where(id: broker_users.select(:contact_id))
+    return contacts if broker_customer.blank?
 
-    customer_contact_ids = if broker_customer.present?
-                             [broker_customer.receivables_contact.id] +
-                               broker_customer.users.with_role('accounting').pluck(:contact_id) +
-                               broker_customer.users.with_role('accounts_payable').pluck(:contact_id)
-                           else
-                             []
-                           end
-
-    # Fallback
-    broker_contact_ids = [User.with_role('root').broker.pluck(:contact_id)] if broker_contact_ids.empty?
-
-    ids = broker_contact_ids + customer_contact_ids
-    Contact.where(id: ids)
+    contacts.or(Contact.where(id: broker_customer.receivables_contact_id))
+            .or(Contact.where(id: broker_customer.users.with_any_role(:accounting, :accounts_payable).select(:contact_id)))
   end
 
   def fetch_invoice

@@ -3,6 +3,17 @@ require 'rails_helper'
 RSpec.describe(Contact) do
   it_behaves_like 'authorized_attributable'
 
+  describe '.active' do
+    subject { described_class.active }
+
+    let!(:active_user) { create(:broker_user) }
+    let!(:contact_without_user) { create(:contact) }
+    let!(:deactivated_user) { create(:broker_user, deactivated: true) }
+
+    it { is_expected.to(include(active_user.contact, contact_without_user)) }
+    it { is_expected.not_to(include(deactivated_user.contact)) }
+  end
+
   describe 'relationships' do
     it { is_expected.to(have_many(:contact_roles)) }
     it { is_expected.to(have_many(:document_preferences)) }

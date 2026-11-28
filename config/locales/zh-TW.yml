@@ -488,6 +488,9 @@ zh-TW:
       customer:
         one: 客戶
         other: 客戶
+      discussion:
+        one: 動態
+        other: 動態
       document_preference:
         one: 文件偏好設定
         other: 文件偏好設定
@@ -800,6 +803,12 @@ zh-TW:
       lane_changed: "託運人或收貨人的郵遞區號與已報價的貨運不同。請重新為貨運報價。"
       picked_up: "此貨運已取貨，因此無法變更或取消。"
       unbookable_rate: "運價報價「%{rate_quote_id}」無法預訂。它不明、已到期或已被預訂。"
+  comment_mailer:
+    created:
+      unsubscribe: "取消訂閱此主題"
+  comments:
+    notification:
+      view: 查看討論
   countries:
     postal_code_labels:
       at: PLZ
@@ -815,6 +824,9 @@ zh-TW:
     formats:
       numeric: "%Y/%m/%d"
   discussion_topics:
+    discussion_topic:
+      subscribe: "訂閱"
+      unsubscribe: "取消訂閱"
     tracking_event:
       arrived_at_terminal: "%{model_name}已抵達 %{city}, %{region_abbreviation} %{country_alpha2} 附近"
       delivered: "%{model_name}已送達"
@@ -916,6 +928,8 @@ zh-TW:
         tasks: 使用選用的篩選、排序和分頁搜尋任務
   helpers:
     placeholder:
+      comment:
+        body: 撰寫留言
       item:
         h: 高
         l: 長
@@ -937,6 +951,9 @@ zh-TW:
         password: 新密碼
         password_confirmation: 確認新密碼
         phone: 您的電話
+    submit:
+      comment:
+        create: 留言
   layouts:
     footer:
       trademarks:
@@ -945,6 +962,9 @@ zh-TW:
   mcp:
     errors:
       rate_limited: 請求過多。請等待 Retry-After 標頭中的秒數後再試一次。
+  notifiers:
+    comment_notifier:
+      message: "%{name} 留言於 %{topic}"
   report_presets:
     customer-report:
       description: 已送達的貨運，包括參考號碼、路線、日期、貨物和價格。
@@ -1012,3 +1032,9 @@ zh-TW:
   time:
     formats:
       tag: "%Y年%-m月%-d日 %H:%M %Z"
+  unsubscribes:
+    show:
+      confirm: "不再接收關於「%{topic}」的電子郵件？"
+      title: "取消訂閱"
+      unsubscribe: "取消訂閱"
+      unsubscribed: "你將不再收到關於「%{topic}」的電子郵件。"

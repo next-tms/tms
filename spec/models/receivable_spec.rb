@@ -13,6 +13,28 @@ RSpec.describe(Receivable) do
     it { expect(described_class.ransackable_attributes(create(:broker_user))).not_to(include('balance', 'total')) }
   end
 
+  describe '#eligible_discussable_contacts' do
+    subject { receivable.eligible_discussable_contacts }
+
+    let!(:accounting_user) { create(:broker_user).tap { |user| user.add_role(:accounting) } }
+    let!(:customer_user) { create(:customer_user, companyable: receivable.broker_customer).tap { |user| user.add_role(:accounting) } }
+    let(:receivable) { create(:receivable) }
+
+    it { is_expected.to(include(accounting_user.contact, customer_user.contact, receivable.broker_customer.receivables_contact)) }
+
+    context 'without a broker customer' do
+      before { allow(receivable).to(receive(:broker_customer).and_return(nil)) }
+
+      it { is_expected.to(contain_exactly(accounting_user.contact)) }
+    end
+
+    context 'without broker accounting users' do
+      let(:accounting_user) { create(:root_broker_user) }
+
+      it { is_expected.to(include(accounting_user.contact)) }
+    end
+  end
+
   describe '#missing_carrier_bol?' do
     let(:broker_customer) { create(:broker_customer) }
     let(:shipment) { create(:shipment, broker_customer:) }

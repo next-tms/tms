@@ -329,19 +329,17 @@ class Shipment < ApplicationRecord
   def eligible_broker_carriers(user_type = :customer) = broker_customer&.eligible_broker_carriers(user_type) || BrokerCarrier.blanket
 
   def eligible_discussable_contacts
-    ids = if broker_customer.present?
-            broker_customer.contacts.customer.ids +
-              broker_customer.dispatchers.pluck(:contact_id) +
-              broker_customer.sales_reps.pluck(:contact_id)
-          else
-            User.with_role('dispatch').broker.pluck(:contact_id)
-          end
-    ids << updated_by.contact_id if updated_by.present?
+    contacts = if broker_customer.present?
+                 Contact.where(id: broker_customer.contacts.customer.select(:id))
+                        .or(Contact.where(id: broker_customer.dispatchers.select(:contact_id)))
+                        .or(Contact.where(id: broker_customer.sales_reps.select(:contact_id)))
+               else
+                 Contact.where(id: User.broker.with_role(:dispatch).select(:contact_id))
+               end
+    contacts = contacts.or(Contact.where(id: updated_by.contact_id)) if updated_by.present?
+    return contacts if contacts.exists?
 
-    # Fallback
-    ids = User.broker.with_role('root').pluck(:contact_id) if ids.empty?
-
-    Contact.where(id: ids)
+    Contact.where(id: User.broker.with_role(:root).select(:contact_id))
   end
 
   def missing_delivery_eta_on? = delivery_eta_on.blank?

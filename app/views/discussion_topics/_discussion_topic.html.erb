@@ -1,0 +1,35 @@
+<% subscribers = discussion_topic.subscribers.order(:first_name, :last_name).to_a %>
+<% subscription_path = [:broker, discussion_topic.discussion.subject, discussion_topic, :subscription] %>
+
+<div class="card mb-2">
+  <div class="card-header">
+    <div class="row">
+      <div class="col">
+        <span class="h5"><%= discussion_topic.discussable_topic_description %></span>
+      </div>
+
+      <div class="col-auto">
+        <%= time(discussion_topic.created_at) %>
+      </div>
+
+      <div class="col-auto">
+        <% if subscribers.include?(current_user.contact) %>
+          <%= button_to t('.unsubscribe'), subscription_path, class: 'btn btn-sm btn-outline-secondary', method: :delete %>
+        <% else %>
+          <%= button_to t('.subscribe'), subscription_path, class: 'btn btn-sm btn-outline-primary' %>
+        <% end %>
+      </div>
+    </div>
+
+    <ul class="list-unstyled list-inline mt-2">
+      <% subscribers.each do |contact| %>
+        <li class="list-inline-item"><%= icon('solid', 'user-circle', contact.full_name) %></li>
+      <% end %>
+    </ul>
+  </div>
+
+  <ul id="<%= dom_id(discussion_topic, :comments) %>" class="list-group list-group-flush">
+    <%= render partial: 'comments/comment', collection: discussion_topic.comments.sort_by(&:created_at).reverse %>
+    <%= render 'broker/shipments/discussion_topics/comments/form', comment: discussion_topic.comments.build %>
+  </ul>
+</div>
