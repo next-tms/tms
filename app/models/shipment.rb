@@ -293,23 +293,10 @@ class Shipment < ApplicationRecord
   end
 
   def missing_delivery_eta_on? = delivery_eta_on.blank?
-
-  def total_accessorial_charge
-    return 0 if shipment_accessorials.blank?
-
-    shipment_accessorials.map(&:charge).inject(0) { |sum, x| sum + (x.nil? ? Money.new(0) : x) }
-  end
-
-  def total_accessorial_cost
-    return 0 if shipment_accessorials.blank?
-
-    shipment_accessorials.map(&:cost).inject(0) { |sum, x| sum + (x.nil? ? Money.new(0) : x) }
-  end
-
+  def total_accessorial_charge = shipment_accessorials.sum_charges
+  def total_accessorial_cost = shipment_accessorials.sum_costs
   def profit = total_charges - total_cost
-
   def margin = ("#{((1 - (total_cost / total_charges)) * 100).round(1)}%" unless total_charges.zero?)
-
   def delivered? = delivered_at.present?
 
   def delivered_in_days
@@ -552,9 +539,6 @@ class Shipment < ApplicationRecord
         commissions.destroy_all
       end
     end
-
-    # total_charges, total_cost not yet serialized with pre-save attributes so we call Money.new
-    profit = Money.new(total_charges_cents - total_cost_cents)
 
     broker_customer.broker_customer_sales_reps.find_each do |broker_customer_sales_rep|
       amount = profit * (broker_customer_sales_rep.commission_percent.to_f / 100).round(2)

@@ -6,7 +6,7 @@ RSpec.describe(BuildAssumedAccesorialsService) do
 
     let(:dock) { nil }
     let(:receiver_types) { [] }
-    let(:shipment) { create(:shipment, :usd, broker_carrier: nil, receiver_address: build(:address, dock:, name: 'Acme')) }
+    let(:shipment) { create(:shipment, broker_carrier: nil, receiver_address: build(:address, dock:, name: 'Acme')) }
     let(:shipper_types) { [] }
     let(:weight) { 100 }
 

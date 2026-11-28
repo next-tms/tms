@@ -40,12 +40,12 @@
               <td>
                 <%=
                   number_to_currency(
-                    Money.new(
-                      broker_customer_sales_rep.commissions_between(
-                        DateTime.current.in_time_zone(broker_customer_sales_rep.time_zone.name).beginning_of_week,
-                        DateTime.current.in_time_zone(broker_customer_sales_rep.time_zone.name).end_of_week
-                      ).sum(:amount_cents)
+                    broker_customer_sales_rep
+                    .commissions_between(
+                      DateTime.current.in_time_zone(broker_customer_sales_rep.time_zone.name).beginning_of_week,
+                      DateTime.current.in_time_zone(broker_customer_sales_rep.time_zone.name).end_of_week
                     )
+                    .sum_amounts
                   )
                 %>
               </td>
@@ -60,12 +60,12 @@
               <td>
                 <%=
                   number_to_currency(
-                    Money.new(
-                      broker_customer_sales_rep.commissions_between(
-                        DateTime.current.in_time_zone(broker_customer_sales_rep.time_zone.name).beginning_of_year,
-                        DateTime.current.in_time_zone(broker_customer_sales_rep.time_zone.name)
-                      ).sum(:amount_cents)
+                    broker_customer_sales_rep
+                    .commissions_between(
+                      DateTime.current.in_time_zone(broker_customer_sales_rep.time_zone.name).beginning_of_year,
+                      DateTime.current.in_time_zone(broker_customer_sales_rep.time_zone.name)
                     )
+                    .sum_amounts
                   )
                 %>
               </td>

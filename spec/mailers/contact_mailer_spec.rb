@@ -6,7 +6,7 @@ RSpec.describe(ContactMailer) do
   let(:from_user) { create(:root_broker_user) }
   let(:quote) { ActiveStorage::Blob.create_and_upload!(content_type: 'application/pdf', filename: 'quote.pdf', io: StringIO.new('quote')) }
   let(:shipment) do
-    create(:shipment, :usd).tap do |shipment|
+    create(:shipment).tap do |shipment|
       shipment.broker_bol.attach(bol)
       shipment.broker_ebol.attach(ebol) if ebol
       shipment.broker_quote.attach(quote)

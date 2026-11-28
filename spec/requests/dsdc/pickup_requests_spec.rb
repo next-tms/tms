@@ -8,9 +8,7 @@ RSpec.describe('DSDC::PickupRequests') do
   let(:pickup_request) do
     create(:pickup_request, accepted_pickup_on: shipment.pickup_on, created_by: api_key.user, shipments: [shipment])
   end
-  let(:shipment) do
-    create(:shipment, :usd, broker_customer: api_key.user.companyable, picked_up_at: nil, pickup_driver_assigned_at: nil)
-  end
+  let(:shipment) { create(:shipment, broker_customer: api_key.user.companyable, picked_up_at: nil, pickup_driver_assigned_at: nil) }
 
   describe 'DELETE /api/dsdc/v1/pickups/:pickup_id' do
     before { delete("/api/dsdc/v1/pickups/#{pickup_request.id}", headers:) }
@@ -122,7 +120,7 @@ RSpec.describe('DSDC::PickupRequests') do
     end
 
     context 'when the shipment was picked up' do
-      let(:shipment) { create(:shipment, :usd, broker_customer: api_key.user.companyable) }
+      let(:shipment) { create(:shipment, broker_customer: api_key.user.companyable) }
 
       before { post('/api/dsdc/v1/pickups', headers:, params: body.to_json) }
 
@@ -146,7 +144,7 @@ RSpec.describe('DSDC::PickupRequests') do
   end
 
   describe 'PUT /api/dsdc/v1/pickups/:pickup_id' do
-    let(:other_shipment) { create(:shipment, :usd, broker_customer: api_key.user.companyable, pickup_request:) }
+    let(:other_shipment) { create(:shipment, broker_customer: api_key.user.companyable, pickup_request:) }
 
     before do
       other_shipment

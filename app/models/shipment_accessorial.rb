@@ -17,7 +17,7 @@ class ShipmentAccessorial < ApplicationRecord
   private
 
   def calculate_default_charge
-    cost = self.cost || Money.new(0)
+    cost = self.cost || Money.zero
     charge = cost
     if accessorial.upcharge_percent.present? && accessorial.upcharge_percent.positive?
       charge += (cost * (0.01 * accessorial.upcharge_percent))

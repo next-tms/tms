@@ -6,7 +6,7 @@ RSpec.describe(DSDC::PickupPayload) do
   let(:body) { JSON.parse(file_fixture('dsdc/pickup_request.json').read.sub('PRO_NUMBER', shipment.load_id.to_s)) }
   let(:params) { ActionController::Parameters.new(body).permit(described_class::PERMITTED) }
   let(:pickup_request) { PickupRequest.new(created_by: user) }
-  let(:shipment) { create(:shipment, :usd, broker_customer: user.companyable, picked_up_at: nil) }
+  let(:shipment) { create(:shipment, broker_customer: user.companyable, picked_up_at: nil) }
   let(:user) { create(:customer_user) }
 
   describe '#closes_after_ready?' do
@@ -49,7 +49,7 @@ RSpec.describe(DSDC::PickupPayload) do
 
     context 'when a shipment is removed' do
       let(:pickup_request) { create(:pickup_request, created_by: user, shipments: [removed_shipment]) }
-      let(:removed_shipment) { create(:shipment, :usd, broker_customer: user.companyable, picked_up_at: nil) }
+      let(:removed_shipment) { create(:shipment, broker_customer: user.companyable, picked_up_at: nil) }
 
       it { expect(removed_shipment.reload.pickup_request).to(be_nil) }
     end
@@ -105,7 +105,7 @@ RSpec.describe(DSDC::PickupPayload) do
     end
 
     context 'when the shipment was picked up' do
-      let(:shipment) { create(:shipment, :usd, broker_customer: user.companyable) }
+      let(:shipment) { create(:shipment, broker_customer: user.companyable) }
 
       it { is_expected.not_to(be_valid) }
     end

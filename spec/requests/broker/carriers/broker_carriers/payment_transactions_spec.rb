@@ -4,11 +4,11 @@ RSpec.describe('Broker::Carriers::BrokerCarriers::PaymentTransactions') do
   let(:broker_carrier) { create(:broker_carrier) }
   let(:current_user) { create(:root_broker_user) }
   let(:other_account) { create(:broker_carrier, broker_customer: create(:broker_customer), carrier: broker_carrier.carrier) }
-  let!(:payment_transaction) { create(:payment_transaction, broker_carrier:, shipment: create(:shipment, :usd)) }
+  let!(:payment_transaction) { create(:payment_transaction, broker_carrier:, shipment: create(:shipment)) }
 
   before do
     seed_settings
-    create(:payment_transaction, broker_carrier: other_account, shipment: create(:shipment, :usd))
+    create(:payment_transaction, broker_carrier: other_account, shipment: create(:shipment))
     sign_in(current_user)
     get("/broker/carriers/#{broker_carrier.carrier_id}/accounts/#{broker_carrier.id}/bills")
   end

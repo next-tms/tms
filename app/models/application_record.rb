@@ -1,6 +1,7 @@
 class ApplicationRecord < ActiveRecord::Base
-  include Ransackable
+  include MonetizedSums
   include ORM::Associations
+  include Ransackable
 
   class << self
     # @note For grouped_collection_select in forms

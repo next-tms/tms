@@ -39,4 +39,5 @@ ActiveSupport::Inflector.inflections(:en) do |inflect|
   inflect.acronym('SO')
   inflect.acronym('TMS')
   inflect.acronym('ZIP')
+  inflect.uncountable('paid')
 end

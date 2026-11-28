@@ -924,12 +924,13 @@ RSpec.describe(Shipment) do
   describe '#total_accessorial_charge' do
     let(:shipment) { build(:shipment) }
 
-    it { expect(shipment.total_accessorial_charge).to(eq(0)) }
+    it { expect(shipment.total_accessorial_charge).to(eq(Money.zero)) }
 
     context 'with accessorials' do
       before do
         shipment.shipment_accessorials.build(accessorial: build(:accessorial), charge: 10, cost: 4)
         shipment.shipment_accessorials.build(accessorial: build(:accessorial), charge: 5, cost: 2)
+        shipment.shipment_accessorials.build(accessorial: build(:accessorial), charge: nil, cost: nil)
       end
 
       it { expect(shipment.total_accessorial_charge).to(eq(Money.from_amount(15))) }
@@ -938,7 +939,7 @@ RSpec.describe(Shipment) do
   end
 
   describe '#total_accessorial_cost' do
-    it { expect(build(:shipment).total_accessorial_cost).to(eq(0)) }
+    it { expect(build(:shipment).total_accessorial_cost).to(eq(Money.zero)) }
   end
 
   describe '#total_cubic_ft' do
@@ -1102,7 +1103,6 @@ RSpec.describe(Shipment) do
     let(:shipment) do
       create(
         :shipment,
-        :usd,
         canceled_at: nil,
         delivered_at: nil,
         delivery_appointment_at: nil,

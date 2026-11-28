@@ -21,8 +21,8 @@
         <tfoot>
           <tr>
             <th>&nbsp;</th>
-            <th><%= humanized_money_with_symbol Money.new(claim_items.sum(:total_cents)), no_cents_if_whole: false %></th>
-            <th><%= humanized_money_with_symbol Money.new(claim_items.sum(:balance_cents)), no_cents_if_whole: false %></th>
+            <th><%= humanized_money_with_symbol claim_items.sum_totals, no_cents_if_whole: false %></th>
+            <th><%= humanized_money_with_symbol claim_items.sum_balances, no_cents_if_whole: false %></th>
           </tr>
         </tfoot>
       </table>

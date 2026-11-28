@@ -199,14 +199,7 @@ class Receivable < ApplicationRecord
   def total_changed_externally?
     return false if receivable_items.blank?
 
-    calculated_total = Money.new(0)
-    receivable_items.each do |receivable_item|
-      next if receivable_item.marked_for_destruction?
-
-      calculated_total += receivable_item.charge
-    end
-
-    calculated_total != total
+    receivable_items.sum_charges != total
   end
 
   def sent?
@@ -338,15 +331,8 @@ class Receivable < ApplicationRecord
   def set_balance_and_total
     return if receivable_items.blank?
 
-    new_balance = Money.new(0)
-    receivable_items.each do |receivable_item|
-      next if receivable_item.marked_for_destruction?
-
-      new_balance += receivable_item.charge
-    end
-
-    self.balance = new_balance
-    self.total = new_balance
+    self.balance = receivable_items.sum_charges
+    self.total = receivable_items.sum_charges
   end
 
   def set_invoiced

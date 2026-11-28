@@ -13,7 +13,7 @@ RSpec.describe('DSDC::BOLs') do
   end
 
   describe 'DELETE /api/dsdc/bol/v1/app/:pro' do
-    let(:existing) { create(:shipment, :usd, broker_customer: api_key.user.companyable, picked_up_at:) }
+    let(:existing) { create(:shipment, broker_customer: api_key.user.companyable, picked_up_at:) }
 
     before { delete("/api/dsdc/bol/v1/app/#{existing.load_id}", headers:) }
 
@@ -125,7 +125,7 @@ RSpec.describe('DSDC::BOLs') do
     end
 
     context 'when the request names an existing PRO' do
-      let(:existing) { create(:shipment, :usd, broker_customer: api_key.user.companyable, bol: '1001', picked_up_at: nil) }
+      let(:existing) { create(:shipment, broker_customer: api_key.user.companyable, bol: '1001', picked_up_at: nil) }
 
       before { post("/api/dsdc/bol/v1/app?pro=#{existing.load_id}", headers:, params: body.to_json) }
 
@@ -155,7 +155,7 @@ RSpec.describe('DSDC::BOLs') do
   end
 
   describe 'PUT /api/dsdc/bol/v1/app/:pro' do
-    let(:existing) { create(:shipment, :usd, broker_customer: api_key.user.companyable, picked_up_at: nil) }
+    let(:existing) { create(:shipment, broker_customer: api_key.user.companyable, picked_up_at: nil) }
 
     before do
       body['bol']['function'] = 'Update'

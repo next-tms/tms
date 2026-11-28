@@ -25,7 +25,7 @@
             <tr>
               <th>&nbsp;</th>
               <th>
-                <%= humanized_money_with_symbol Money.new(receivable.receivable_items.sum(:charge_cents)), no_cents_if_whole: false %>
+                <%= humanized_money_with_symbol receivable.receivable_items.sum_charges, no_cents_if_whole: false %>
                 <% if receivable.total_changed_externally? %>
                   <br>
                   <span class="text-danger">

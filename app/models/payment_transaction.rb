@@ -69,7 +69,7 @@ class PaymentTransaction < ApplicationRecord
   def shipment_load_id = shipment&.load_id
 
   def variance
-    return Money.new(0) if shipment.blank?
+    return Money.zero if shipment.blank?
     return balance if additional_charge?
 
     balance - shipment.carrier_cost

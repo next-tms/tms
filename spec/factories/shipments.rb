@@ -11,9 +11,9 @@ FactoryBot.define do
     broker_notes { Faker::Lorem.sentences(number: rand(10)).join(' ') }
     canceled_at { nil }
     carrier_charge_cents { 1 }
-    carrier_charge_currency { Faker::Currency.code }
+    carrier_charge_currency { 'USD' }
     carrier_cost_cents { 1 }
-    carrier_cost_currency { Faker::Currency.code }
+    carrier_cost_currency { 'USD' }
     created_by_id { nil }
     customer_notes { Faker::Lorem.sentences(number: rand(10)).join(' ') }
     customer_reference { Faker::Number.number }
@@ -60,20 +60,12 @@ FactoryBot.define do
     shipper_reference { Faker::Number.number }
     shipper_unavailable_at { 13.days.ago }
     total_charges_cents { Faker::Number.between(from: 100, to: 5_000).ceil }
-    total_charges_currency { Faker::Currency.code }
+    total_charges_currency { 'USD' }
     total_cost_cents { Faker::Number.between(from: 100, to: 5_000).ceil }
-    total_cost_currency { Faker::Currency.code }
+    total_cost_currency { 'USD' }
     truckload { [true, false].sample }
     value_cents { Faker::Number.between(from: 100, to: 5_000).ceil }
-    value_currency { Faker::Currency.code }
-
-    trait :usd do
-      carrier_charge_currency { 'USD' }
-      carrier_cost_currency { 'USD' }
-      total_charges_currency { 'USD' }
-      total_cost_currency { 'USD' }
-      value_currency { 'USD' }
-    end
+    value_currency { 'USD' }
 
     after(:build) do |record|
       user = build(:broker_user)

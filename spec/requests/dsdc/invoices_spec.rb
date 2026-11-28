@@ -10,7 +10,7 @@ RSpec.describe('DSDC::Invoices') do
   let(:headers) { { 'Content-Type' => 'application/json', 'X-API-Key' => api_key.token } }
   let(:json) { response.parsed_body }
   let(:payment_transaction) { PaymentTransaction.find_by(dsdc_unique_id: 'INV-UNIQUE-1') }
-  let(:shipment) { create(:shipment, :usd, broker_carrier:, carrier_cost_cents: 50_000, pro: 'A7770123') }
+  let(:shipment) { create(:shipment, broker_carrier:, carrier_cost_cents: 50_000, pro: 'A7770123') }
 
   describe 'POST /api/dsdc/v1/invoices' do
     before { post('/api/dsdc/v1/invoices', headers:, params: body.to_json) }
@@ -42,7 +42,7 @@ RSpec.describe('DSDC::Invoices') do
 
     context 'when another shipment has a PRO equal to the load ID' do
       let(:body) do
-        create(:shipment, :usd, broker_carrier:, pro: shipment.load_id.to_s)
+        create(:shipment, broker_carrier:, pro: shipment.load_id.to_s)
 
         JSON.parse(file_fixture('dsdc/invoice_request.json').read.sub('SHIPMENT_ID', shipment.load_id.to_s))
       end
@@ -51,7 +51,7 @@ RSpec.describe('DSDC::Invoices') do
     end
 
     context 'with a shipment that belongs to another carrier' do
-      let(:shipment) { create(:shipment, :usd, broker_carrier: create(:broker_carrier)) }
+      let(:shipment) { create(:shipment, broker_carrier: create(:broker_carrier)) }
 
       it { is_expected.to(have_http_status(:not_found)) }
       it { expect(json).to(eq(['300'])) }
@@ -66,7 +66,7 @@ RSpec.describe('DSDC::Invoices') do
 
     context 'with a PRO shared by shipments on two accounts of the carrier' do
       let(:body) do
-        create(:shipment, :usd, broker_carrier: other_account, pro: shipment.pro)
+        create(:shipment, broker_carrier: other_account, pro: shipment.pro)
 
         JSON.parse(file_fixture('dsdc/invoice_request.json').read.sub('SHIPMENT_ID', shipment.pro))
       end
@@ -78,7 +78,7 @@ RSpec.describe('DSDC::Invoices') do
 
     context 'with a shipment on another account of the carrier' do
       let(:other_account) { create(:broker_carrier, broker_customer: create(:broker_customer), carrier: broker_carrier.carrier) }
-      let(:shipment) { create(:shipment, :usd, broker_carrier: other_account, carrier_cost_cents: 50_000, pro: 'A7770123') }
+      let(:shipment) { create(:shipment, broker_carrier: other_account, carrier_cost_cents: 50_000, pro: 'A7770123') }
 
       it { is_expected.to(have_http_status(:ok)) }
       it { expect(payment_transaction.broker_carrier).to(eq(other_account)) }
@@ -86,7 +86,7 @@ RSpec.describe('DSDC::Invoices') do
 
     context 'when the unique ID was already sent on another account of the carrier' do
       let(:body) do
-        create(:payment_transaction, broker_carrier: other_account, dsdc_unique_id: 'INV-UNIQUE-1', shipment: create(:shipment, :usd))
+        create(:payment_transaction, broker_carrier: other_account, dsdc_unique_id: 'INV-UNIQUE-1', shipment: create(:shipment))
 
         super()
       end

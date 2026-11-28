@@ -15,9 +15,9 @@ RSpec.describe('Broker::Carriers::PaymentTransactions') do
     let(:current_user) { create(:broker_user).tap { |user| user.contact.contact_roles.create!(role: :accounts_payable) } }
 
     before do
-      create(:payment_transaction, broker_carrier:, shipment: create(:shipment, :usd))
-      create(:payment_transaction, broker_carrier: other_broker_carrier, shipment: create(:shipment, :usd))
-      create(:payment_transaction, shipment: create(:shipment, :usd))
+      create(:payment_transaction, broker_carrier:, shipment: create(:shipment))
+      create(:payment_transaction, broker_carrier: other_broker_carrier, shipment: create(:shipment))
+      create(:payment_transaction, shipment: create(:shipment))
       get("/broker/carriers/#{broker_carrier.carrier_id}/bills")
     end
 

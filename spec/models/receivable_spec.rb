@@ -2,6 +2,7 @@ require 'rails_helper'
 
 RSpec.describe(Receivable) do
   it_behaves_like 'discussable'
+  it_behaves_like 'monetized sums', :balance, :total
 
   describe '.ransackable_attributes' do
     it { expect(described_class.ransackable_attributes(build(:customer_user))).to(include(*described_class::CHARGE_COLUMNS)) }
@@ -115,6 +116,23 @@ RSpec.describe(Receivable) do
     end
   end
 
+  describe '#total_changed_externally?' do
+    let(:record) { build(:receivable, total_cents: 1_500, total_currency: 'USD') }
+
+    before do
+      record.receivable_items.build(charge: Money.new(1_000))
+      record.receivable_items.build(charge: Money.new(500))
+    end
+
+    it { expect(record.total_changed_externally?).to(be(false)) }
+
+    context 'when an item is marked for destruction' do
+      before { record.receivable_items.first.mark_for_destruction }
+
+      it { expect(record.total_changed_externally?).to(be(true)) }
+    end
+  end
+
   describe '#update_from_api' do
     let(:broker_customer) do
       create(:broker_customer, requires_carrier_bol_on_receivables: false, requires_carrier_pod_on_receivables: false)
@@ -136,6 +154,48 @@ RSpec.describe(Receivable) do
       result
 
       expect(Sentry).to(have_received(:capture_exception).with(error))
+    end
+  end
+
+  describe 'callbacks' do
+    let(:record) { build(:receivable, total_cents: 0, total_currency: 'USD') }
+
+    before do
+      record.receivable_items.build(charge: Money.new(1_000))
+      record.receivable_items.build(charge: Money.new(500)).mark_for_destruction
+      record.valid?
+    end
+
+    it { expect(record).to(have_attributes(balance: Money.new(1_000), total: Money.new(1_000))) }
+  end
+
+  describe 'receivable_items.sum_charges' do
+    context 'with unsaved items' do
+      subject { record.receivable_items.sum_charges }
+
+      let(:record) { build(:receivable) }
+
+      before do
+        record.receivable_items.build(charge: Money.new(1_000))
+        record.receivable_items.build(charge: nil)
+        record.receivable_items.build(charge: Money.new(500)).mark_for_destruction
+      end
+
+      it { is_expected.to(eq(Money.new(1_000))) }
+    end
+
+    context 'when the loaded association is scoped further' do
+      subject { record.receivable_items.where(description: 'Fuel').sum_charges }
+
+      let(:record) { create(:receivable) }
+
+      before do
+        record.receivable_items.create!(charge: Money.new(1_000), description: 'Fuel')
+        record.receivable_items.create!(charge: Money.new(500), description: 'Linehaul')
+        record.receivable_items.load
+      end
+
+      it { is_expected.to(eq(Money.new(1_000))) }
     end
   end
 

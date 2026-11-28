@@ -4,7 +4,7 @@ RSpec.describe(EBOL::Importer) do
   subject(:importer) { described_class.new(ActionController::Parameters.new(body).permit(described_class::PERMITTED)) }
 
   let(:body) { JSON.parse(file_fixture('dsdc/bol_request.json').read) }
-  let(:shipment) { create(:shipment, :usd, picked_up_at: nil) }
+  let(:shipment) { create(:shipment, picked_up_at: nil) }
 
   describe '#accessorial_codes' do
     it { expect(importer.accessorial_codes).to(eq(['LFTD', 'XYZ'])) }

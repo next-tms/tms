@@ -8,6 +8,8 @@ RSpec.describe(PaymentTransaction) do
 
   before { create(:setting, key: 'name', value: 'Acme Freight') }
 
+  it_behaves_like 'monetized sums', :balance, :paid
+
   describe '.ransackable_associations' do
     it { expect(described_class.ransackable_associations).to(eq(['shipment'])) }
   end
@@ -69,6 +71,19 @@ RSpec.describe(PaymentTransaction) do
       let(:shipment) { nil }
 
       it { expect(payment_transaction.shipment_load_id).to(be_nil) }
+    end
+  end
+
+  describe '#variance' do
+    let(:payment_transaction) { build(:payment_transaction, balance_cents: 1_000, shipment:) }
+    let(:shipment) { build(:shipment, carrier_cost: Money.new(900)) }
+
+    it { expect(payment_transaction.variance).to(eq(Money.new(100))) }
+
+    context 'when there is no shipment' do
+      let(:shipment) { nil }
+
+      it { expect(payment_transaction.variance).to(eq(Money.zero)) }
     end
   end
 
