@@ -14,9 +14,9 @@ tl:
             accessorials:
               unserviceable: "ay hindi inaalok: %{codes}"
             consignee_zip:
-              unknown: "ay hindi kilalang zip code"
+              unknown: "ay hindi kilalang ZIP Code"
             shipper_zip:
-              unknown: "ay hindi kilalang zip code"
+              unknown: "ay hindi kilalang ZIP Code"
         broker_ware/shipment_payload:
           attributes:
             shipment_status:
@@ -47,7 +47,7 @@ tl:
         street: Kalye
         street2: Kalye, linya 2
         time_zone_name: Time zone
-        zip_code: ZIP code
+        zip_code: Postal code
       api_key:
         client_id: "Client ID"
         created_at: Ginawa
@@ -632,6 +632,8 @@ tl:
           attributes:
             nmfc:
               invalid: ay wala sa tamang format
+  addresses:
+    region_mismatch: "Ang %{postal_code_label} %{postal_code} ay wala sa %{region}."
   api_key_mailer:
     expiring:
       body: Mag-e-expire ang iyong API key na “%{name}” sa %{expires_at}. Mabibigo ang mga request na gumagamit nito pagkatapos noon. I-roll ang key para makakuha ng kapalit.
@@ -786,9 +788,20 @@ tl:
     shipments:
       index:
         unknown_status: "Hindi kilala ang status na “%{status}”."
-      lane_changed: "Iba ang zip code ng shipper o consignee sa kargamentong na-rate. I-rate muli ang kargamento."
+      lane_changed: "Iba ang ZIP Code ng shipper o consignee sa kargamentong na-rate. I-rate muli ang kargamento."
       picked_up: "Na-pickup na ang kargamento, kaya hindi na ito mababago o makakansela."
       unbookable_rate: "Hindi ma-book ang rate quote na “%{rate_quote_id}”. Hindi ito kilala, expired na, o naka-book na."
+  countries:
+    postal_code_labels:
+      at: PLZ
+      br: CEP
+      ch: PLZ
+      de: PLZ
+      gb: Postcode
+      ie: Eircode
+      in: PIN
+      it: CAP
+      us: ZIP Code
   date:
     formats:
       numeric: "%m/%d/%y"
@@ -915,10 +928,62 @@ tl:
         password: Bagong password
         password_confirmation: Kumpirmahin ang bagong password
         phone: Ang iyong telepono
+  layouts:
+    footer:
+      trademarks:
+        zip_code: Ang ZIP Code™ ay isang trademark ng United States Postal Service.
   locale_name: Tagalog
   mcp:
     errors:
       rate_limited: Masyadong maraming request. Maghintay ng bilang ng segundo sa Retry-After header, pagkatapos ay subukang muli.
+  report_presets:
+    customer-report:
+      description: Mga naihatid na kargamento na may mga reference, ruta, petsa, item, at presyo.
+      headers:
+        accessorial_list: Mga Accessorial
+        average_density: Average na densidad
+        bol: BOL
+        carrier_name: Carrier
+        customer_reference: PO
+        delivery_date: Petsa ng paghahatid
+        freight_class_list: "(Mga) freight class"
+        item_summaries: Paglalarawan
+        load_id: Karga
+        loose_pieces_count: Bilang ng maluwag na piraso
+        palletized_count: Bilang ng naka-pallet/naka-crate
+        pickup_date: Petsa ng pickup
+        receiver_address:
+          city: Lungsod ng destinasyon
+          zip_code: ZIP Code ng destinasyon
+        receiver_name: Destinasyon
+        receiver_state: Estado ng destinasyon
+        shipper_address:
+          city: Lungsod ng pinagmulan
+          zip_code: ZIP Code ng pinagmulan
+        shipper_name: Pinagmulan
+        shipper_reference: SO
+        shipper_state: Estado ng pinagmulan
+        status: Katayuan
+        total_charges: Presyo
+        total_item_weight: Kabuuang bigat (libra)
+      name: Ulat ng Customer
+    freight-report:
+      description: Mga kargamento na may mga ruta, paglalarawan ng item, densidad, bigat, freight class, at presyo.
+      headers:
+        accessorial_list: Mga Accessorial
+        average_density: Densidad
+        calculated_freight_class_list: "(Mga) freight class"
+        item_description_list: Paglalarawan
+        load_id: Karga
+        loose_pieces_count: Hindi naka-pallet/naka-crate
+        palletized_count: Naka-pallet/naka-crate
+        receiver_address:
+          zip_code: ZIP Code ng destinasyon
+        shipper_address:
+          zip_code: ZIP Code ng pinagmulan
+        total_charges: Presyo
+        total_item_weight: Bigat (lbs)
+      name: Ulat ng Freight
   settings:
     automatically_authorize_receivables: Awtomatikong i-authorize ang receivable pagkatapos itong gawin?
     automatically_update_shipment_tracking_based_on_carrier_apis: Awtomatikong i-update ang tracking ng kargamento batay sa mga API ng carrier?

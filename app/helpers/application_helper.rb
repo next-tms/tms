@@ -1,8 +1,11 @@
 module ApplicationHelper
   COPYRIGHT = Rails.root.join('COPYRIGHT').then { |path| path.read.strip if path.exist? }.freeze
   FLASH_CLASSES = { 'alert' => 'warning', 'error' => 'danger', 'notice' => 'info', 'success' => 'success' }.freeze
+  TRADEMARKS = { zip_code: { symbol: '™', term: 'ZIP Code' } }.freeze
 
   # Stimulus
+  def address_controller_data = { address_region_mismatch_value: t('addresses.region_mismatch'), controller: 'address' }
+
   def money_controller_data
     { action: 'blur->money#handle', controller: 'money', 'money-target': 'input' }
   end
@@ -26,6 +29,7 @@ module ApplicationHelper
   def flash_class(level) = FLASH_CLASSES[level]
 
   def homepage = Setting.website_homepage(root_path)
+  def trademarks = TRADEMARKS
 
   def maybe_badge(count, type: '')
     tag.span(count, class: "badge #{type}") if count.positive?
@@ -54,7 +58,7 @@ module ApplicationHelper
     str = str[0].upcase + str[1..]
     str = str[0..] if str.last == '.'
     str = str.gsub('Delivery', 'delivery')
-    str.gsub('zip code', 'ZIP code')
+    str.gsub('zip code', 'ZIP Code')
   end
 
   def valid_classes

@@ -44,7 +44,7 @@
       <%= f.telephone_field :shipper_contact_phone %>
       <%= f.email_field :shipper_contact_email %>
 
-      <div data-autofill-shipper-target="shipperAddress" data-controller="address">
+      <div data-autofill-shipper-target="shipperAddress" <%= tag.attributes(data: address_controller_data) %>>
         <%= render 'shipments/address_form', form: f, address_object: :shipper_address, fallback_address: Setting.mailing_address! %>
       </div>
     </div>
@@ -61,7 +61,7 @@
       <%= f.telephone_field :receiver_contact_phone %>
       <%= f.email_field :receiver_contact_email %>
 
-      <div data-controller="address">
+      <div <%= tag.attributes(data: address_controller_data) %>>
         <%= render 'shipments/address_form', form: f, address_object: :receiver_address, fallback_address: Setting.mailing_address! %>
       </div>
     </div>

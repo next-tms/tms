@@ -1,4 +1,4 @@
-<footer class="mt-6">
+<footer class="mt-6" data-controller="trademark">
   <div class="container-fluid">
     <% if user_signed_in? && current_user.customer? %>
       <% customer_service_email = Setting.customer_service_email %>
@@ -21,6 +21,12 @@
       <div class="mt-2">
         <small class="text-muted"><%= copyright %></small>
       </div>
+    <% end %>
+
+    <% trademarks.each do |key, trademark| %>
+      <%= tag.div(data: { trademark_target: 'notice', **trademark }, hidden: true) do %>
+        <small class="text-muted"><%= t(".trademarks.#{key}") %></small>
+      <% end %>
     <% end %>
 
     <ul class="list-inline list-inline-separated small">

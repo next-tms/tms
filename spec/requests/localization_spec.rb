@@ -86,5 +86,6 @@ RSpec.describe('Localization') do
 
     it { expect(response.body).to(include('<a hreflang="eo" lang="eo" href="/broker/shipments?lang=eo&amp;page=2">Esperanto</a>')) }
     it { expect(response.body).not_to(include('hreflang="es"')) }
+    it { expect(response.body).to(include(I18n.t('layouts.footer.trademarks.zip_code', locale:))) }
   end
 end

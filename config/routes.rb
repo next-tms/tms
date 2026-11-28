@@ -273,7 +273,7 @@ Rails.application.routes.draw do
     get 'search' => 'search#search'
   end
 
-  resources :countries, only: %i[show] do
+  resources :countries, defaults: { format: :json }, only: %i[show] do
     resources :postal_codes, only: %i[show]
   end
 

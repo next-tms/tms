@@ -15,10 +15,10 @@ RSpec.describe(CountriesController) do
     it { expect(json.dig('country', 'name')).to(eq('United States of America')) }
     it { expect(json.dig('country', 'postal_code')).to(be(true)) }
     it { expect(json.dig('country', 'postal_code_format')).to(eq('(\d{5})(?:[ \-](\d{4}))?')) }
-    it { expect(json.dig('country', 'postal_code_label')).to(eq('ZIP')) }
+    it { expect(json.dig('country', 'postal_code_label')).to(eq(I18n.t('countries.postal_code_labels.us'))) }
     it { expect(json.dig('country', 'regions').pluck('id')).to(eq(['US-CA', 'US-TX', 'US-WY'])) }
     it { expect(json.dig('country', 'regions').first).to(eq({ 'abbreviation' => 'CA', 'id' => 'US-CA', 'name' => 'California' })) }
-    it { expect(response.headers['Cache-Control']).to(include('public', 'max-age=86400')) }
+    it { expect(response.headers['Cache-Control']).to(include('private')) }
     it { expect(response.headers['ETag']).to(be_present) }
 
     context 'when the ETag matches' do
@@ -45,19 +45,14 @@ RSpec.describe(CountriesController) do
       it { expect(json.dig('country', 'regions').pluck('abbreviation')).to(eq(['CF', 'TX', 'WY'])) }
     end
 
-    context 'when only the postal code label changed since the ETag' do
+    context 'when the locale changed since the ETag' do
       before do
         request.headers['If-None-Match'] = response.headers['ETag']
-
-        original_hash = JSON.parse(GridCountries::FIXTURE_PATH.read)
-        original_hash.dig('data', 'fetchCountries').last['postalCodeLabel'] = 'ZIP code'
-        stub_grid_countries(original_hash)
-
-        get(:show, format: :json, params: { id: 'US' })
+        get(:show, format: :json, params: { id: 'US', lang: 'es' })
       end
 
       it { is_expected.to(have_http_status(:ok)) }
-      it { expect(json.dig('country', 'postal_code_label')).to(eq('ZIP code')) }
+      it { expect(json.dig('country', 'postal_code_label')).to(eq(I18n.t('countries.postal_code_labels.us', locale: :es))) }
     end
   end
 

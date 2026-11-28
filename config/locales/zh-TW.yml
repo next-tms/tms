@@ -631,6 +631,8 @@ zh-TW:
           attributes:
             nmfc:
               invalid: 格式不正確
+  addresses:
+    region_mismatch: "%{postal_code_label} %{postal_code} 不在 %{region}。"
   api_key_mailer:
     expiring:
       body: 您的 API 金鑰「%{name}」將於 %{expires_at} 到期。之後使用它的請求將會失敗。請輪替金鑰以取得新金鑰。
@@ -788,6 +790,17 @@ zh-TW:
       lane_changed: "託運人或收貨人的郵遞區號與已報價的貨運不同。請重新為貨運報價。"
       picked_up: "此貨運已取貨，因此無法變更或取消。"
       unbookable_rate: "運價報價「%{rate_quote_id}」無法預訂。它不明、已到期或已被預訂。"
+  countries:
+    postal_code_labels:
+      at: PLZ
+      br: CEP
+      ch: PLZ
+      de: PLZ
+      gb: 郵遞區號
+      ie: Eircode
+      in: PIN
+      it: CAP
+      us: ZIP Code
   date:
     formats:
       numeric: "%Y/%m/%d"
@@ -914,10 +927,62 @@ zh-TW:
         password: 新密碼
         password_confirmation: 確認新密碼
         phone: 您的電話
+  layouts:
+    footer:
+      trademarks:
+        zip_code: ZIP Code™ 是 United States Postal Service 的商標。
   locale_name: 繁體中文
   mcp:
     errors:
       rate_limited: 請求過多。請等待 Retry-After 標頭中的秒數後再試一次。
+  report_presets:
+    customer-report:
+      description: 已送達的貨運，包括參考號碼、路線、日期、貨物和價格。
+      headers:
+        accessorial_list: 附加服務
+        average_density: 平均密度
+        bol: BOL
+        carrier_name: 承運商
+        customer_reference: PO
+        delivery_date: 送達日期
+        freight_class_list: 貨運等級
+        item_summaries: 描述
+        load_id: 貨運
+        loose_pieces_count: 散件數量
+        palletized_count: 棧板/木箱數量
+        pickup_date: 取貨日期
+        receiver_address:
+          city: 終點城市
+          zip_code: 終點 ZIP Code
+        receiver_name: 終點
+        receiver_state: 終點州
+        shipper_address:
+          city: 起點城市
+          zip_code: 起點 ZIP Code
+        shipper_name: 起點
+        shipper_reference: SO
+        shipper_state: 起點州
+        status: 狀態
+        total_charges: 價格
+        total_item_weight: 總重量（磅）
+      name: 客戶報告
+    freight-report:
+      description: 貨運，包括路線、貨物描述、密度、重量、貨運等級和價格。
+      headers:
+        accessorial_list: 附加服務
+        average_density: 密度
+        calculated_freight_class_list: 貨運等級
+        item_description_list: 描述
+        load_id: 貨運
+        loose_pieces_count: 非棧板/木箱
+        palletized_count: 棧板/木箱
+        receiver_address:
+          zip_code: 終點 ZIP Code
+        shipper_address:
+          zip_code: 起點 ZIP Code
+        total_charges: 價格
+        total_item_weight: 重量（磅）
+      name: 貨運報告
   settings:
     automatically_authorize_receivables: 建立後自動核准應收帳款？
     automatically_update_shipment_tracking_based_on_carrier_apis: 根據承運商 API 自動更新貨運追蹤資訊？

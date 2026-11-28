@@ -8,7 +8,7 @@ RSpec.describe(Report::Preset) do
   end
 
   describe '.find' do
-    it { expect(described_class.find('customer-report').name).to(eq('Customer Report')) }
+    it { expect(described_class.find('customer-report').name).to(eq(I18n.t('report_presets.customer-report.name'))) }
     it { expect(described_class.find('unknown')).to(be_nil) }
     it { expect(described_class.find(nil)).to(be_nil) }
   end
@@ -23,6 +23,7 @@ RSpec.describe(Report::Preset) do
 
       it { expect(preset.columns).to(all(satisfy { |column| ExportColumns.customer(Shipment).column?(column) })) }
       it { expect(preset.columns).not_to(include('total_cost')) }
+      it { expect(preset.columns).to(all(satisfy { |column| I18n.exists?("report_presets.#{key}.headers.#{column}") })) }
       it { expect(preset.description).to(be_present) }
     end
   end
@@ -30,6 +31,7 @@ RSpec.describe(Report::Preset) do
   describe '#cache_key' do
     it { expect(preset.cache_key).to(start_with('report/presets/freight-report/')) }
     it { expect(preset.cache_key).not_to(eq(described_class.find('customer-report').cache_key)) }
+    it { expect(preset.cache_key).not_to(eq(I18n.with_locale(:es) { preset.cache_key })) }
   end
 
   describe '#columns' do
@@ -49,21 +51,7 @@ RSpec.describe(Report::Preset) do
 
     let(:authorizable) { create(:root_broker_user) }
 
-    let(:headers) do
-      [
-        'Load',
-        'Origin ZIP Code',
-        'Destination ZIP Code',
-        'Description',
-        'Density',
-        'Weight (lbs)',
-        'Palletized/Crated',
-        'Non-Palletized/Crated',
-        'Freight Class(es)',
-        'Accessorials',
-        'Price'
-      ]
-    end
+    let(:headers) { preset.columns.map { |column| I18n.t("report_presets.freight-report.headers.#{column}") } }
 
     let!(:shipment) { create(:shipment, created_at: Time.utc(2026, 10, 15)) }
 
@@ -79,7 +67,7 @@ RSpec.describe(Report::Preset) do
       let(:shipment) { create(:shipment, created_at: Time.utc(2026, 10, 15), delivered_at: nil) }
 
       it { expect(csv.size).to(eq(1)) }
-      it { expect(csv.first.last).to(eq('Status')) }
+      it { expect(csv.first.last).to(eq(I18n.t('report_presets.customer-report.headers.status'))) }
     end
   end
 
@@ -95,7 +83,14 @@ RSpec.describe(Report::Preset) do
   end
 
   describe '#headers' do
-    it { expect(preset.headers).to(eq(described_class::DEFINITIONS['freight-report'][:headers])) }
+    subject(:headers) { preset.headers }
+
+    it { expect(headers.keys).to(eq(described_class::DEFINITIONS['freight-report'][:columns])) }
+    it { expect(headers['shipper_address.zip_code']).to(eq(I18n.t('report_presets.freight-report.headers.shipper_address.zip_code'))) }
+  end
+
+  describe '#name' do
+    it { expect(preset.name).to(eq(I18n.t('report_presets.freight-report.name'))) }
   end
 
   describe '#preset?' do
