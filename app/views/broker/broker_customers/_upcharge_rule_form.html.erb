@@ -9,7 +9,7 @@
 
   <div class="col-auto">
     <%= f.select :packaging_code,
-                 Transponder::ORM::Packaging.all.map { |packaging| [packaging.name.pluralize, packaging.code] },
+                 Transponder::ORM::Packaging.all.map { |packaging| [packaging.name(count: :other), packaging.code] }.sort_by(&:first),
                  { hide_label: true, wrapper: false },
                  class: 'form-select'
     %>

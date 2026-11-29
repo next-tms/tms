@@ -960,6 +960,43 @@ zh-CN:
   notifiers:
     comment_notifier:
       message: "%{name} 评论了 %{topic}"
+  packagings:
+    box:
+      other: 箱
+    bundle:
+      other: 捆
+    container:
+      other: 集装箱
+    container_20ft:
+      other: "20英尺集装箱"
+    container_40ft:
+      other: "40英尺集装箱"
+    container_53ft:
+      other: "53英尺集装箱"
+    crate:
+      other: 板条箱
+    cylinder:
+      other: 圆筒
+    drum:
+      other: 桶
+    linear_ft:
+      other: 线性英尺
+    luggage:
+      other: 件行李
+    pail:
+      other: 提桶
+    pallet:
+      other: 托盘
+    piece:
+      other: 件
+    roll:
+      other: 卷
+    tote:
+      other: 周转箱
+    truckload:
+      other: 整车
+    vehicle:
+      other: 车辆
   report_presets:
     customer-report:
       description: 已送达的货运，包括参考号、线路、日期、货物和价格。

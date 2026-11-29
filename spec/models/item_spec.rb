@@ -97,18 +97,30 @@ RSpec.describe(Item) do
     end
   end
 
+  describe '#quantity_with_packaging' do
+    subject { item.quantity_with_packaging }
+
+    it { is_expected.to(eq('1 pallet')) }
+
+    context 'when the quantity is more than one' do
+      let(:item) { build(:item, packaging_code:, quantity: 3) }
+
+      it { is_expected.to(eq('3 pallets')) }
+    end
+  end
+
   describe '#summary' do
     subject { item.summary }
 
     let(:h) { 40 }
     let(:item) { build(:item, declared_freight_class: 70, desc: 'Candy Canes', h:, l: 48, packaging_code:, quantity: 2, w: 40) }
 
-    it { is_expected.to(eq('2 pallet Candy Canes 48x40x40 Class 70')) }
+    it { is_expected.to(eq('2 pallets Candy Canes 48x40x40 Class 70')) }
 
     context 'when a dimension is missing' do
       let(:h) { nil }
 
-      it { is_expected.to(eq('2 pallet Candy Canes <Unspecified Dimensions> Class 70')) }
+      it { is_expected.to(eq('2 pallets Candy Canes <Unspecified Dimensions> Class 70')) }
     end
 
     context 'when packaging is missing' do

@@ -960,6 +960,61 @@ eo:
   notifiers:
     comment_notifier:
       message: "%{name} komentis pri %{topic}"
+  packagings:
+    box:
+      one: skatolo
+      other: skatoloj
+    bundle:
+      one: fasko
+      other: faskoj
+    container:
+      one: kontenero
+      other: konteneroj
+    container_20ft:
+      one: "20-futa kontenero"
+      other: "20-futaj konteneroj"
+    container_40ft:
+      one: "40-futa kontenero"
+      other: "40-futaj konteneroj"
+    container_53ft:
+      one: "53-futa kontenero"
+      other: "53-futaj konteneroj"
+    crate:
+      one: kesto
+      other: kestoj
+    cylinder:
+      one: cilindro
+      other: cilindroj
+    drum:
+      one: barelo
+      other: bareloj
+    linear_ft:
+      one: linia futo
+      other: liniaj futoj
+    luggage:
+      one: pakaĵo
+      other: pakaĵoj
+    pail:
+      one: sitelo
+      other: siteloj
+    pallet:
+      one: paledo
+      other: paledoj
+    piece:
+      one: peco
+      other: pecoj
+    roll:
+      one: rulo
+      other: ruloj
+    tote:
+      one: portujo
+      other: portujoj
+    truckload:
+      one: kamionŝarĝo
+      other: kamionŝarĝoj
+    vehicle:
+      one: veturilo
+      other: veturiloj
   report_presets:
     customer-report:
       description: Liveritaj sendaĵoj kun referencoj, itineroj, datoj, varoj kaj prezo.

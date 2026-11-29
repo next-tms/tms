@@ -6,7 +6,7 @@
     <div class="input-group">
       <%= f.number_field :quantity, hide_label: true, placeholder: '#', min: 1, wrapper: false %>
       <%= f.collection_select :packaging_code,
-                              Transponder::ORM::Packaging.all,
+                              Transponder::ORM::Packaging.all.order(:name),
                               :code,
                               :name,
                               { hide_label: true, selected: f.object.packaging_code || 'pallet', wrapper: false },

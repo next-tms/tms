@@ -39,6 +39,8 @@ class Item < ApplicationRecord
     self.weight = weight&.then { |measurement| measurement.convert_to(:lb).value.ceil }
   end
 
+  def quantity_with_packaging = "#{quantity} #{packaging.name(count: quantity)}"
+
   # Prettify
   before_save :prettify_desc, if: :desc_changed?
 
@@ -51,7 +53,7 @@ class Item < ApplicationRecord
   def summary
     dimensions = [l, w, h].all?(&:present?) ? "#{l}x#{w}x#{h}" : '<Unspecified Dimensions>'
 
-    "#{quantity} #{packaging&.name} #{desc} #{dimensions} Class #{display_freight_class}".squish
+    "#{quantity} #{packaging&.name(count: quantity)} #{desc} #{dimensions} Class #{display_freight_class}".squish
   end
 
   def short_side
