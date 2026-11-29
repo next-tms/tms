@@ -25,7 +25,7 @@ class Broker::Shipments::TrackingEventsController < Broker::Shipments::BaseContr
         :at,
         :city,
         :country_alpha2,
-        :event_id,
+        :event_code,
         :id,
         :public,
         :region_iso31662,

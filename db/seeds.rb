@@ -32,4 +32,4 @@ end
 
 # main
 
-import_seeds([{ name: 'events', key: :active_shipping_code }, { name: 'settings', key: :key }])
+import_seeds([{ name: 'settings', key: :key }])

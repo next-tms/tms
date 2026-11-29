@@ -386,7 +386,7 @@ tl:
         city: Lungsod
         country_alpha2: Bansa
         event: Kaganapan
-        event_id: Kaganapan
+        event_code: Kaganapan
         public: Pampubliko
         region_iso31662: Estado o lalawigan
         shipment: Karga
@@ -885,6 +885,25 @@ tl:
         departed: Na-pickup ng driver ang kargamento.
         en_route: May driver nang nakatalaga sa pickup.
         rescheduled: Inilipat ang pickup sa ibang araw.
+  events:
+    arrived_at_terminal: dumating
+    delayed_due_to_weather: naantala dahil sa panahon
+    delivered: naihatid
+    delivery_appointment_scheduled: naka-iskedyul ang appointment sa paghahatid
+    departed: umalis
+    found: natagpuan
+    located: nahanap
+    lost: nawala
+    out_for_delivery: ihahatid na
+    pending_delivery_appointment: nakabinbin ang appointment sa paghahatid
+    picked_up: nakuha
+    pickup_driver_assigned: may nakatalagang driver
+    pickup_information_received_by_carrier: natanggap ng carrier ang impormasyon sa pagkuha
+    pickup_information_sent_to_carrier: naipadala sa carrier ang impormasyon sa pagkuha
+    pickup_scheduled: naka-iskedyul ang pagkuha
+    sailed: naglayag
+    trailer_closed: naikarga sa trailer
+    trailer_unloaded: naibaba mula sa trailer
   flatpickr:
     alt_formats:
       datetime: "Y-m-d h:i K"

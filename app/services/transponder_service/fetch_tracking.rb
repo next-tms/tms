@@ -113,19 +113,12 @@ module TransponderService
       at = now if at == now.beginning_of_day
       tracking_event.at ||= at # keep original time since it may have already been hacked
 
-      event = Event.find_or_initialize_by(active_shipping_code: code)
-
-      if event.new_record?
-        event.name = code.humanize.downcase
-        event.save!
-      end
-
       tracking_event.assign_attributes(
         api_request: transponder_tracking[:request],
         api_response: transponder_tracking[:response],
         city:,
         country:,
-        event:,
+        event_code: code,
         freight_kit_carrier_fingerprint:,
         region:,
         time_zone_name: at.time_zone.name
@@ -151,7 +144,7 @@ module TransponderService
     end
 
     def update_shipment_base_from_tracking_event_code!(tracking_event)
-      case tracking_event.event.active_shipping_code
+      case tracking_event.event_code
       when 'delivered'
         shipment.delivered_at ||= tracking_event.at
       when 'departed_origin_terminal'

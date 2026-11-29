@@ -1,6 +1,6 @@
 <div class="tracking-event-form-wrapper row gy-2 gx-3 align-items-center mb-4" <%= tag.attributes(data: address_controller_data) %> data-new-record="<%= f.object.new_record? %>">
   <div class="col-auto">
-    <%= f.select :event_id, Event.order(:name).collect { |event| [ event.name.capitalize, event.id ] }, { hide_label: true }, class: 'form-select' %>
+    <%= f.collection_select :event_code, Transponder::ORM::Event.all.order(:name), :code, ->(event) { event.name.upcase_first }, { hide_label: true }, class: 'form-select' %>
   </div>
 
   <div class="col-auto">

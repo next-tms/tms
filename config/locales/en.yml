@@ -418,7 +418,7 @@ en:
         city: City
         country_alpha2: Country
         event: Event
-        event_id: Event
+        event_code: Event
         public: Public
         region_iso31662: State or province
         shipment: Load
@@ -923,6 +923,25 @@ en:
         departed: The driver picked up the freight.
         en_route: A driver is assigned to the pickup.
         rescheduled: The pickup was moved to a different day.
+  events:
+    arrived_at_terminal: arrived
+    delayed_due_to_weather: delayed due to weather
+    delivered: delivered
+    delivery_appointment_scheduled: delivery appointment scheduled
+    departed: departed
+    found: found
+    located: located
+    lost: lost
+    out_for_delivery: out for delivery
+    pending_delivery_appointment: pending delivery appointment
+    picked_up: picked up
+    pickup_driver_assigned: driver assigned
+    pickup_information_received_by_carrier: pickup information received by carrier
+    pickup_information_sent_to_carrier: pickup information sent to carrier
+    pickup_scheduled: pickup scheduled
+    sailed: sailed
+    trailer_closed: loaded on trailer
+    trailer_unloaded: unloaded from trailer
   flatpickr:
     alt_formats:
       datetime: "Y-m-d h:i K"

@@ -89,28 +89,21 @@ RSpec.describe(Types::ShipmentType) do
 
   describe '#events' do
     let(:events) { items.first['events'] }
-    let(:public_event) { create(:event, public_by_default: true) }
     let(:query) { '{ shipments { items { events { city name occurredAt terminal { address { id } phone } typeCode zipCode } } } }' }
     let(:terminal) { Terminal.create!(address: create(:address), carrier: broker_carrier.carrier, phone: '4155550100') }
 
     before do
       shipments.each do |shipment|
-        create(
-          :tracking_event,
-          address: create(:address, zip_code: '90210'),
-          at: 1.day.ago,
-          city: 'Later',
-          event: public_event,
-          shipment:,
-          terminal:
-        )
-        create(:tracking_event, at: 2.days.ago, city: 'Earlier', event: public_event, shipment:)
-        create(:tracking_event, at: 3.days.ago, city: 'Private', event: create(:event, public_by_default: false), shipment:)
+        create(:tracking_event, address: create(:address, zip_code: '90210'), at: 1.day.ago, city: 'Later', shipment:, terminal:)
+        create(:tracking_event, at: 2.days.ago, city: 'Earlier', shipment:)
+        create(:tracking_event, at: 3.days.ago, city: 'Private', public: false, shipment:)
       end
     end
 
     it { expect(events.pluck('city')).to(eq(['Private', 'Earlier', 'Later'])) }
+    it { expect(events.last['name']).to(eq(I18n.t('events.picked_up'))) }
     it { expect(events.last['terminal']).to(eq('address' => { 'id' => terminal.address_id.to_s }, 'phone' => terminal.phone)) }
+    it { expect(events.last['typeCode']).to(eq('picked_up')) }
     it { expect(events.last['zipCode']).to(eq('90210')) }
     it { expect(queries_from('terminals').size).to(eq(1)) }
     it { expect(queries_from('tracking_events').size).to(eq(1)) }

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_29_014240) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_29_181420) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_stat_statements"
@@ -397,14 +397,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_014240) do
     t.index ["broker_customer_id"], name: "index_document_preferences_on_broker_customer_id"
     t.index ["contact_id"], name: "index_document_preferences_on_contact_id"
     t.index ["kind"], name: "index_document_preferences_on_kind"
-  end
-
-  create_table "events", force: :cascade do |t|
-    t.string "active_shipping_code"
-    t.datetime "created_at", null: false
-    t.string "name"
-    t.boolean "public_by_default", default: true, null: false
-    t.datetime "updated_at", null: false
   end
 
   create_table "integration_mappings", force: :cascade do |t|
@@ -892,7 +884,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_014240) do
     t.string "city"
     t.string "country_alpha2", limit: 2
     t.datetime "created_at", null: false
-    t.bigint "event_id", null: false
     t.string "freight_kit_carrier_fingerprint"
     t.boolean "public", default: true
     t.string "region_iso31662"
@@ -901,9 +892,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_014240) do
     t.string "time_zone_name"
     t.datetime "updated_at", null: false
     t.bigint "user_id"
+    t.string "event_code", null: false
     t.index ["address_id"], name: "index_tracking_events_on_address_id"
     t.index ["country_alpha2"], name: "index_tracking_events_on_country_alpha2"
-    t.index ["event_id"], name: "index_tracking_events_on_event_id"
+    t.index ["event_code"], name: "index_tracking_events_on_event_code"
     t.index ["region_iso31662"], name: "index_tracking_events_on_region_iso31662"
     t.index ["shipment_id"], name: "index_tracking_events_on_shipment_id"
     t.index ["terminal_id"], name: "index_tracking_events_on_terminal_id"
@@ -1048,7 +1040,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_014240) do
   add_foreign_key "terminals", "addresses"
   add_foreign_key "terminals", "carriers"
   add_foreign_key "tracking_events", "addresses"
-  add_foreign_key "tracking_events", "events"
   add_foreign_key "tracking_events", "shipments"
   add_foreign_key "tracking_events", "terminals"
   add_foreign_key "tracking_events", "users"
