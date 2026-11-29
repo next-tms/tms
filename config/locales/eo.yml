@@ -953,6 +953,10 @@ eo:
     footer:
       trademarks:
         zip_code: ZIP Code™ estas varmarko de United States Postal Service.
+    nav:
+      toggle_sidebar: Baskuli navigadon
+    sidebar:
+      close: Fermi
   locale_name: Esperanto
   mcp:
     errors:

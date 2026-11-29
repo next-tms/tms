@@ -39,10 +39,17 @@
 
     aside {
       background: <%= theme_sidebar_background_color %>;
+      color: <%= theme_sidebar_text_color %>;
     }
 
-    aside, aside a, aside a:active, aside a:hover, aside a:visited {
-      color: <%= theme_sidebar_text_color %>;
+    aside .nav {
+      --bs-nav-link-color: <%= theme_sidebar_text_color %>;
+      --bs-nav-link-hover-color: <%= theme_sidebar_text_color %>;
+    }
+
+    aside .offcanvas-lg {
+      --bs-offcanvas-bg: <%= theme_sidebar_background_color %>;
+      --bs-offcanvas-color: <%= theme_sidebar_text_color %>;
     }
   <% end %>
 </style>
