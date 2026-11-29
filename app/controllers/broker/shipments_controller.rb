@@ -694,7 +694,7 @@ class Broker::ShipmentsController < Broker::BrokerController
           items_attributes: [%i[
             _destroy
             id
-            packaging_id
+            packaging_code
             l
             w
             h

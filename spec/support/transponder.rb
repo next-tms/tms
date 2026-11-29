@@ -33,13 +33,25 @@ module TransponderCarriers
   end
 end
 
+module TransponderPackagings
+  FIXTURE_PATH = Rails.root.join('spec/fixtures/files/transponder/fetch_packagings.json')
+
+  def stub_transponder_packagings(original_hash = JSON.parse(FIXTURE_PATH.read))
+    stub_transponder_query(GraphQLClient::Transponder::Query::FetchPackagings::DETAILS, original_hash)
+
+    Transponder::ORM::Packaging.reset
+  end
+end
+
 RSpec.configure do |config|
   config.include(TransponderCarriers)
+  config.include(TransponderPackagings)
   config.include(TransponderQueries)
 
   config.before do
     allow(GraphQLClient::Transponder::Client).to(receive(:query).and_call_original)
 
     stub_transponder_carriers
+    stub_transponder_packagings
   end
 end

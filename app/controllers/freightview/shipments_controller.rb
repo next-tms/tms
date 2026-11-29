@@ -2,13 +2,11 @@ class Freightview::ShipmentsController < Freightview::ApplicationController
   INCLUDES = [
     :accessorials,
     :applied_rate,
+    :items,
     :receiver_address,
     :shipper_address,
     :tracking_carrier,
-    {
-      broker_carrier: :carrier,
-      items: :packaging
-    }
+    { broker_carrier: :carrier }
   ].freeze
 
   def show

@@ -184,7 +184,7 @@ es:
         l: Largo
         nmfc: NMFC
         packaging: Embalaje
-        packaging_id: Embalaje
+        packaging_code: Embalaje
         quantity: Cantidad
         refrigerated: Refrigerado
         shipment: Carga
@@ -195,8 +195,6 @@ es:
         cost: Costo
         max_length: Longitud máxima
         min_length: Longitud mínima
-      packaging:
-        name: Nombre
       payment:
         approved_at: Aprobado
         approved_by: Aprobado por
@@ -400,7 +398,7 @@ es:
         max: Máximo
         min: Mínimo
         packaging: Embalaje
-        packaging_id: Embalaje
+        packaging_code: Embalaje
         upcharge: Recargo
         upcharge_percentage: Porcentaje de recargo
       user:
@@ -501,9 +499,6 @@ es:
       overlength_rule:
         one: Regla de sobrelongitud
         other: Reglas de sobrelongitud
-      packaging:
-        one: Embalaje
-        other: Embalajes
       payment:
         one: Pago
         other: Pagos

@@ -1,7 +1,7 @@
 FactoryBot.define do
   factory :upcharge_rule do
     broker_customer_id { 1 }
-    packaging { create(:packaging) }
+    packaging_code { 'pallet' }
     max { 1 }
     min { 1 }
     upcharge_cents { 1 }

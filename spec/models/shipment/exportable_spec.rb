@@ -6,12 +6,12 @@ RSpec.describe(Shipment::Exportable) do
   end
 
   let(:accessorials) { [] }
-  let(:box) { create(:packaging, name: 'box') }
+  let(:box) { 'box' }
   let(:broker_carrier) { create(:broker_carrier) }
   let(:broker_customer) { create(:broker_customer) }
   let(:delivered_at) { Time.utc(2026, 10, 2, 3) }
   let(:items) { [] }
-  let(:pallet) { create(:packaging, name: 'pallet') }
+  let(:pallet) { 'pallet' }
   let(:picked_up_at) { Time.utc(2026, 9, 29, 18) }
   let(:tracking_carrier) { nil }
 
@@ -46,8 +46,8 @@ RSpec.describe(Shipment::Exportable) do
     context 'with dimensioned items' do
       let(:items) do
         [
-          build(:item, declared_freight_class: nil, h: 12, l: 12, packaging: pallet, quantity: 1, w: 12, weight: 10),
-          build(:item, declared_freight_class: nil, h: 12, l: 12, packaging: pallet, quantity: 2, w: 12, weight: 41)
+          build(:item, declared_freight_class: nil, h: 12, l: 12, packaging_code: pallet, quantity: 1, w: 12, weight: 10),
+          build(:item, declared_freight_class: nil, h: 12, l: 12, packaging_code: pallet, quantity: 2, w: 12, weight: 41)
         ]
       end
 
@@ -57,8 +57,8 @@ RSpec.describe(Shipment::Exportable) do
     context 'when an item is missing dimensions' do
       let(:items) do
         [
-          build(:item, declared_freight_class: nil, h: 12, l: 12, packaging: pallet, quantity: 1, w: 12, weight: 10),
-          build(:item, declared_freight_class: nil, h: nil, l: nil, packaging: box, quantity: 1, w: nil, weight: 5)
+          build(:item, declared_freight_class: nil, h: 12, l: 12, packaging_code: pallet, quantity: 1, w: 12, weight: 10),
+          build(:item, declared_freight_class: nil, h: nil, l: nil, packaging_code: box, quantity: 1, w: nil, weight: 5)
         ]
       end
 
@@ -71,9 +71,9 @@ RSpec.describe(Shipment::Exportable) do
 
     let(:items) do
       [
-        build(:item, declared_freight_class: nil, h: nil, l: nil, packaging: box, quantity: 1, w: nil, weight: 5),
-        build(:item, declared_freight_class: 100, h: 12, l: 12, packaging: pallet, quantity: 1, w: 12, weight: 10),
-        build(:item, declared_freight_class: nil, h: 12, l: 12, packaging: pallet, quantity: 1, w: 12, weight: 20)
+        build(:item, declared_freight_class: nil, h: nil, l: nil, packaging_code: box, quantity: 1, w: nil, weight: 5),
+        build(:item, declared_freight_class: 100, h: 12, l: 12, packaging_code: pallet, quantity: 1, w: 12, weight: 10),
+        build(:item, declared_freight_class: nil, h: 12, l: 12, packaging_code: pallet, quantity: 1, w: 12, weight: 20)
       ]
     end
 
@@ -110,9 +110,9 @@ RSpec.describe(Shipment::Exportable) do
 
     let(:items) do
       [
-        build(:item, declared_freight_class: nil, h: nil, l: nil, packaging: box, quantity: 1, w: nil, weight: 5),
-        build(:item, declared_freight_class: 100, h: 12, l: 12, packaging: pallet, quantity: 1, w: 12, weight: 10),
-        build(:item, declared_freight_class: nil, h: 12, l: 12, packaging: pallet, quantity: 1, w: 12, weight: 20)
+        build(:item, declared_freight_class: nil, h: nil, l: nil, packaging_code: box, quantity: 1, w: nil, weight: 5),
+        build(:item, declared_freight_class: 100, h: 12, l: 12, packaging_code: pallet, quantity: 1, w: 12, weight: 10),
+        build(:item, declared_freight_class: nil, h: 12, l: 12, packaging_code: pallet, quantity: 1, w: 12, weight: 20)
       ]
     end
 
@@ -124,9 +124,9 @@ RSpec.describe(Shipment::Exportable) do
 
     let(:items) do
       [
-        build(:item, declared_freight_class: 70, desc: 'Candy Canes', packaging: pallet),
-        build(:item, declared_freight_class: 70, desc: 'Candy Canes', packaging: pallet),
-        build(:item, declared_freight_class: 70, desc: 'Gum Drops', packaging: box)
+        build(:item, declared_freight_class: 70, desc: 'Candy Canes', packaging_code: pallet),
+        build(:item, declared_freight_class: 70, desc: 'Candy Canes', packaging_code: pallet),
+        build(:item, declared_freight_class: 70, desc: 'Gum Drops', packaging_code: box)
       ]
     end
 
@@ -138,8 +138,8 @@ RSpec.describe(Shipment::Exportable) do
 
     let(:items) do
       [
-        build(:item, declared_freight_class: 70, packaging: pallet),
-        build(:item, declared_freight_class: 85, packaging: box)
+        build(:item, declared_freight_class: 70, packaging_code: pallet),
+        build(:item, declared_freight_class: 85, packaging_code: box)
       ]
     end
 
@@ -151,9 +151,9 @@ RSpec.describe(Shipment::Exportable) do
 
     let(:items) do
       [
-        build(:item, declared_freight_class: 70, packaging: pallet, quantity: 2),
-        build(:item, declared_freight_class: 70, packaging: box, quantity: 3),
-        build(:item, declared_freight_class: 70, packaging: box, quantity: 4)
+        build(:item, declared_freight_class: 70, packaging_code: pallet, quantity: 2),
+        build(:item, declared_freight_class: 70, packaging_code: box, quantity: 3),
+        build(:item, declared_freight_class: 70, packaging_code: box, quantity: 4)
       ]
     end
 
@@ -165,8 +165,8 @@ RSpec.describe(Shipment::Exportable) do
 
     let(:items) do
       [
-        build(:item, declared_freight_class: 70, packaging: pallet, quantity: 2),
-        build(:item, declared_freight_class: 70, packaging: box, quantity: 3)
+        build(:item, declared_freight_class: 70, packaging_code: pallet, quantity: 2),
+        build(:item, declared_freight_class: 70, packaging_code: box, quantity: 3)
       ]
     end
 
@@ -202,8 +202,8 @@ RSpec.describe(Shipment::Exportable) do
 
     let(:items) do
       [
-        build(:item, declared_freight_class: 70, packaging: pallet, weight: 400),
-        build(:item, declared_freight_class: 70, packaging: box, weight: 25)
+        build(:item, declared_freight_class: 70, packaging_code: pallet, weight: 400),
+        build(:item, declared_freight_class: 70, packaging_code: box, weight: 25)
       ]
     end
 

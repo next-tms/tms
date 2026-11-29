@@ -197,7 +197,7 @@ en:
         l: Length
         nmfc: NMFC
         packaging: Packaging
-        packaging_id: Packaging
+        packaging_code: Packaging
         quantity: Quantity
         refrigerated: Refrigerated
         shipment: Load
@@ -208,8 +208,6 @@ en:
         cost: Cost
         max_length: Maximum length
         min_length: Minimum length
-      packaging:
-        name: Name
       payment:
         approved_at: Approved
         approved_by: Approved by
@@ -432,7 +430,7 @@ en:
         max: Maximum
         min: Minimum
         packaging: Packaging
-        packaging_id: Packaging
+        packaging_code: Packaging
         upcharge: Upcharge
         upcharge_percentage: Upcharge percentage
       user:
@@ -533,9 +531,6 @@ en:
       overlength_rule:
         one: Overlength Rule
         other: Overlength Rules
-      packaging:
-        one: Packaging
-        other: Packagings
       payment:
         one: Payment
         other: Payments

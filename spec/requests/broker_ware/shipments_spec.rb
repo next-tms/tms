@@ -100,7 +100,6 @@ RSpec.describe('BrokerWare shipments') do
 
   before do
     create(:broker_user).contact.add_role(:dispatch)
-    create(:packaging, freight_kit_type: 'pallet')
     allow(Geo).to(receive(:verify)) { |postal_code:, **| verifications[postal_code] }
   end
 

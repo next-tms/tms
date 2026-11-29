@@ -128,7 +128,7 @@ class Freightview::LTLShipmentPayload
       hazmat: ActiveModel::Type::Boolean.new.cast(item[:is_hazardous]) || false,
       l: item[:length],
       nmfc: [item[:nmfc_number], item[:nmfc_sub_number]].compact_blank.join('-').presence,
-      packaging: Packaging.find_by(freight_kit_type: item[:type]) || Packaging.find_by(freight_kit_type: :piece),
+      packaging: Transponder::ORM::Packaging.find_by(code: item[:type].to_s) || Transponder::ORM::Packaging.find('piece'),
       quantity: item[:quantity],
       w: item[:width],
       weight: item[:weight]

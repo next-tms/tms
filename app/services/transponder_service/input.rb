@@ -25,7 +25,6 @@ module TransponderService
       contact: :contact,
       item: :package,
       overlength_rule: :overlength_rule,
-      packaging: :packaging,
       shipment: :shipment,
       time: :date_time
     }.freeze

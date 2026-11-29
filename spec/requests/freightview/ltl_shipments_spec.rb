@@ -15,7 +15,6 @@ RSpec.describe('Freightview::LTLShipments') do
   before do
     create(:broker_user).contact.add_role(:dispatch)
     create(:accessorial, broker_customer:, name: 'Lift gate delivery', transponder_code: 'liftgate_delivery')
-    create(:packaging, freight_kit_type: 'pallet')
     allow_any_instance_of(BrokerCustomer).to(receive(:carrier_charge_calculator).and_return(Money.new(15_000, 'USD')))
     allow_any_instance_of(Shipment).to(receive(:valid_broker_carriers_for_quotation).and_return(BrokerCarrier.where(id: broker_carrier.id)))
     allow(Shipment::RatesService).to(receive(:call) { [new_rate] })

@@ -47,8 +47,6 @@ RSpec.describe('BrokerWare rates') do
 
   before do
     accessorial
-    create(:packaging, freight_kit_type: 'box')
-    create(:packaging, freight_kit_type: 'pallet')
     allow(Geo).to(receive(:verify)) { |postal_code:, **| verifications[postal_code] }
     allow_any_instance_of(BrokerCustomer).to(receive(:carrier_charge_calculator).and_return(charge))
     allow_any_instance_of(Shipment).to(receive(:valid_broker_carriers_for_quotation).and_return(BrokerCarrier.where(id: broker_carrier.id)))
@@ -84,7 +82,7 @@ RSpec.describe('BrokerWare rates') do
     it { expect(shipment.items.pluck(:declared_freight_class, :hazmat)).to(eq([[70.0, false], [125.0, true]])) }
     it { expect(shipment.items.pluck(:quantity, :weight)).to(eq([[1, 70], [5, 45]])) }
 
-    it { expect(shipment.items.map { |item| item.packaging.freight_kit_type }).to(eq(['pallet', 'box'])) }
+    it { expect(shipment.items.map(&:packaging_code)).to(eq(['pallet', 'box'])) }
     it { expect(shipment.receiver_address).to(have_attributes(city: 'Fremont', region_iso31662: 'US-CA', zip_code: '94536')) }
     it { expect(shipment.shipment_accessorials.pluck(:accessorial_id)).to(eq([accessorial.id])) }
     it { expect(shipment.shipper_address).to(have_attributes(city: 'Austin', region_iso31662: 'US-TX', zip_code: '78701')) }

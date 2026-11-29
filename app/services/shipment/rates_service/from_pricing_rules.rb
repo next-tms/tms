@@ -3,7 +3,7 @@ class Shipment::RatesService
     def call
       return rates unless served?
 
-      pallet_count = shipment.items.map(&:pallet_or_crate?).count(true)
+      pallet_count = shipment.items.map(&:pallet?).count(true)
       pricing_rule = lane_ids.lazy.filter_map { |lane_id| pricing_rule_for(lane_id, pallet_count) }.first
 
       rate = build_rate(:pricing_rule)

@@ -269,7 +269,7 @@ class Broker::BrokerCustomersController < Broker::BrokerController
             :_destroy,
             { contact_attributes: %i[id first_name last_name email] }
           ],
-          upcharge_rules_attributes: [%i[_destroy id max min packaging_id upcharge upcharge_percentage]]
+          upcharge_rules_attributes: [%i[_destroy id max min packaging_code upcharge upcharge_percentage]]
         }
       ]
     )

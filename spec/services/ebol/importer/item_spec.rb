@@ -17,11 +17,10 @@ RSpec.describe(EBOL::Importer::Item) do
         width: 40
       }
     end
-    let!(:packaging) { create(:packaging, freight_kit_type: 'pallet') }
 
     it { is_expected.to(include(declared_freight_class: 70.0, desc: 'Widgets', hazmat: true, measured_h: Measured::Length.new(40, :in), nmfc: '12345-01')) }
     it { is_expected.to(include(measured_l: Measured::Length.new(48, :in), measured_w: Measured::Length.new(40, :in), measured_weight: Measured::Weight.new(900, :lb))) }
-    it { is_expected.to(include(packaging:, quantity: 2)) }
+    it { is_expected.to(include(packaging_code: 'pallet', quantity: 2)) }
 
     context 'with metric units' do
       before { handling_unit.merge!(dimensionsUnit: 'Centimeters', length: 100, weight: 100, weightUnit: 'Kilograms') }

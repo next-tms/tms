@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_28_155039) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_29_014240) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_stat_statements"
@@ -435,13 +435,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_28_155039) do
     t.boolean "hazmat"
     t.integer "l"
     t.string "nmfc"
-    t.integer "packaging_id"
     t.integer "quantity"
     t.boolean "refrigerated"
     t.bigint "shipment_id", null: false
     t.datetime "updated_at", null: false
     t.integer "w"
     t.integer "weight"
+    t.string "packaging_code", null: false
     t.index ["shipment_id"], name: "index_items_on_shipment_id"
   end
 
@@ -476,13 +476,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_28_155039) do
     t.integer "max_length"
     t.integer "min_length"
     t.index ["broker_carrier_id"], name: "index_overlength_rules_on_broker_carrier_id"
-  end
-
-  create_table "packagings", force: :cascade do |t|
-    t.string "freight_kit_type"
-    t.string "name"
-    t.index ["freight_kit_type"], name: "index_packagings_on_freight_kit_type"
-    t.index ["name"], name: "index_packagings_on_name", unique: true
   end
 
   create_table "payment_methods", force: :cascade do |t|
@@ -922,13 +915,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_28_155039) do
     t.datetime "created_at", null: false
     t.integer "max"
     t.integer "min"
-    t.bigint "packaging_id", null: false
     t.integer "upcharge_cents", default: 0, null: false
     t.string "upcharge_currency", default: "USD", null: false
     t.float "upcharge_percentage", default: 0.0
     t.datetime "updated_at", null: false
+    t.string "packaging_code", null: false
     t.index ["broker_customer_id"], name: "index_upcharge_rules_on_broker_customer_id"
-    t.index ["packaging_id"], name: "index_upcharge_rules_on_packaging_id"
+    t.index ["packaging_code"], name: "index_upcharge_rules_on_packaging_code"
   end
 
   create_table "users", id: :serial, force: :cascade do |t|
@@ -1060,6 +1053,5 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_28_155039) do
   add_foreign_key "tracking_events", "terminals"
   add_foreign_key "tracking_events", "users"
   add_foreign_key "upcharge_rules", "broker_customers"
-  add_foreign_key "upcharge_rules", "packagings"
   add_foreign_key "users", "contacts"
 end

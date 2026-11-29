@@ -3,7 +3,6 @@ require 'rails_helper'
 RSpec.describe(EBOL::Exporter) do
   let(:broker_carrier) { nil }
   let(:mailing_address) { create(:address, city: 'Cheyenne', region_iso31662: 'US-WY', street: '1 Broker Way', zip_code: '82001') }
-  let(:packaging) { create(:packaging, freight_kit_type: 'pallet') }
   let(:receiver_address) do
     create(
       :address,
@@ -59,7 +58,7 @@ RSpec.describe(EBOL::Exporter) do
       hazmat: false,
       l: 48,
       nmfc: '12345',
-      packaging:,
+      packaging_code: 'pallet',
       quantity: 2,
       shipment:,
       w: 40,
@@ -179,7 +178,7 @@ RSpec.describe(EBOL::Exporter) do
       before do
         shipment.accessorials << create(:accessorial, code: 'LGD', name: 'Liftgate Delivery', transponder_code: 'liftgate_delivery')
         shipment.accessorials << create(:accessorial, code: 'WKND', name: 'Weekend Holding')
-        create(:item, declared_freight_class: 85, hazmat: true, packaging: create(:packaging, freight_kit_type: nil), shipment:)
+        create(:item, declared_freight_class: 85, hazmat: true, packaging_code: 'vehicle', shipment:)
       end
 
       it { expect(document[:accessorials]).to(eq(codes: ['LFTD', 'HAZ'])) }
@@ -237,6 +236,6 @@ RSpec.describe(EBOL::Exporter) do
   describe '#initialize' do
     subject(:ebol) { described_class.new(Shipment.find(shipment.id)) }
 
-    it { expect(ebol.shipment.items).to(all(satisfy { |item| item.association(:packaging).loaded? })) }
+    it { expect(ebol.shipment.association(:items)).to(be_loaded) }
   end
 end

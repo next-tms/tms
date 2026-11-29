@@ -74,7 +74,7 @@ class BrokerWare::Quote
       hazmat: ActiveModel::Type::Boolean.new.cast(item[:is_hazardous]) || false,
       l: inches(item, :length),
       nmfc: (item[:nmfc].to_s unless item[:nmfc].to_i.zero?),
-      packaging: Packaging.find_by(freight_kit_type: BrokerWare.freight_kit_type(item[:packaging])),
+      packaging_code: BrokerWare.freight_kit_type(item[:packaging]).to_s,
       quantity: item[:pieces].to_i,
       w: inches(item, :width),
       weight: pounds(item)

@@ -17,16 +17,12 @@ RSpec.describe(BrokerWare::Quote) do
       shipper_zip: '78701'
     }
   end
-  let(:box) { create(:packaging, freight_kit_type: 'box') }
   let(:broker_customer) { create(:broker_customer) }
-  let(:pallet) { create(:packaging, freight_kit_type: 'pallet') }
   let(:receiver_location) { { city: 'Fremont', country_alpha2: 'US', region_iso31662: 'US-CA', zip_code: '94536' } }
   let(:shipper_location) { { city: 'Austin', country_alpha2: 'US', region_iso31662: 'US-TX', zip_code: '78701' } }
 
   before do
     accessorial
-    box
-    pallet
     allow(BrokerWare::Location).to(receive(:call).with('94536', 'USA').and_return(receiver_location))
     allow(BrokerWare::Location).to(receive(:call).with('78701', 'USA').and_return(shipper_location))
   end
@@ -79,7 +75,7 @@ RSpec.describe(BrokerWare::Quote) do
               hazmat: true,
               l: nil,
               nmfc: nil,
-              packaging: box,
+              packaging_code: 'box',
               quantity: 2,
               w: nil,
               weight: 71
@@ -91,7 +87,7 @@ RSpec.describe(BrokerWare::Quote) do
               hazmat: false,
               l: nil,
               nmfc: '1566',
-              packaging: pallet,
+              packaging_code: 'pallet',
               quantity: 1,
               w: nil,
               weight: 45

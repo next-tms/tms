@@ -7,10 +7,7 @@ RSpec.describe('DSDC::BOLs') do
   let(:json) { response.parsed_body }
   let(:shipment) { Shipment.find_by(load_id: json.dig('referenceNumbers', 'pro')) }
 
-  before do
-    create(:broker_user).contact.add_role(:dispatch)
-    create(:packaging, freight_kit_type: 'pallet')
-  end
+  before { create(:broker_user).contact.add_role(:dispatch) }
 
   describe 'DELETE /api/dsdc/bol/v1/app/:pro' do
     let(:existing) { create(:shipment, broker_customer: api_key.user.companyable, picked_up_at:) }

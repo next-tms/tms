@@ -13,9 +13,9 @@ module Shipment::Exportable
         carrier_name: [:tracking_carrier, { broker_carrier: :carrier }],
         freight_class_list: :items,
         item_description_list: :items,
-        item_summaries: { items: :packaging },
-        loose_pieces_count: { items: :packaging },
-        palletized_count: { items: :packaging },
+        item_summaries: :items,
+        loose_pieces_count: :items,
+        palletized_count: :items,
         receiver_name: :receiver_address,
         receiver_state: :receiver_address,
         shipper_name: :shipper_address,
@@ -47,8 +47,8 @@ module Shipment::Exportable
   def freight_class_list = joined_freight_classes(items.map(&:display_freight_class))
   def item_description_list = items.filter_map(&:desc).uniq.join(', ')
   def item_summaries = items.map(&:summary).join("\n")
-  def loose_pieces_count = items.reject(&:pallet_or_crate?).sum(&:quantity)
-  def palletized_count = items.select(&:pallet_or_crate?).sum(&:quantity)
+  def loose_pieces_count = items.reject(&:pallet?).sum(&:quantity)
+  def palletized_count = items.select(&:pallet?).sum(&:quantity)
   def pickup_date = picked_up_at&.in_time_zone(Setting.value!(:time_zone_name))&.to_date
   def receiver_state = receiver_address&.region&.abbreviation
   def shipper_state = shipper_address&.region&.abbreviation

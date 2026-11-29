@@ -19,7 +19,7 @@ class EBOL::Importer::Item
       measured_w: length(:width),
       measured_weight: measure(Measured::Weight, handling_unit[:weight], handling_unit[:weightUnit], :lb),
       nmfc: line_items.first&.then { |line_item| [line_item[:nmfc], line_item[:nmfcSub]].compact_blank.join('-').presence },
-      packaging: Packaging.find_by(freight_kit_type: EBOL.freight_kit_type(handling_unit[:type])),
+      packaging_code: EBOL.freight_kit_type(handling_unit[:type]),
       quantity: handling_unit[:count]
     }
   end

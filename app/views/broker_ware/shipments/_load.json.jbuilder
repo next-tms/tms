@@ -23,7 +23,7 @@ json.items shipment.items do |item|
   json.is_hazardous item.hazmat || false
   json.length item.l
   json.nmfc item.nmfc
-  json.packaging item.packaging&.freight_kit_type.to_s.pluralize.capitalize.presence
+  json.packaging item.packaging_code.pluralize.capitalize
   json.pieces item.quantity
   json.product_description item.desc
   json.units_dimension 'Inches'

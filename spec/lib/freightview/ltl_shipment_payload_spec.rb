@@ -5,8 +5,6 @@ RSpec.describe(Freightview::LTLShipmentPayload) do
 
   let(:body) { Freightview.decode_keys(JSON.parse(file_fixture('freightview/ltl_shipment_request.json').read)) }
 
-  before { create(:packaging, freight_kit_type: 'pallet') }
-
   describe '#accessorial_codes' do
     it { expect(payload.accessorial_codes).to(eq(%i[liftgate_delivery residential_delivery])) }
 
@@ -26,7 +24,7 @@ RSpec.describe(Freightview::LTLShipmentPayload) do
     it { expect(attributes).not_to(have_key(:shipper_contact_email)) }
     it { expect(attributes[:shipper_address_attributes]).to(eq(shipper_address)) }
     it { expect(attributes[:items_attributes].sole).to(include(desc: 'Widgets', h: 48, hazmat: false, nmfc: '12345-2')) }
-    it { expect(attributes[:items_attributes].sole).to(include(packaging: Packaging.find_by(freight_kit_type: 'pallet'))) }
+    it { expect(attributes[:items_attributes].sole).to(include(packaging: Transponder::ORM::Packaging.find('pallet'))) }
 
     context 'with a phone extension' do
       let(:body) { super().deep_merge(destination: { contact_phone_ext: '12' }) }
@@ -37,7 +35,7 @@ RSpec.describe(Freightview::LTLShipmentPayload) do
     context 'with an unknown packaging type' do
       let(:body) { super().merge(items: [{ quantity: 1, type: 'keg', weight: 100 }]) }
 
-      it { expect(attributes[:items_attributes].sole).to(include(desc: 'Freight', packaging: nil)) }
+      it { expect(attributes[:items_attributes].sole).to(include(desc: 'Freight', packaging: Transponder::ORM::Packaging.find('piece'))) }
     end
 
     context 'without a state' do

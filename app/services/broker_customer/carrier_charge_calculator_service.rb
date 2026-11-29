@@ -19,7 +19,7 @@ class BrokerCustomer::CarrierChargeCalculatorService
     carrier_charge = carrier_cost + ((matched_percentage.to_f / 100) * carrier_cost) if matched_percentage
 
     shipment.items.each do |item|
-      try_upcharge_rules = map_upcharge_rules(packaging_id: item.packaging_id, quantity: item.quantity)
+      try_upcharge_rules = map_upcharge_rules(packaging_code: item.packaging_code, quantity: item.quantity)
 
       max = try_upcharge_rules.pluck(:upcharge_cents).max
       upcharge = try_upcharge_rules.where(upcharge_cents: max).first.upcharge
@@ -31,13 +31,13 @@ class BrokerCustomer::CarrierChargeCalculatorService
     carrier_charge
   end
 
-  def map_upcharge_rules(packaging_id:, quantity:)
-    upcharge_rules.where(packaging_id:)
+  def map_upcharge_rules(packaging_code:, quantity:)
+    upcharge_rules.where(packaging_code:)
                   .where(min: ..quantity)
                   .where(max: quantity..)
                   .or(
                     upcharge_rules
-                    .where(packaging_id:)
+                    .where(packaging_code:)
                     .where(min: ..quantity)
                     .where(max: nil)
                   )
@@ -58,9 +58,9 @@ class BrokerCustomer::CarrierChargeCalculatorService
 
   def matched_percentage
     @matched_percentage ||= begin
-      upcharges = shipment.items.pluck(:packaging_id).map do |packaging_id|
-        quantity = shipment.items.where(packaging_id:).sum(:quantity)
-        map_upcharge_rules(packaging_id:, quantity:)
+      upcharges = shipment.items.pluck(:packaging_code).map do |packaging_code|
+        quantity = shipment.items.where(packaging_code:).sum(:quantity)
+        map_upcharge_rules(packaging_code:, quantity:)
       end.flatten
 
       upcharges.pluck(:upcharge_percentage).max
@@ -68,9 +68,9 @@ class BrokerCustomer::CarrierChargeCalculatorService
   end
 
   def shipments_have_matching_upcharge_rule?
-    shipment.items.pluck(:packaging_id).map do |packaging_id|
-      quantity = shipment.items.where(packaging_id:).sum(:quantity)
-      map_upcharge_rules(packaging_id:, quantity:).present?
+    shipment.items.pluck(:packaging_code).map do |packaging_code|
+      quantity = shipment.items.where(packaging_code:).sum(:quantity)
+      map_upcharge_rules(packaging_code:, quantity:).present?
     end.all?(true)
   end
 end

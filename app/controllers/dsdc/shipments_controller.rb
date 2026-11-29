@@ -3,13 +3,13 @@ class DSDC::ShipmentsController < DSDC::ApplicationController
     :accessorials,
     :applied_rate,
     :carrier_pod_attachment,
+    :items,
     :receiver_address,
     :shipper_address,
     :tracking_carrier,
     {
       broker_carrier: :carrier,
       broker_customer: %i[customer office_address],
-      items: :packaging,
       tracking_events: :event
     }
   ].freeze

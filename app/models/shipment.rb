@@ -356,19 +356,6 @@ class Shipment < ApplicationRecord
     picked_up_at.to_date.business_days_until(delivered_at.to_date)
   end
 
-  def palletized_items
-    return @palletized_items if @palletized_items
-
-    unpalletized_packagings = Packaging.where(name: ['carton', 'pieces', 'truckload'])
-    @palletized_items = items.where.not(packaging: unpalletized_packagings)
-  end
-
-  def palletized? = @palletized ||= palletized_items.size == items.size
-
-  def loose_items = @loose_items = items - palletized_items
-
-  def loose? = @loose ||= !loose_items.empty?
-
   def delivery_from = Shipment::DeliveryDateService.new(shipment: self).delivery_from
 
   def delivery_by = Shipment::DeliveryDateService.new(shipment: self).delivery_by

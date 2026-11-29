@@ -1,9 +1,9 @@
 require 'rails_helper'
 
 RSpec.describe(Item) do
-  subject(:item) { build(:item, declared_freight_class: 70, h: 12, l: 12, packaging:, quantity: 1, w: 12, weight: 50) }
+  subject(:item) { build(:item, declared_freight_class: 70, h: 12, l: 12, packaging_code:, quantity: 1, w: 12, weight: 50) }
 
-  let(:packaging) { build(:packaging, name: 'pallet') }
+  let(:packaging_code) { 'pallet' }
 
   describe '#calculated_freight_class' do
     it { expect(item.calculated_freight_class).to(eq(60)) }
@@ -83,23 +83,17 @@ RSpec.describe(Item) do
     it { expect(item.weight).to(eq(221)) }
   end
 
-  describe '#packaging_name' do
-    it { expect(item.packaging_name).to(eq('pallet')) }
-
-    context 'when there is no packaging' do
-      let(:packaging) { nil }
-
-      it { expect(item.packaging_name).to(be_nil) }
-    end
+  describe '#packaging' do
+    it { expect(item.packaging).to(eq(Transponder::ORM::Packaging.find('pallet'))) }
   end
 
-  describe '#pallet_or_crate?' do
-    it { expect(item.pallet_or_crate?).to(be(true)) }
+  describe '#pallet?' do
+    it { expect(item.pallet?).to(be(true)) }
 
     context 'when the packaging is loose' do
-      let(:packaging) { build(:packaging, name: 'box') }
+      let(:packaging_code) { 'box' }
 
-      it { expect(item.pallet_or_crate?).to(be(false)) }
+      it { expect(item.pallet?).to(be(false)) }
     end
   end
 
@@ -107,8 +101,7 @@ RSpec.describe(Item) do
     subject { item.summary }
 
     let(:h) { 40 }
-    let(:item) { build(:item, declared_freight_class: 70, desc: 'Candy Canes', h:, l: 48, packaging:, quantity: 2, w: 40) }
-    let(:packaging) { build(:packaging, name: 'pallet') }
+    let(:item) { build(:item, declared_freight_class: 70, desc: 'Candy Canes', h:, l: 48, packaging_code:, quantity: 2, w: 40) }
 
     it { is_expected.to(eq('2 pallet Candy Canes 48x40x40 Class 70')) }
 
@@ -119,7 +112,7 @@ RSpec.describe(Item) do
     end
 
     context 'when packaging is missing' do
-      let(:packaging) { nil }
+      let(:packaging_code) { nil }
 
       it { is_expected.to(eq('2 Candy Canes 48x40x40 Class 70')) }
     end
@@ -128,5 +121,12 @@ RSpec.describe(Item) do
   describe 'validations' do
     it { is_expected.to(allow_values(nil, '', '12345', '1234-5').for(:nmfc)) }
     it { is_expected.not_to(allow_value('123').for(:nmfc).with_message('is not in the correct format')) }
+    it { is_expected.to(validate_presence_of(:packaging_code)) }
+
+    context 'with an unknown packaging code' do
+      let(:packaging_code) { 'carton' }
+
+      it { is_expected.not_to(be_valid) }
+    end
   end
 end
