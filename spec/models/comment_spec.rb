@@ -16,6 +16,16 @@ RSpec.describe(Comment) do
 
     it { is_expected.to(include(subscriber)) }
     it { is_expected.not_to(include(author)) }
+
+    context 'with a tracking event discussion topic' do
+      let(:customer_user) { create(:customer_user) }
+      let(:discussion_topic) { tracking_event.discussion_topic }
+      let(:tracking_event) { create(:tracking_event, event_code: 'departed') }
+
+      before { tracking_event.discussion.subscriptions.create!(contact: customer_user.contact) }
+
+      it { is_expected.not_to(include(customer_user)) }
+    end
   end
 
   describe 'callbacks' do

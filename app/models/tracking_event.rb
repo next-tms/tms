@@ -35,14 +35,7 @@ class TrackingEvent < ApplicationRecord
   validates :time_zone_name, presence: true
 
   def build_discussable_topic? = DISCUSSABLE_EVENT_CODES.include?(event_code)
-
-  def contact_scope
-    case event_code
-    when 'delivery_appointment_scheduled', 'found', 'lost' then :broker
-    else
-      :any
-    end
-  end
+  def contact_scope = :broker
 
   def discussable_topic_description
     key = [:discussion_topics, self.class.name.underscore.to_sym, event_code].join('.')

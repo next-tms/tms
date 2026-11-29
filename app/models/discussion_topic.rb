@@ -19,10 +19,13 @@ class DiscussionTopic < ApplicationRecord
   validates :contact_scope, presence: true
 
   def subscribers
-    Contact.where(id: eligible_discussable_contacts.select(:id))
-           .or(Contact.where(id: comments.select(:contact_id)))
-           .or(Contact.where(id: subscriptions.active.select(:contact_id)))
-           .active
-           .where.not(id: subscriptions.canceled.select(:contact_id))
+    contacts = Contact
+               .where(id: eligible_discussable_contacts.select(:id))
+               .or(Contact.where(id: comments.select(:contact_id)))
+               .or(Contact.where(id: subscriptions.active.select(:contact_id)))
+               .active
+               .where
+               .not(id: subscriptions.canceled.select(:contact_id))
+    any? ? contacts : contacts.public_send(contact_scope)
   end
 end
