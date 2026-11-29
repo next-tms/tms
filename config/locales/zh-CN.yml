@@ -183,7 +183,7 @@ zh-CN:
         l: 长
         nmfc: NMFC
         packaging: 包装
-        packaging_id: 包装
+        packaging_code: 包装
         quantity: 数量
         refrigerated: 冷藏
         shipment: 货运
@@ -194,8 +194,6 @@ zh-CN:
         cost: 成本
         max_length: 最大长度
         min_length: 最小长度
-      packaging:
-        name: 名称
       payment:
         approved_at: 批准时间
         approved_by: 批准人
@@ -399,7 +397,7 @@ zh-CN:
         max: 最大值
         min: 最小值
         packaging: 包装
-        packaging_id: 包装
+        packaging_code: 包装
         upcharge: 加价
         upcharge_percentage: 加价百分比
       user:
@@ -500,9 +498,6 @@ zh-CN:
       overlength_rule:
         one: 超长规则
         other: 超长规则
-      packaging:
-        one: 包装
-        other: 包装
       payment:
         one: 付款
         other: 付款

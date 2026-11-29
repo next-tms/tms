@@ -184,7 +184,7 @@ tl:
         l: Haba
         nmfc: NMFC
         packaging: Packaging
-        packaging_id: Packaging
+        packaging_code: Packaging
         quantity: Dami
         refrigerated: Pinalamig
         shipment: Karga
@@ -195,8 +195,6 @@ tl:
         cost: Gastos
         max_length: Pinakamahabang haba
         min_length: Pinakamaikling haba
-      packaging:
-        name: Pangalan
       payment:
         approved_at: Inaprubahan
         approved_by: Inaprubahan ni
@@ -400,7 +398,7 @@ tl:
         max: Pinakamataas
         min: Pinakamababa
         packaging: Packaging
-        packaging_id: Packaging
+        packaging_code: Packaging
         upcharge: Dagdag-singil
         upcharge_percentage: Porsiyento ng dagdag-singil
       user:
@@ -501,9 +499,6 @@ tl:
       overlength_rule:
         one: Panuntunan sa Sobrang Haba
         other: Mga Panuntunan sa Sobrang Haba
-      packaging:
-        one: Packaging
-        other: Mga Packaging
       payment:
         one: Bayad
         other: Mga Bayad

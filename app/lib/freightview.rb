@@ -10,7 +10,7 @@ module Freightview
       [*ACCESSORIALS.fetch(stop).select { |_key, code| codes.include?(code) }.keys, ship_type(shipment, stop)].compact
     end
 
-    def packaging_type(packaging) = PACKAGING_TYPES.find { |type| type.to_s == packaging&.freight_kit_type } || :piece
+    def packaging_type(packaging) = PACKAGING_TYPES.find { |type| type.to_s == packaging&.code } || :piece
 
     def ship_type(shipment, stop)
       codes = transponder_codes(shipment)

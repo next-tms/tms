@@ -33,11 +33,10 @@ RSpec.describe(EBOL::Importer) do
   describe '#shipment_attributes' do
     let(:attributes) { importer.shipment_attributes(shipment) }
     let(:item_attributes) { attributes[:items_attributes].last }
-    let!(:packaging) { create(:packaging, freight_kit_type: 'pallet') }
 
     it { expect(attributes).to(include(bol: '5550001', customer_reference: '7770001', quote_id: '8880001', shipper_reference: '9990001')) }
     it { expect(attributes[:items_attributes].first(shipment.items.size)).to(all(include(_destroy: true))) }
-    it { expect(item_attributes).to(include(declared_freight_class: 70.0, measured_l: Measured::Length.new(48, :in), measured_weight: Measured::Weight.new(900, :lb), packaging:)) }
+    it { expect(item_attributes).to(include(declared_freight_class: 70.0, measured_l: Measured::Length.new(48, :in), measured_weight: Measured::Weight.new(900, :lb), packaging_code: 'pallet')) }
     it { expect(attributes[:receiver_address_attributes]).to(include(id: shipment.receiver_address.id, region_iso31662: 'US-CA')) }
 
     context 'without handling units' do

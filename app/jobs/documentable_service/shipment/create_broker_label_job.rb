@@ -3,11 +3,7 @@ module DocumentableService
     class << self
       def render(shipment)
         items_count = shipment.items.sum(:quantity)
-        packaging_label = if Packaging.where(id: shipment.items.pluck(:packaging_id)).pluck(:name).uniq.size == 1
-                            shipment.items.first.packaging.name.titleize
-                          else
-                            'Piece'
-                          end
+        packaging_label = shipment.items.distinct.count(:packaging_code) == 1 ? shipment.items.first.packaging.name.titleize : 'Piece'
         pro = shipment.tracking_carrier_pro.presence || shipment.pro
         pro = pro.present? ? "#{I18n.t('documents.shipment.pro', locale: :en)}: #{pro}" : "\n"
 

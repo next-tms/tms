@@ -18,7 +18,6 @@ RSpec.describe(Tools::CreateQuote) do
   let(:new_rate) { create(:rate, broker_carrier:, cost_cents: 12_345, cost_currency: 'USD') }
 
   before do
-    create(:packaging, freight_kit_type: 'pallet')
     allow_any_instance_of(BrokerCustomer).to(receive(:carrier_charge_calculator).and_return(Money.new(15_000, 'USD')))
     allow_any_instance_of(Shipment).to(receive(:valid_broker_carriers_for_quotation).and_return(BrokerCarrier.where(id: broker_carrier.id)))
     allow(Shipment::RatesService).to(receive(:call).and_return([new_rate]))

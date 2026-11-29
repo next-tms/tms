@@ -1,0 +1,78 @@
+{
+  "data": {
+    "fetchPackagings": [
+      {
+        "code": "box",
+        "pallet": false
+      },
+      {
+        "code": "bundle",
+        "pallet": false
+      },
+      {
+        "code": "container",
+        "pallet": false
+      },
+      {
+        "code": "container_20ft",
+        "pallet": false
+      },
+      {
+        "code": "container_40ft",
+        "pallet": false
+      },
+      {
+        "code": "container_53ft",
+        "pallet": false
+      },
+      {
+        "code": "crate",
+        "pallet": true
+      },
+      {
+        "code": "cylinder",
+        "pallet": false
+      },
+      {
+        "code": "drum",
+        "pallet": true
+      },
+      {
+        "code": "linear_ft",
+        "pallet": false
+      },
+      {
+        "code": "luggage",
+        "pallet": false
+      },
+      {
+        "code": "pail",
+        "pallet": false
+      },
+      {
+        "code": "pallet",
+        "pallet": true
+      },
+      {
+        "code": "piece",
+        "pallet": false
+      },
+      {
+        "code": "roll",
+        "pallet": false
+      },
+      {
+        "code": "tote",
+        "pallet": true
+      },
+      {
+        "code": "truckload",
+        "pallet": false
+      },
+      {
+        "code": "vehicle",
+        "pallet": false
+      }
+    ]
+  }
+}

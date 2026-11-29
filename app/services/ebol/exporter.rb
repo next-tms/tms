@@ -7,7 +7,7 @@ class EBOL::Exporter
 
   def initialize(shipment)
     @shipment = shipment
-    ActiveRecord::Associations::Preloader.new(records: [shipment], associations: { items: :packaging }).call
+    ActiveRecord::Associations::Preloader.new(records: [shipment], associations: :items).call
   end
 
   def call

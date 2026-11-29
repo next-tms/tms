@@ -54,10 +54,10 @@ RSpec.describe(ExporterService) do
       it { expect { shipment.broker_customer.customer.update!(name: 'Jacks Candy') }.to(change(&cache_version)) }
     end
 
-    context 'with a nested association method' do
+    context 'with a packaging method' do
       let(:columns) { ['load_id', 'palletized_count'] }
 
-      it { expect { item.packaging.update!(name: 'crate') }.to(change(&cache_version)) }
+      it { expect { item.update!(packaging_code: 'box') }.to(change(&cache_version)) }
     end
 
     context 'with a deeply nested association column' do

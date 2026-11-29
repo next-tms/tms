@@ -9,12 +9,10 @@ module Types
     field :id, ID, null: false
     field :length, Integer, description: 'Inches', method: :l
     field :nmfc, String
-    field :packaging, String
+    field :packaging, String, method: :packaging_code
     field :quantity, Integer, null: false
     field :refrigerated, Boolean
     field :weight, Integer, description: 'Pounds', null: false
     field :width, Integer, description: 'Inches', method: :w
-
-    def packaging = dataloader.with(Sources::Association, Item, :packaging).load(object)&.freight_kit_type
   end
 end

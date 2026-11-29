@@ -5,10 +5,13 @@
   <div class="col-sm-2">
     <div class="input-group">
       <%= f.number_field :quantity, hide_label: true, placeholder: '#', min: 1, wrapper: false %>
-      <%= f.select :packaging_id,
-                   Packaging.order(:name).all.collect {|c| [ c.name, c.id ] },
-                   { hide_label: true, selected: ( f.object.packaging_id ? f.object.packaging_id : default_packaging_id ), wrapper: false },
-                   class: 'form-select' %>
+      <%= f.collection_select :packaging_code,
+                              Transponder::ORM::Packaging.all,
+                              :code,
+                              :name,
+                              { hide_label: true, selected: f.object.packaging_code || 'pallet', wrapper: false },
+                              class: 'form-select'
+      %>
     </div>
   </div>
 

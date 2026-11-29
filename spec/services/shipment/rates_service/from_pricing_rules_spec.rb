@@ -19,7 +19,7 @@ RSpec.describe(Shipment::RatesService::FromPricingRules) do
   before do
     broker_carrier.pricing_rules.create!(cost_per_pallet: Money.new(10_000), lane_id:, min_pallets: 1)
 
-    create(:item, packaging: create(:packaging, name: 'pallet'), shipment:)
+    create(:item, packaging_code: 'pallet', shipment:)
 
     stub_transponder_matching_lanes(*matching_lane_ids)
   end

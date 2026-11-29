@@ -36,7 +36,6 @@ RSpec.describe(Mutations::QuoteCreate) do
 
   before do
     accessorial
-    create(:packaging, freight_kit_type: 'pallet')
     allow_any_instance_of(BrokerCustomer).to(receive(:carrier_charge_calculator).and_return(Money.new(15_000, 'USD')))
     allow_any_instance_of(Shipment).to(receive(:valid_broker_carriers_for_quotation).and_return(BrokerCarrier.where(id: broker_carrier.id)))
     allow(Shipment::RatesService).to(receive(:call).and_return([new_rate]))

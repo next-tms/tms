@@ -33,8 +33,8 @@ RSpec.describe(Freightview) do
   end
 
   describe '.packaging_type' do
-    it { expect(described_class.packaging_type(build(:packaging, freight_kit_type: 'crate'))).to(eq(:crate)) }
-    it { expect(described_class.packaging_type(build(:packaging, freight_kit_type: 'truckload'))).to(eq(:piece)) }
+    it { expect(described_class.packaging_type(Transponder::ORM::Packaging.find('crate'))).to(eq(:crate)) }
+    it { expect(described_class.packaging_type(Transponder::ORM::Packaging.find('truckload'))).to(eq(:piece)) }
     it { expect(described_class.packaging_type(nil)).to(eq(:piece)) }
   end
 

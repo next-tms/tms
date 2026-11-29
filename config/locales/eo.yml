@@ -183,7 +183,7 @@ eo:
         l: Longo
         nmfc: NMFC
         packaging: Pakaĵo
-        packaging_id: Pakaĵo
+        packaging_code: Pakaĵo
         quantity: Kvanto
         refrigerated: Malvarmigita
         shipment: Ŝarĝo
@@ -194,8 +194,6 @@ eo:
         cost: Kosto
         max_length: Maksimuma longo
         min_length: Minimuma longo
-      packaging:
-        name: Nomo
       payment:
         approved_at: Aprobita
         approved_by: Aprobita de
@@ -399,7 +397,7 @@ eo:
         max: Maksimumo
         min: Minimumo
         packaging: Pakaĵo
-        packaging_id: Pakaĵo
+        packaging_code: Pakaĵo
         upcharge: Krompago
         upcharge_percentage: Procento de krompago
       user:
@@ -500,9 +498,6 @@ eo:
       overlength_rule:
         one: Regulo pri troa longo
         other: Reguloj pri troa longo
-      packaging:
-        one: Pakaĵo
-        other: Pakaĵoj
       payment:
         one: Pago
         other: Pagoj

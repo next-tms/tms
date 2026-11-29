@@ -23,7 +23,7 @@ module Types
         hazmat:,
         l: length,
         nmfc:,
-        packaging: Packaging.find_by(freight_kit_type: packaging),
+        packaging_code: packaging,
         quantity:,
         w: width,
         weight:

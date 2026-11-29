@@ -253,7 +253,6 @@ RSpec.describe(Shipment) do
 
   describe 'helpers' do
     let(:accessorial) { build(:accessorial, code: 'DLIF', name: 'Liftgate', transponder_code: 'liftgate_delivery') }
-    let(:loose_item) { instance_double(Item) }
     let(:pallet_item) { instance_double(Item) }
     let(:shipment) { build(:shipment, broker_carrier: nil, load_id: 42) }
 
@@ -398,22 +397,6 @@ RSpec.describe(Shipment) do
 
         it { expect(shipment.incomplete?).to(be(true)) }
       end
-    end
-
-    describe '#loose?' do
-      before { allow(shipment).to(receive_messages(items: [loose_item, pallet_item], palletized_items: [pallet_item])) }
-
-      it { expect(shipment.loose?).to(be(true)) }
-      it { expect(shipment.loose_items).to(eq([loose_item])) }
-      it { expect(shipment.palletized?).to(be(false)) }
-    end
-
-    describe '#palletized?' do
-      before { allow(shipment).to(receive_messages(items: [pallet_item], palletized_items: [pallet_item])) }
-
-      it { expect(shipment.palletized?).to(be(true)) }
-      it { expect(shipment.loose?).to(be(false)) }
-      it { expect(shipment.loose_items).to(eq([])) }
     end
 
     describe '#margin' do

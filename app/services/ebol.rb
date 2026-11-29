@@ -3,7 +3,7 @@ module EBOL
     def accessorial_code(transponder_code) = ACCESSORIAL_CODES[transponder_code]
     def accessorial_codes(accessorials) = accessorials.filter_map { |accessorial| accessorial_code(accessorial.transponder_code) }
     def freight_kit_type(type) = HANDLING_UNIT_ALIASES[type.to_s.upcase] || HANDLING_UNIT_TYPES.key(type.to_s.upcase) || 'piece'
-    def handling_unit_type(packaging) = HANDLING_UNIT_TYPES.fetch(packaging&.freight_kit_type, 'OTH')
+    def handling_unit_type(packaging) = HANDLING_UNIT_TYPES.fetch(packaging&.code, 'OTH')
     def transponder_code(code) = ACCESSORIAL_CODES.key(code)
     def valid?(document) = SCHEMA.valid?(document.as_json)
 

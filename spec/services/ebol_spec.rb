@@ -19,8 +19,8 @@ RSpec.describe(EBOL) do
   end
 
   describe '.handling_unit_type' do
-    it { expect(described_class.handling_unit_type(build(:packaging, freight_kit_type: 'pallet'))).to(eq('PAT')) }
-    it { expect(described_class.handling_unit_type(build(:packaging, freight_kit_type: nil))).to(eq('OTH')) }
+    it { expect(described_class.handling_unit_type(Transponder::ORM::Packaging.find('pallet'))).to(eq('PAT')) }
+    it { expect(described_class.handling_unit_type(Transponder::ORM::Packaging.find('vehicle'))).to(eq('OTH')) }
     it { expect(described_class.handling_unit_type(nil)).to(eq('OTH')) }
   end
 

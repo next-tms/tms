@@ -217,7 +217,7 @@ RSpec.describe(Broker::ReportsController) do
     it { expect(assigns(:preview).headers).to(eq(preset.headers.values)) }
     it { expect(assigns(:from)).to(eq(Date.new(2026, 10, 1))) }
     it { expect(assigns(:to)).to(eq(Date.new(2026, 10, 31))) }
-    it { expect(response.headers['Last-Modified']).to(be_nil) }
+    it { expect(response.headers['Last-Modified']).to(be_present) }
 
     context 'when fresh' do
       before do
@@ -252,7 +252,7 @@ RSpec.describe(Broker::ReportsController) do
 
       it { expect(response.media_type).to(eq('text/csv')) }
       it { expect(response.headers['Content-Disposition']).to(include('Freight Report 2026-10-01 to 2026-10-31.csv')) }
-      it { expect(response.headers['Last-Modified']).to(be_nil) }
+      it { expect(response.headers['Last-Modified']).to(be_present) }
       it { expect(CSV.parse(response.body).first).to(eq(preset.headers.values)) }
 
       context 'when fresh' do

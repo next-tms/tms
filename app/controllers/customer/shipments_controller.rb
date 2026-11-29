@@ -303,7 +303,7 @@ class Customer::ShipmentsController < Customer::CustomerController
           items_attributes: [%i[
             _destroy
             id
-            packaging_id
+            packaging_code
             l
             w
             h

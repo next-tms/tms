@@ -3,23 +3,17 @@ class Item < ApplicationRecord
 
   audited associated_with: :shipment
 
-  belongs_to :packaging
   belongs_to :shipment
+
+  belongs_to_orm :packaging, class_name: 'Transponder::ORM::Packaging', foreign_key: :packaging_code
+
+  delegate :pallet?, to: :packaging
 
   validate :validate_declared_freight_class
 
   validates :desc, :quantity, :weight, presence: true
   validates :nmfc, allow_blank: true, format: { with: /\d{4,5}(-\d{1,2})?/ }
   validates :quantity, :weight, numericality: { only_integer: true, greater_than: 0 }
-
-  accepts_nested_attributes_for :packaging, allow_destroy: true, reject_if: :all_blank
-
-  # Set Packaging based on names (for API)
-  def packaging_name=(name)
-    self.packaging = Packaging.find_by(name:)
-  end
-
-  def packaging_name = packaging&.name
 
   def measured_h = h&.then { |height| Measured::Length.new(height, :in) }
 
@@ -53,8 +47,6 @@ class Item < ApplicationRecord
 
     false
   end
-
-  def pallet_or_crate? = ['crate', 'drum', 'pallet', 'tote'].include?(packaging.name)
 
   def summary
     dimensions = [l, w, h].all?(&:present?) ? "#{l}x#{w}x#{h}" : '<Unspecified Dimensions>'
@@ -166,7 +158,7 @@ class Item < ApplicationRecord
           unit: 'in'
         }
       },
-      packaging: packaging.freight_kit_type&.to_sym,
+      packaging: packaging_code.to_sym,
       options: {
         declaredFreightClass: api_freight_class(use_declared_freight_class: declared_freight_classes),
         description: desc,

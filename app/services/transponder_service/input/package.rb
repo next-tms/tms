@@ -42,9 +42,7 @@ module TransponderService
         "_#{value.to_s.gsub('.', '_')}" # e.g. 77.5 → _77_5
       end
 
-      def packaging
-        object.packaging.freight_kit_type
-      end
+      def packaging = object.packaging_code
 
       def weight
         Weight.call(object)

@@ -137,10 +137,6 @@ module ShipmentsHelper
     end
   end
 
-  def default_packaging_id
-    @default_packaging_id ||= Packaging.find_by(name: 'pallet')&.id
-  end
-
   def table_data_display_name(table_data) = table_data[:display_name] || Shipment.human_attribute_name(table_data[:column_name])
 
   def table_data_to_itereate(td_names)

@@ -1,5 +1,5 @@
 class BrokerWare::ShipmentsController < BrokerWare::ApplicationController
-  INCLUDES = [:receiver_address, :shipper_address, { broker_carrier: :carrier, items: :packaging }].freeze
+  INCLUDES = [:items, :receiver_address, :shipper_address, { broker_carrier: :carrier }].freeze
   LANE_KEYS = { receiver_address: :consignee_zip, shipper_address: :shipper_zip }.freeze
 
   before_action :set_shipments

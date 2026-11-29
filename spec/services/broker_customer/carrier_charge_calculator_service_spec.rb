@@ -8,7 +8,7 @@ RSpec.describe BrokerCustomer::CarrierChargeCalculatorService do
            carrier_cost_cents: 1000, carrier_cost_currency: 'USD',
            carrier_charge_cents: 1500, carrier_charge_currency: 'USD')
   end
-  let!(:upcharge_rule) { create(:upcharge_rule, broker_customer:, min: 1, upcharge_percentage: 5) }
+  let!(:upcharge_rule) { create(:upcharge_rule, broker_customer:, min: 1, packaging_code: 'box', upcharge_percentage: 5) }
   let!(:item) do
     create(:item, quantity: 1).tap do |i|
       shipment.items << i
@@ -46,7 +46,7 @@ RSpec.describe BrokerCustomer::CarrierChargeCalculatorService do
       end
 
       context 'when upcharge_rules are present' do
-        context 'when shipment items differ packaging id with upcharge rules' do
+        context 'when shipment items differ packaging code with upcharge rules' do
           context 'when default_upcharge and default_upcharge_percentage are negative' do
             before do
               allow(broker_customer).to receive(:default_upcharge).twice.and_return(0)
@@ -69,8 +69,8 @@ RSpec.describe BrokerCustomer::CarrierChargeCalculatorService do
           end
         end
 
-        context 'when shipment items are mapped based from packaging id and min and max' do
-          before { item.update(packaging: upcharge_rule.packaging) }
+        context 'when shipment items are mapped based from packaging code and min and max' do
+          before { item.update(packaging_code: upcharge_rule.packaging_code) }
 
           it { is_expected.to eq(Money.new(106)) }
         end

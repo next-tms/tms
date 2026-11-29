@@ -8,7 +8,11 @@
   </div>
 
   <div class="col-auto">
-    <%= f.select :packaging_id, Packaging.order(:name).all.collect {|c| [ c.name.pluralize, c.id ] }, { hide_label: true, wrapper: false }, class: 'form-select' %>
+    <%= f.select :packaging_code,
+                 Transponder::ORM::Packaging.all.map { |packaging| [packaging.name.pluralize, packaging.code] },
+                 { hide_label: true, wrapper: false },
+                 class: 'form-select'
+    %>
   </div>
 
   <div class="col col-md-2">
