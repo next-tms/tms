@@ -7,10 +7,10 @@ class DSDC::ShipmentsController < DSDC::ApplicationController
     :receiver_address,
     :shipper_address,
     :tracking_carrier,
+    :tracking_events,
     {
       broker_carrier: :carrier,
-      broker_customer: %i[customer office_address],
-      tracking_events: :event
+      broker_customer: %i[customer office_address]
     }
   ].freeze
   LATE_SINCE_COLUMNS = %i[

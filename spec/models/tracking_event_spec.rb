@@ -4,19 +4,30 @@ RSpec.describe(TrackingEvent) do
   it_behaves_like 'discussable_topic'
 
   describe '#build_discussable_topic?' do
-    let(:record) { build(:tracking_event) }
+    subject { build(:tracking_event, event_code:) }
 
-    context 'when Event#active_shipping_code included in TrackingEvent::DISCUSSABLE_EVENT_ACTIVE_SHIPPING_CODES' do
-      before do
-        included_active_shipping_code = TrackingEvent::DISCUSSABLE_EVENT_ACTIVE_SHIPPING_CODES.sample.to_s
-        allow(record.event).to(receive(:active_shipping_code).and_return(included_active_shipping_code))
-      end
+    let(:event_code) { 'pickup_scheduled' }
 
-      it { expect(record).to(be_build_discussable_topic) }
+    it { is_expected.not_to(be_build_discussable_topic) }
+
+    context 'when the event code is in TrackingEvent::DISCUSSABLE_EVENT_CODES' do
+      let(:event_code) { 'departed' }
+
+      it { is_expected.to(be_build_discussable_topic) }
     end
+  end
 
-    context 'when Event#active_shipping_code not included in TrackingEvent::DISCUSSABLE_EVENT_ACTIVE_SHIPPING_CODES' do
-      it { is_expected.not_to(be_build_discussable_topic) }
+  describe '#contact_scope' do
+    subject { build(:tracking_event, event_code:).contact_scope }
+
+    let(:event_code) { 'departed' }
+
+    it { is_expected.to(eq(:any)) }
+
+    context 'when the event is lost' do
+      let(:event_code) { 'lost' }
+
+      it { is_expected.to(eq(:broker)) }
     end
   end
 
@@ -29,12 +40,9 @@ RSpec.describe(TrackingEvent) do
   describe '#discussable_topic_description' do
     subject { record.discussable_topic_description }
 
-    let(:record) { build(:tracking_event, city: 'Fremont') }
+    let(:record) { build(:tracking_event, city: 'Fremont', event_code: 'departed') }
 
-    before do
-      allow(record.event).to(receive(:active_shipping_code).and_return('departed'))
-      allow(I18n).to(receive(:t).and_call_original)
-    end
+    before { allow(I18n).to(receive(:t).and_call_original) }
 
     it { is_expected.to(include(Shipment.model_name.human, 'Fremont')) }
     it { is_expected.not_to(include('Translation missing')) }
@@ -58,27 +66,17 @@ RSpec.describe(TrackingEvent) do
     end
   end
 
-  describe '#eligible_discussable_contacts' do
-    subject { record.eligible_discussable_contacts }
+  describe '#event' do
+    let(:event_code) { 'delivered' }
+    let(:record) { build(:tracking_event, event_code:) }
 
-    let(:broker_contact) { create(:contact, companyable: nil) }
-    let(:customer_contact) { create(:contact, companyable: create(:broker_customer)) }
-    let(:public_by_default) { false }
-    let(:record) { build(:tracking_event, shipment: create(:shipment)) }
+    it { expect(record.event).to(eq(Transponder::ORM::Event.find('delivered'))) }
+    it { expect(record).to(be_valid) }
 
-    before do
-      record.discussion.subscriptions.create!(contact: broker_contact)
-      record.discussion.subscriptions.create!(contact: customer_contact)
-      allow(record.event).to(receive(:public_by_default?).and_return(public_by_default))
-    end
+    context 'when the event code is not in Transponder' do
+      let(:event_code) { 'held_at_customs' }
 
-    it { is_expected.to(include(broker_contact)) }
-    it { is_expected.not_to(include(customer_contact)) }
-
-    context 'when Event#public_by_default?' do
-      let(:public_by_default) { true }
-
-      it { is_expected.to(include(broker_contact, customer_contact)) }
+      it { expect(record).not_to(be_valid) }
     end
   end
 

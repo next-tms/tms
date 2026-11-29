@@ -385,7 +385,7 @@ zh-TW:
         city: 城市
         country_alpha2: 國家
         event: 事件
-        event_id: 事件
+        event_code: 事件
         public: 公開
         region_iso31662: 州或省
         shipment: 貨運
@@ -884,6 +884,25 @@ zh-TW:
         departed: 司機已取走貨物。
         en_route: 已為取貨指派司機。
         rescheduled: 取貨已改到其他日期。
+  events:
+    arrived_at_terminal: 已到達
+    delayed_due_to_weather: 因天氣延誤
+    delivered: 已送達
+    delivery_appointment_scheduled: 已預約送貨
+    departed: 已出發
+    found: 已找到
+    located: 已定位
+    lost: 已遺失
+    out_for_delivery: 派送中
+    pending_delivery_appointment: 待預約送貨
+    picked_up: 已提貨
+    pickup_driver_assigned: 已指派司機
+    pickup_information_received_by_carrier: 承運商已收到提貨資訊
+    pickup_information_sent_to_carrier: 已向承運商傳送提貨資訊
+    pickup_scheduled: 已安排提貨
+    sailed: 已啟航
+    trailer_closed: 已裝車
+    trailer_unloaded: 已卸車
   flatpickr:
     alt_formats:
       datetime: "Y-m-d H:i"

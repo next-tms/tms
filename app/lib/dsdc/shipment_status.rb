@@ -20,7 +20,7 @@ class DSDC::ShipmentStatus
   def cross_border? = shipment.shipper_address.country_alpha2 != shipment.receiver_address.country_alpha2
   def delivery_accessorial_codes = accessorial_codes & EBOL::DELIVERY_ACCESSORIAL_CODES
   def estimated_delivery_at = shipment.quoted_delivery_by || shipment.promised_delivery_by
-  def latest_event_code = latest_tracking_event&.event&.active_shipping_code
+  def latest_event_code = latest_tracking_event&.event_code
   def latest_tracking_event = tracking_events.select { |tracking_event| tracking_event.public? && tracking_event.at }.max_by(&:at)
 
   def milestone_status

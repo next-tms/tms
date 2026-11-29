@@ -386,7 +386,7 @@ es:
         city: Ciudad
         country_alpha2: País
         event: Evento
-        event_id: Evento
+        event_code: Evento
         public: Público
         region_iso31662: Estado o provincia
         shipment: Carga
@@ -885,6 +885,25 @@ es:
         departed: El conductor recogió la carga.
         en_route: Se asignó un conductor a la recolección.
         rescheduled: La recolección se cambió a otro día.
+  events:
+    arrived_at_terminal: llegó
+    delayed_due_to_weather: retrasado por el clima
+    delivered: entregado
+    delivery_appointment_scheduled: cita de entrega programada
+    departed: salió
+    found: encontrado
+    located: localizado
+    lost: perdido
+    out_for_delivery: en reparto
+    pending_delivery_appointment: cita de entrega pendiente
+    picked_up: recogido
+    pickup_driver_assigned: conductor asignado
+    pickup_information_received_by_carrier: información de recogida recibida por el transportista
+    pickup_information_sent_to_carrier: información de recogida enviada al transportista
+    pickup_scheduled: recogida programada
+    sailed: zarpó
+    trailer_closed: cargado en el remolque
+    trailer_unloaded: descargado del remolque
   flatpickr:
     alt_formats:
       datetime: "Y-m-d H:i"

@@ -385,7 +385,7 @@ eo:
         city: Urbo
         country_alpha2: Lando
         event: Evento
-        event_id: Evento
+        event_code: Evento
         public: Publika
         region_iso31662: Ŝtato aŭ provinco
         shipment: Ŝarĝo
@@ -884,6 +884,25 @@ eo:
         departed: La ŝoforo prenis la frajton.
         en_route: Ŝoforo estas asignita al la ŝarĝpreno.
         rescheduled: La ŝarĝpreno estis movita al alia tago.
+  events:
+    arrived_at_terminal: alvenis
+    delayed_due_to_weather: prokrastita pro vetero
+    delivered: liverita
+    delivery_appointment_scheduled: liverada rendevuo planita
+    departed: foriris
+    found: trovita
+    located: lokalizita
+    lost: perdita
+    out_for_delivery: liveranta
+    pending_delivery_appointment: liverada rendevuo atendata
+    picked_up: prenita
+    pickup_driver_assigned: ŝoforo asignita
+    pickup_information_received_by_carrier: prenaj informoj ricevitaj de la transportisto
+    pickup_information_sent_to_carrier: prenaj informoj senditaj al la transportisto
+    pickup_scheduled: preno planita
+    sailed: ekveturis per ŝipo
+    trailer_closed: ŝarĝita sur ruldomon
+    trailer_unloaded: malŝarĝita el ruldomo
   flatpickr:
     alt_formats:
       datetime: "Y-m-d H:i"

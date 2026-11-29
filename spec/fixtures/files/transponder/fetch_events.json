@@ -1,0 +1,60 @@
+{
+  "data": {
+    "fetchEvents": [
+      {
+        "code": "ARRIVED_AT_TERMINAL"
+      },
+      {
+        "code": "DELAYED_DUE_TO_WEATHER"
+      },
+      {
+        "code": "DELIVERED"
+      },
+      {
+        "code": "DELIVERY_APPOINTMENT_SCHEDULED"
+      },
+      {
+        "code": "DEPARTED"
+      },
+      {
+        "code": "FOUND"
+      },
+      {
+        "code": "LOCATED"
+      },
+      {
+        "code": "LOST"
+      },
+      {
+        "code": "OUT_FOR_DELIVERY"
+      },
+      {
+        "code": "PENDING_DELIVERY_APPOINTMENT"
+      },
+      {
+        "code": "PICKED_UP"
+      },
+      {
+        "code": "PICKUP_DRIVER_ASSIGNED"
+      },
+      {
+        "code": "PICKUP_INFORMATION_RECEIVED_BY_CARRIER"
+      },
+      {
+        "code": "PICKUP_INFORMATION_SENT_TO_CARRIER"
+      },
+      {
+        "code": "PICKUP_SCHEDULED"
+      },
+      {
+        "code": "SAILED"
+      },
+      {
+        "code": "TRAILER_CLOSED"
+      },
+      {
+        "code": "TRAILER_UNLOADED"
+      }
+    ]
+  }
+}

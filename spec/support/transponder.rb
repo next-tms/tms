@@ -33,6 +33,16 @@ module TransponderCarriers
   end
 end
 
+module TransponderEvents
+  FIXTURE_PATH = Rails.root.join('spec/fixtures/files/transponder/fetch_events.json')
+
+  def stub_transponder_events(original_hash = JSON.parse(FIXTURE_PATH.read))
+    stub_transponder_query(GraphQLClient::Transponder::Query::FetchEvents::DETAILS, original_hash)
+
+    Transponder::ORM::Event.reset
+  end
+end
+
 module TransponderPackagings
   FIXTURE_PATH = Rails.root.join('spec/fixtures/files/transponder/fetch_packagings.json')
 
@@ -45,6 +55,7 @@ end
 
 RSpec.configure do |config|
   config.include(TransponderCarriers)
+  config.include(TransponderEvents)
   config.include(TransponderPackagings)
   config.include(TransponderQueries)
 
@@ -52,6 +63,7 @@ RSpec.configure do |config|
     allow(GraphQLClient::Transponder::Client).to(receive(:query).and_call_original)
 
     stub_transponder_carriers
+    stub_transponder_events
     stub_transponder_packagings
   end
 end
