@@ -18,17 +18,9 @@ RSpec.describe(TrackingEvent) do
   end
 
   describe '#contact_scope' do
-    subject { build(:tracking_event, event_code:).contact_scope }
+    subject { build(:tracking_event).contact_scope }
 
-    let(:event_code) { 'departed' }
-
-    it { is_expected.to(eq(:any)) }
-
-    context 'when the event is lost' do
-      let(:event_code) { 'lost' }
-
-      it { is_expected.to(eq(:broker)) }
-    end
+    it { is_expected.to(eq(:broker)) }
   end
 
   describe '#country' do
