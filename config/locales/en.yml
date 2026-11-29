@@ -992,6 +992,10 @@ en:
     footer:
       trademarks:
         zip_code: ZIP Code™ is a trademark of the United States Postal Service.
+    nav:
+      toggle_sidebar: Toggle navigation
+    sidebar:
+      close: Close
   locale_name: English (US)
   mcp:
     errors:

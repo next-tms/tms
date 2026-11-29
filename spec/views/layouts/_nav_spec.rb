@@ -16,6 +16,7 @@ RSpec.describe('layouts/_nav') do
       render
     end
 
+    it { is_expected.to(have_css("button[aria-label='#{I18n.t('layouts.nav.toggle_sidebar')}'][data-bs-target='#sidebar']")) }
     it { is_expected.to(have_link('Acme Freight', href: root_path)) }
   end
 
@@ -26,5 +27,6 @@ RSpec.describe('layouts/_nav') do
     end
 
     it { is_expected.to(have_link('Acme Freight', href: 'https://example.com')) }
+    it { is_expected.not_to(have_css("button[data-bs-toggle='offcanvas']")) }
   end
 end

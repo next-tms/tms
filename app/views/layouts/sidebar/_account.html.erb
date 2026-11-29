@@ -1,0 +1,17 @@
+<ul class="nav flex-column mt-4">
+  <li class="nav-item">
+    <%= link_to icon('solid', 'user-circle', 'Account', class: 'fa-fw'), edit_user_registration_path, class: 'nav-link registrations' %>
+  </li>
+
+  <li class="nav-item">
+    <%= link_to icon('solid', 'key', APIKey.model_name.human(count: 2), class: 'fa-fw'), api_keys_path, class: 'nav-link api-keys rolls' %>
+  </li>
+
+  <li class="nav-item">
+    <%= link_to icon('solid', 'sign-out-alt', 'Logout', class: 'fa-fw'),
+                destroy_user_session_path,
+                class: 'nav-link',
+                data: { action: 'authentication#signout' }
+    %>
+  </li>
+</ul>

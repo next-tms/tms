@@ -954,6 +954,10 @@ tl:
     footer:
       trademarks:
         zip_code: Ang ZIP Code™ ay isang trademark ng United States Postal Service.
+    nav:
+      toggle_sidebar: I-toggle ang nabigasyon
+    sidebar:
+      close: Isara
   locale_name: Tagalog
   mcp:
     errors:

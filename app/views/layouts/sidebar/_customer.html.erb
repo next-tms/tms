@@ -1,0 +1,13 @@
+<ul class="nav flex-column mt-lg-4">
+  <li class="nav-item">
+    <%= link_to icon('solid', 'pallet', 'Shipments', class: 'fa-fw'), customer_shipments_path, class: 'nav-link shipments' %>
+  </li>
+
+  <% if current_user.role?(:accounts_payable) %>
+    <li class="nav-item">
+      <%= link_to icon('solid', 'file-invoice', 'Invoices', class: 'fa-fw'), invoiced_customer_receivables_path, class: 'nav-link receivables' %>
+    </li>
+  <% end %>
+</ul>
+
+<%= render 'layouts/sidebar/account' %>

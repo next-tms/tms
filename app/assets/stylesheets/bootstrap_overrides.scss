@@ -30,6 +30,14 @@ table thead tr th, table tbody tr th {
 
 aside {
   background: #E2F8FF;
+  color: rgba(0, 0, 0, 0.95);
+
+  .nav {
+    --bs-nav-link-color: rgba(0, 0, 0, 0.95);
+    --bs-nav-link-hover-color: rgba(0, 0, 0, 0.95);
+  }
+  .nav-link { white-space: nowrap; }
+  .offcanvas-lg { --bs-offcanvas-bg: #E2F8FF; }
 }
 
 .navbar {
@@ -64,10 +72,6 @@ main {
   color: color.adjust(#23292F, $lightness: -0.6%);
 }
 
-aside, aside a, aside a:active, aside a:hover, aside a:visited {
-  color: rgba(0, 0, 0, 0.95);
-}
-
 // aside, aside a, aside a:active, aside a:hover, aside a:visited,
 .page-header a.active {
   font-weight: 500;
@@ -78,7 +82,7 @@ a.sort_link, a.sort_link:active, a.sort_link:hover, a.sort_link:visited {
 }
 
 .btn-primary, .btn-primary:hover, .btn-outline-primary:hover {
- color: white; 
+ color: white;
 }
 
 tr.bg-danger, tr.bg-danger a, tr.bg-danger a:active, tr.bg-danger a:hover, tr.bg-danger a:visited {

@@ -1,0 +1,105 @@
+<% if current_user.role?(:root) || Problem.by_any_role(*current_user.roles).any? %>
+  <ul class="nav flex-column mt-lg-4">
+    <li class="nav-item">
+      <%= link_to icon('solid', 'table-list', 'Tasks', class: 'fa-fw'), yours_broker_problems_path, class: 'nav-link problems' %>
+    </li>
+  </ul>
+<% end %>
+
+<ul class="nav flex-column mt-4">
+  <% if current_user.any_role?(:accounts_receivable, :dispatch, :sales_rep) %>
+    <% path = current_user.dispatcher? ? broker_shipments_as_dispatcher_path : broker_shipments_path %>
+    <li class="nav-item">
+      <%= link_to icon('solid', 'pallet', 'Shipments', class: 'fa-fw'), path, class: 'nav-link shipments' %>
+    </li>
+  <% end %>
+
+  <% if current_user.any_role?(:accounts_payable, :carrier_relations, :dispatch) %>
+    <li class="nav-item">
+      <%= link_to icon('solid', 'truck-moving', 'Carriers', class: 'fa-fw'), broker_carriers_path, class: 'nav-link broker-carriers carriers' %>
+    </li>
+  <% end %>
+
+  <% if current_user.any_role?(:accounts_receivable, :dispatch, :sales_rep) %>
+    <li class="nav-item">
+      <%= link_to icon('solid', 'handshake', 'Customers', class: 'fa-fw'), broker_broker_customers_path, class: 'nav-link broker-customers' %>
+    </li>
+  <% end %>
+
+  <% if allowed_to?(:index?, Report) %>
+    <li class="nav-item">
+      <%= link_to icon('solid', 'file-csv', 'Reports', class: 'fa-fw'), [:broker, Report], class: 'nav-link reports' %>
+    </li>
+  <% end %>
+</ul>
+
+<% if current_user.any_role?(:accounts_payable, :accounts_receivable, :claims) %>
+  <ul class="nav flex-column mt-4">
+    <li class="nav-item">
+      <%= link_to icon('solid', 'circle-exclamation', 'Claims', class: 'fa-fw'), unpaid_broker_claims_path, class: 'nav-link claims-unpaid' %>
+    </li>
+  </ul>
+<% end %>
+
+<ul class="nav flex-column mt-4">
+  <% if current_user.role?(:admin) %>
+    <li class="nav-item">
+      <%= link_to icon('solid', 'sack-dollar', 'Commissions', class: 'fa-fw'),
+                  broker_broker_customer_sales_reps_path,
+                  class: 'nav-link broker-customer-sales-reps'
+      %>
+    </li>
+  <% elsif current_user.role?(:sales_rep) %>
+    <li class="nav-item">
+      <%= link_to icon('solid', 'sack-dollar', 'Commissions', class: 'fa-fw'),
+                  broker_broker_customer_sales_rep_path(current_user),
+                  class: 'nav-link broker-customer-sales-reps'
+      %>
+    </li>
+  <% end %>
+
+  <% if current_user.any_role?(:accounts_payable, :accounts_receivable, :controller) %>
+    <% if allowed_to?(:index?, PaymentTransaction) %>
+      <li class="nav-item">
+        <%= link_to icon('solid', 'money-bills', PaymentTransaction.model_name.human(count: 2), class: 'fa-fw'),
+                    [:due, :broker, PaymentTransaction],
+                    class: 'nav-link payment-transactions'
+        %>
+      </li>
+    <% end %>
+
+    <% if allowed_to?(:index?, Payment) %>
+      <li class="nav-item">
+        <%= link_to icon('solid', 'file-invoice', Payment.model_name.human(count: 2), class: 'fa-fw'), [:due, :broker, Payment], class: 'nav-link payments' %>
+      </li>
+    <% end %>
+
+    <% if current_user.role?(:accounts_receivable) %>
+      <li class="nav-item">
+        <%= link_to icon('solid', 'hand-holding-usd', 'Receivables', class: 'fa-fw'), broker_receivables_path, class: 'nav-link receivables' %>
+      </li>
+    <% end %>
+  <% end %>
+</ul>
+
+<% if current_user.role?(:root) %>
+  <ul class="nav flex-column mt-4">
+    <li class="nav-item">
+      <%= link_to icon('solid', 'university', 'Banks', class: 'fa-fw'), [:broker, Bank], class: 'nav-link banks' %>
+    </li>
+
+    <li class="nav-item">
+      <%= link_to icon('solid', 'users', 'Users', class: 'fa-fw'), broker_users_path, class: 'nav-link users' %>
+    </li>
+
+    <li class="nav-item">
+      <%= link_to icon('solid', 'building', 'Company', class: 'fa-fw'), broker_settings_company_path, class: 'nav-link broker' %>
+    </li>
+
+    <li class="nav-item">
+      <%= link_to icon('solid', 'cog', 'Settings', class: 'fa-fw'), broker_settings_path, class: 'nav-link settings' %>
+    </li>
+  </ul>
+<% end %>
+
+<%= render 'layouts/sidebar/account' %>

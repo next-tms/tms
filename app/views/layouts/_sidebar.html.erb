@@ -1,7 +1,25 @@
-<% if current_user.carrier? %>
-  <%= render 'layouts/sidebar_carrier' %>
-<% elsif current_user.customer? %>
-  <%= render 'layouts/sidebar_customer' %>
-<% else %>
-  <%= render 'layouts/sidebar_broker' %>
-<% end %>
+<aside class="col-auto col-lg-3 col-xl-2 px-0 p-lg-4">
+  <div id="sidebar"
+       class="offcanvas-lg offcanvas-start"
+       tabindex="-1"
+       aria-labelledby="sidebar-title"
+       data-action="turbo:before-cache@document->sidebar#reset"
+       data-bs-scroll="true"
+       data-controller="sidebar"
+  >
+    <div class="offcanvas-header">
+      <h5 id="sidebar-title" class="offcanvas-title"><%= Setting.value!(:name) %></h5>
+      <button type="button" class="btn-close" aria-label="<%= t('.close') %>" data-bs-dismiss="offcanvas" data-bs-target="#sidebar"></button>
+    </div>
+
+    <nav class="offcanvas-body flex-column">
+      <% if current_user.carrier? %>
+        <%= render 'layouts/sidebar/carrier' %>
+      <% elsif current_user.customer? %>
+        <%= render 'layouts/sidebar/customer' %>
+      <% else %>
+        <%= render 'layouts/sidebar/broker' %>
+      <% end %>
+    </nav>
+  </div>
+</aside>

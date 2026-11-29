@@ -1,0 +1,16 @@
+<ul class="nav flex-column mt-lg-4">
+  <li class="nav-item">
+    <%= link_to icon('solid', 'building', 'Accounts', class: 'fa-fw'), carrier_root_path, class: 'nav-link broker-carriers' %>
+  </li>
+
+  <% current_user.companyable.broker_carriers.includes(broker_customer: :customer).each do |broker_carrier| %>
+    <li class="nav-item">
+      <%= link_to broker_carrier.broker_customer&.customer&.name || Setting.value!(:name),
+                  carrier_broker_carrier_shipments_path(broker_carrier),
+                  class: 'nav-link ps-5'
+      %>
+    </li>
+  <% end %>
+</ul>
+
+<%= render 'layouts/sidebar/account' %>

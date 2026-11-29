@@ -954,6 +954,10 @@ es:
     footer:
       trademarks:
         zip_code: ZIP Code™ es una marca comercial del United States Postal Service.
+    nav:
+      toggle_sidebar: Alternar navegación
+    sidebar:
+      close: Cerrar
   locale_name: Español
   mcp:
     errors:

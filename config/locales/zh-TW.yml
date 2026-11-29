@@ -953,6 +953,10 @@ zh-TW:
     footer:
       trademarks:
         zip_code: ZIP Code™ 是 United States Postal Service 的商標。
+    nav:
+      toggle_sidebar: 切換導覽
+    sidebar:
+      close: 關閉
   locale_name: 繁體中文
   mcp:
     errors:
