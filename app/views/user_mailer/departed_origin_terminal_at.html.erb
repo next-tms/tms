@@ -18,7 +18,7 @@
 
 <p>
   <% @shipment.items.each do |item| %>
-    <%= pluralize(item.quantity, item.packaging.name) %> <%= item.desc %> <% if item.l and item.w and item.h %><%= item.l %>x<%= item.w %>x<%= item.h %> in<% end %> <%= number_with_delimiter item.weight %> lbs
+    <%= item.quantity_with_packaging %> <%= item.desc %> <% if item.l and item.w and item.h %><%= item.l %>x<%= item.w %>x<%= item.h %> in<% end %> <%= number_with_delimiter item.weight %> lbs
     <% unless @shipment.items.last == item %><br><% end %>
   <% end %>
 </p>

@@ -961,6 +961,61 @@ es:
   notifiers:
     comment_notifier:
       message: "%{name} comentó en %{topic}"
+  packagings:
+    box:
+      one: caja
+      other: cajas
+    bundle:
+      one: bulto
+      other: bultos
+    container:
+      one: contenedor
+      other: contenedores
+    container_20ft:
+      one: "contenedor de 20 pies"
+      other: "contenedores de 20 pies"
+    container_40ft:
+      one: "contenedor de 40 pies"
+      other: "contenedores de 40 pies"
+    container_53ft:
+      one: "contenedor de 53 pies"
+      other: "contenedores de 53 pies"
+    crate:
+      one: jaula
+      other: jaulas
+    cylinder:
+      one: cilindro
+      other: cilindros
+    drum:
+      one: tambor
+      other: tambores
+    linear_ft:
+      one: pie lineal
+      other: pies lineales
+    luggage:
+      one: maleta
+      other: maletas
+    pail:
+      one: cubeta
+      other: cubetas
+    pallet:
+      one: tarima
+      other: tarimas
+    piece:
+      one: pieza
+      other: piezas
+    roll:
+      one: rollo
+      other: rollos
+    tote:
+      one: tote
+      other: totes
+    truckload:
+      one: carga completa
+      other: cargas completas
+    vehicle:
+      one: vehículo
+      other: vehículos
   report_presets:
     customer-report:
       description: Envíos entregados con referencias, rutas, fechas, artículos y precio.

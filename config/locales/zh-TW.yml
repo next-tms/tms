@@ -960,6 +960,43 @@ zh-TW:
   notifiers:
     comment_notifier:
       message: "%{name} 留言於 %{topic}"
+  packagings:
+    box:
+      other: 箱
+    bundle:
+      other: 捆
+    container:
+      other: 貨櫃
+    container_20ft:
+      other: "20英尺貨櫃"
+    container_40ft:
+      other: "40英尺貨櫃"
+    container_53ft:
+      other: "53英尺貨櫃"
+    crate:
+      other: 板條箱
+    cylinder:
+      other: 圓筒
+    drum:
+      other: 桶
+    linear_ft:
+      other: 線性英尺
+    luggage:
+      other: 件行李
+    pail:
+      other: 提桶
+    pallet:
+      other: 棧板
+    piece:
+      other: 件
+    roll:
+      other: 卷
+    tote:
+      other: 周轉箱
+    truckload:
+      other: 整車
+    vehicle:
+      other: 車輛
   report_presets:
     customer-report:
       description: 已送達的貨運，包括參考號碼、路線、日期、貨物和價格。

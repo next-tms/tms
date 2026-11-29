@@ -39,7 +39,7 @@ module Transponder
       end
 
       def cache_version = code
-      def name = code.humanize(capitalize: false)
+      def name(count: 1) = I18n.t(code, count:, default: code.humanize(capitalize: false), scope: :packagings)
       def pallet? = @pallet
     end
   end

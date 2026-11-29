@@ -161,7 +161,7 @@
       <tbody>
         <% @shipment.items.each do |item| %>
           <tr>
-            <td><%= pluralize item.quantity, item.packaging.name %></td>
+            <td><%= item.quantity_with_packaging %></td>
             <td><%= item.desc %></td>
             <td><% if item.hazmat %>✓<% end %></td>
             <td><% if item.l and item.w and item.h %><%= item.l %>x<%= item.w %>x<%= item.h %><% end %></td>

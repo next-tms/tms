@@ -274,7 +274,7 @@
       <tbody>
         <% @shipment.items.each do |item| %>
           <tr>
-            <td><%= pluralize item.quantity, item.packaging.name %></td>
+            <td><%= item.quantity_with_packaging %></td>
             <td><%= item.desc %></td>
             <td><% if item.hazmat %>✓<% end %></td>
             <td><% if item.l and item.w and item.h %><%= item.l %>x<%= item.w %>x<%= item.h %><% end %></td>
@@ -342,7 +342,7 @@ Destination: <%= @shipment.receiver_address.city %>, <%= @shipment.receiver_addr
 
 <% unless @shipment.items.empty? %>
 <% @shipment.items.each do |item| %>
-<%= item.quantity %> <%= item.packaging.name %> <%= item.desc %> <% if item.l and item.w and item.h %><%= item.l %>x<%= item.w %>x<%= item.h %><% end %> <%= item.calculated_freight_class %> <%= number_with_delimiter item.weight %> lbs
+<%= item.quantity_with_packaging %> <%= item.desc %> <% if item.l and item.w and item.h %><%= item.l %>x<%= item.w %>x<%= item.h %><% end %> <%= item.calculated_freight_class %> <%= number_with_delimiter item.weight %> lbs
 <% end %>
 <% end %>
 
@@ -375,7 +375,7 @@ Destination
 
 <% unless @shipment.items.empty? %>
 <% @shipment.items.each do |item| %>
-<%= item.quantity %> <%= item.packaging.name %> <%= item.desc %> <% if item.l and item.w and item.h %><%= item.l %>x<%= item.w %>x<%= item.h %><% end %> <%= item.declared_freight_class ? item.declared_freight_class : item.calculated_freight_class %> <%= number_with_delimiter item.weight %> lbs
+<%= item.quantity_with_packaging %> <%= item.desc %> <% if item.l and item.w and item.h %><%= item.l %>x<%= item.w %>x<%= item.h %><% end %> <%= item.declared_freight_class ? item.declared_freight_class : item.calculated_freight_class %> <%= number_with_delimiter item.weight %> lbs
 <% end %>
 <% end %>
 </textarea>

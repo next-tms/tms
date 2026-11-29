@@ -999,6 +999,61 @@ en:
   notifiers:
     comment_notifier:
       message: "%{name} commented on %{topic}"
+  packagings:
+    box:
+      one: box
+      other: boxes
+    bundle:
+      one: bundle
+      other: bundles
+    container:
+      one: container
+      other: containers
+    container_20ft:
+      one: "20 ft container"
+      other: "20 ft containers"
+    container_40ft:
+      one: "40 ft container"
+      other: "40 ft containers"
+    container_53ft:
+      one: "53 ft container"
+      other: "53 ft containers"
+    crate:
+      one: crate
+      other: crates
+    cylinder:
+      one: cylinder
+      other: cylinders
+    drum:
+      one: drum
+      other: drums
+    linear_ft:
+      one: linear ft
+      other: linear ft
+    luggage:
+      one: piece of luggage
+      other: pieces of luggage
+    pail:
+      one: pail
+      other: pails
+    pallet:
+      one: pallet
+      other: pallets
+    piece:
+      one: piece
+      other: pieces
+    roll:
+      one: roll
+      other: rolls
+    tote:
+      one: tote
+      other: totes
+    truckload:
+      one: truckload
+      other: truckloads
+    vehicle:
+      one: vehicle
+      other: vehicles
   report_presets:
     customer-report:
       description: Delivered shipments with references, lanes, dates, items, and price.

@@ -961,6 +961,61 @@ tl:
   notifiers:
     comment_notifier:
       message: "Nagkomento si %{name} sa %{topic}"
+  packagings:
+    box:
+      one: kahon
+      other: kahon
+    bundle:
+      one: bigkis
+      other: bigkis
+    container:
+      one: container
+      other: container
+    container_20ft:
+      one: "20 ft na container"
+      other: "20 ft na container"
+    container_40ft:
+      one: "40 ft na container"
+      other: "40 ft na container"
+    container_53ft:
+      one: "53 ft na container"
+      other: "53 ft na container"
+    crate:
+      one: kaha
+      other: kaha
+    cylinder:
+      one: silindro
+      other: silindro
+    drum:
+      one: drum
+      other: drum
+    linear_ft:
+      one: linear ft
+      other: linear ft
+    luggage:
+      one: bagahe
+      other: bagahe
+    pail:
+      one: timba
+      other: timba
+    pallet:
+      one: paleta
+      other: paleta
+    piece:
+      one: piraso
+      other: piraso
+    roll:
+      one: rolyo
+      other: rolyo
+    tote:
+      one: tote
+      other: tote
+    truckload:
+      one: buong trak
+      other: buong trak
+    vehicle:
+      one: sasakyan
+      other: sasakyan
   report_presets:
     customer-report:
       description: Mga naihatid na kargamento na may mga reference, ruta, petsa, item, at presyo.

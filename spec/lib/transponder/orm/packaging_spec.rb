@@ -39,8 +39,20 @@ RSpec.describe(Transponder::ORM::Packaging) do
   end
 
   describe '#name' do
-    it { expect(container.name).to(eq('container 20ft')) }
-    it { expect(pallet.name).to(eq('pallet')) }
+    it { expect(container.name).to(eq(I18n.t('packagings.container_20ft.one'))) }
+    it { expect(pallet.name(count: 2)).to(eq(I18n.t('packagings.pallet.other'))) }
+
+    context 'when the locale has a translation' do
+      around { |example| I18n.with_locale(:es) { example.run } }
+
+      it { expect(pallet.name).to(eq(I18n.t('packagings.pallet.one', locale: :es))) }
+    end
+
+    context 'when the code has no translation' do
+      let(:skid) { described_class.new(code: 'skid_box') }
+
+      it { expect(skid.name).to(eq('skid box')) }
+    end
   end
 
   describe '#pallet?' do
