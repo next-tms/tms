@@ -1,5 +1,3 @@
 <% provide :signature, Setting.value!(:name) %>
 
 <%= render 'comments/notification', comment: @comment, message: @message, url: @url %>
-
-<p><small><%= link_to t('.unsubscribe'), @unsubscribe_url %></small></p>

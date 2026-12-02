@@ -215,6 +215,10 @@ Rails.application.routes.draw do
 
       resource :tracking_events, module: :shipments, only: %i[edit show update], path: 'tracking'
 
+      resources :tracking_events, module: :shipments, only: [], path: 'tracking' do
+        resource :approval, module: :tracking_events, only: %i[create]
+      end
+
       member do
         get :accounting
         get :book

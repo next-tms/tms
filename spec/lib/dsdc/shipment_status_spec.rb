@@ -72,9 +72,10 @@ RSpec.describe(DSDC::ShipmentStatus) do
   end
 
   describe '#latest_tracking_event' do
-    let(:attributes) { { tracking_events: [public_tracking_event, private_tracking_event] } }
+    let(:attributes) { { tracking_events: [public_tracking_event, private_tracking_event, unapproved_tracking_event] } }
     let(:private_tracking_event) { build(:tracking_event, at: 1.hour.ago, public: false) }
     let(:public_tracking_event) { build(:tracking_event, at: 2.hours.ago, public: true) }
+    let(:unapproved_tracking_event) { build(:tracking_event, :unapproved, at: 30.minutes.ago, public: true) }
 
     it { expect(status.latest_tracking_event).to(equal(public_tracking_event)) }
   end

@@ -29,6 +29,9 @@ RSpec.describe(UserMailer) do
     let(:actor) { create(:broker_user) }
     let(:recipient) { create(:broker_user) }
     let(:shipment) { create(:shipment, updated_by: create(:broker_user)) }
+    let(:subscription) { Subscription.find_or_initialize_by_token!(unsubscribe_token) }
+    let(:unsubscribe_token) { Rack::Utils.parse_query(URI(unsubscribe_url).query)['token'] }
+    let(:unsubscribe_url) { mail['List-Unsubscribe'].value.delete('<>') }
 
     before do
       create(:setting, key: 'name', value: 'Acme Freight')
@@ -37,6 +40,8 @@ RSpec.describe(UserMailer) do
 
     it { expect(mail.reply_to).to(eq([actor.email])) }
     it { expect(mail.subject).to(eq("#{actor.full_name} Entered Load #{shipment.load_id}")) }
+    it { expect(mail.body.encoded).to(include(CGI.escapeHTML(unsubscribe_url))) }
+    it { expect(subscription).to(have_attributes(contact: recipient.contact, record: shipment.discussion)) }
 
     context 'when actor is blank' do
       let(:actor) { nil }

@@ -1250,6 +1250,12 @@ RSpec.describe(Shipment) do
 
     it { expect(record.users_to_notify).to(include(dispatcher)) }
     it { expect(record.users_to_notify).to(all(be_broker)) }
+
+    context 'when the dispatcher unsubscribed from the shipment' do
+      before { record.discussion.subscriptions.create!(canceled_at: Time.current, contact: dispatcher.contact) }
+
+      it { expect(record.users_to_notify).not_to(include(dispatcher)) }
+    end
   end
 
   describe '#valid_broker_carriers_for_quotation' do

@@ -29,5 +29,8 @@ address {
     <div class="signature">
       <p class="title"><%= yield :signature %></p>
     </div>
+    <% if @unsubscribe_url %>
+      <p><small><%= link_to t('layouts.mailer.unsubscribe'), @unsubscribe_url %></small></p>
+    <% end %>
   </body>
 </html>

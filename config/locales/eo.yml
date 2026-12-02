@@ -381,6 +381,8 @@ eo:
         phone: Telefono
       tracking_event:
         address: Adreso
+        approved_at: Aprobita
+        approved_by: Aprobita de
         at: Tempo
         city: Urbo
         country_alpha2: Lando
@@ -781,6 +783,11 @@ eo:
         missing_pro: Mankas spurnumero
       missing_pro:
         title: Mankas spurnumero
+      tracking_events:
+        approvals:
+          create:
+            failure: Ne eblis aprobi la spuran eventon
+            success: Spura evento aprobita
     users:
       update:
         success: Uzanto sukcese ĝisdatigita
@@ -798,9 +805,6 @@ eo:
       lane_changed: "La poŝtkodo de la sendinto aŭ ricevonto diferencas de la prezigita sendaĵo. Prezigu la sendaĵon denove."
       picked_up: "La sendaĵo jam estis prenita, do ĝi ne povas esti ŝanĝita aŭ nuligita."
       unbookable_rate: "Prezoferto “%{rate_quote_id}” ne povas esti mendita. Ĝi estas nekonata, eksvalidiĝinta aŭ jam mendita."
-  comment_mailer:
-    created:
-      unsubscribe: "Malaboni ĉi tiun temon"
   comments:
     notification:
       view: Vidi la diskuton
@@ -839,6 +843,8 @@ eo:
       sailed: "%{model_name} foriris el %{city}, %{region_abbreviation} %{country_alpha2} per ŝipo"
       trailer_closed: "%{model_name} estis en fermita postveturilo en %{city}, %{region_abbreviation} %{country_alpha2}"
       trailer_unloaded: "%{model_name} estis malŝarĝita en %{city}, %{region_abbreviation} %{country_alpha2}"
+  discussions:
+    description: "%{model_name} %{name}"
   dsdc:
     bols:
       broker_bol_failed: Ne eblis krei la PDF-on de la konosamento. Elŝutu ĝin poste el la sendaĵo.
@@ -972,6 +978,8 @@ eo:
     footer:
       trademarks:
         zip_code: ZIP Code™ estas varmarko de United States Postal Service.
+    mailer:
+      unsubscribe: Malaboni
     nav:
       toggle_sidebar: Baskuli navigadon
     sidebar:
@@ -983,6 +991,8 @@ eo:
   notifiers:
     comment_notifier:
       message: "%{name} komentis pri %{topic}"
+    tracking_event_notifier:
+      message: "%{model_name} %{load_id} %{event}, atendas aprobon"
   packagings:
     box:
       one: skatolo
@@ -1105,6 +1115,13 @@ eo:
   time:
     formats:
       tag: "%Y-%m-%d %H:%M %Z"
+  tracking:
+    tracking:
+      approve: Aprobi
+      unapproved: Neaprobita
+  tracking_event_mailer:
+    created:
+      view: Vidi spuradon
   unsubscribes:
     show:
       confirm: "Ĉu ĉesi ricevi retmesaĝojn pri “%{topic}”?"

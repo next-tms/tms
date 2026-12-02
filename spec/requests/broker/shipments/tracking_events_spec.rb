@@ -17,6 +17,13 @@ RSpec.describe('Broker::Shipments::TrackingEvents') do
 
     it { is_expected.to(have_http_status(:ok)) }
     it { expect(response.body).to(include(tracking_event.event.name.upcase_first)) }
+    it { expect(response.body).not_to(include("/tracking/#{tracking_event.id}/approval")) }
+
+    context 'when the tracking event is unapproved' do
+      let!(:tracking_event) { create(:tracking_event, :unapproved, shipment:) }
+
+      it { expect(response.body).to(include("/tracking/#{tracking_event.id}/approval")) }
+    end
   end
 
   describe 'GET /broker/shipments/:shipment_load_id/tracking/edit' do

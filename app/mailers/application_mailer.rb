@@ -14,4 +14,13 @@ class ApplicationMailer < ActionMailer::Base
     event.params[:email_delivery_error] = "#{error.class} | #{error}"
     event.save
   end
+
+  private
+
+  def unsubscribe_from(record)
+    @unsubscribe_url = unsubscribe_url(token: Subscription.new(contact: params[:recipient].contact, record:).token)
+
+    headers['List-Unsubscribe'] = "<#{@unsubscribe_url}>"
+    headers['List-Unsubscribe-Post'] = 'List-Unsubscribe=One-Click'
+  end
 end

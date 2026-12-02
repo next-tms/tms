@@ -1,0 +1,7 @@
+<% provide :signature, Setting.value!(:name) %>
+
+<p><b><%= @message %></b></p>
+
+<p><%= time(@tracking_event.at, @tracking_event.time_zone) %> · <%= @tracking_event.pretty_location %></p>
+
+<p><%= link_to t('.view'), @url %></p>

@@ -381,6 +381,8 @@ zh-TW:
         phone: 電話
       tracking_event:
         address: 地址
+        approved_at: 核准時間
+        approved_by: 核准人
         at: 時間
         city: 城市
         country_alpha2: 國家
@@ -781,6 +783,11 @@ zh-TW:
         missing_pro: 缺少追蹤號碼
       missing_pro:
         title: 缺少追蹤號碼
+      tracking_events:
+        approvals:
+          create:
+            failure: 無法核准追蹤事件
+            success: 追蹤事件已核准
     users:
       update:
         success: 使用者已成功更新
@@ -798,9 +805,6 @@ zh-TW:
       lane_changed: "託運人或收貨人的郵遞區號與已報價的貨運不同。請重新為貨運報價。"
       picked_up: "此貨運已取貨，因此無法變更或取消。"
       unbookable_rate: "運價報價「%{rate_quote_id}」無法預訂。它不明、已到期或已被預訂。"
-  comment_mailer:
-    created:
-      unsubscribe: "取消訂閱此主題"
   comments:
     notification:
       view: 查看討論
@@ -839,6 +843,8 @@ zh-TW:
       sailed: "%{model_name}已從 %{city}, %{region_abbreviation} %{country_alpha2} 搭船離開"
       trailer_closed: "%{model_name}位於 %{city}, %{region_abbreviation} %{country_alpha2} 的封閉拖車中"
       trailer_unloaded: "%{model_name}已在 %{city}, %{region_abbreviation} %{country_alpha2} 卸貨"
+  discussions:
+    description: "%{model_name} %{name}"
   dsdc:
     bols:
       broker_bol_failed: 無法建立提單 PDF。請稍後從貨運中下載。
@@ -972,6 +978,8 @@ zh-TW:
     footer:
       trademarks:
         zip_code: ZIP Code™ 是 United States Postal Service 的商標。
+    mailer:
+      unsubscribe: 取消訂閱
     nav:
       toggle_sidebar: 切換導覽
     sidebar:
@@ -983,6 +991,8 @@ zh-TW:
   notifiers:
     comment_notifier:
       message: "%{name} 留言於 %{topic}"
+    tracking_event_notifier:
+      message: "%{model_name} %{load_id} %{event}，等待核准"
   packagings:
     box:
       other: 箱
@@ -1087,6 +1097,13 @@ zh-TW:
   time:
     formats:
       tag: "%Y年%-m月%-d日 %H:%M %Z"
+  tracking:
+    tracking:
+      approve: 核准
+      unapproved: 未核准
+  tracking_event_mailer:
+    created:
+      view: 查看追蹤
   unsubscribes:
     show:
       confirm: "不再接收關於「%{topic}」的電子郵件？"

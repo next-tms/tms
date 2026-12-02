@@ -414,6 +414,8 @@ en:
         phone: Phone
       tracking_event:
         address: Address
+        approved_at: Approved
+        approved_by: Approved by
         at: Time
         city: City
         country_alpha2: Country
@@ -817,6 +819,11 @@ en:
         missing_pro: "Missing Tracking #"
       missing_pro:
         title: "Missing Tracking #"
+      tracking_events:
+        approvals:
+          create:
+            failure: Could not approve the tracking event
+            success: Tracking event approved
     users:
       update:
         success: Successfully Updated User
@@ -834,9 +841,6 @@ en:
       lane_changed: The shipper or consignee ZIP Code differs from the rated shipment. Rate the shipment again.
       picked_up: The shipment was already picked up, so it cannot be changed or canceled.
       unbookable_rate: Rate quote “%{rate_quote_id}” cannot be booked. It is unknown, expired, or already booked.
-  comment_mailer:
-    created:
-      unsubscribe: "Unsubscribe from this topic"
   comments:
     notification:
       view: View discussion
@@ -875,6 +879,8 @@ en:
       sailed: "%{model_name} left %{city}, %{region_abbreviation} %{country_alpha2} by ship"
       trailer_closed: "%{model_name} was in a closed trailer in %{city}, %{region_abbreviation} %{country_alpha2}"
       trailer_unloaded: "%{model_name} was unloaded in %{city}, %{region_abbreviation} %{country_alpha2}"
+  discussions:
+    description: "%{model_name} %{name}"
   documents:
     shipment:
       pro: PRO
@@ -1011,6 +1017,8 @@ en:
     footer:
       trademarks:
         zip_code: ZIP Code™ is a trademark of the United States Postal Service.
+    mailer:
+      unsubscribe: Unsubscribe
     nav:
       toggle_sidebar: Toggle navigation
     sidebar:
@@ -1022,6 +1030,8 @@ en:
   notifiers:
     comment_notifier:
       message: "%{name} commented on %{topic}"
+    tracking_event_notifier:
+      message: "%{model_name} %{load_id} %{event}, waiting for approval"
   packagings:
     box:
       one: box
@@ -1144,6 +1154,13 @@ en:
   time:
     formats:
       tag: "%b %-d, %Y, %-l:%M %p %Z"
+  tracking:
+    tracking:
+      approve: Approve
+      unapproved: Unapproved
+  tracking_event_mailer:
+    created:
+      view: View tracking
   unsubscribes:
     show:
       confirm: "Stop getting emails about “%{topic}”?"
