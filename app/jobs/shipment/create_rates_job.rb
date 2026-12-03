@@ -17,23 +17,21 @@ class Shipment::CreateRatesJob < ApplicationJob
                       end
 
     pool = Concurrent::FixedThreadPool.new(CONCURRENCY)
+    rates_stream = Shipment::RatesStream.new(shipment, user_type)
 
     futures = broker_carriers.map do |broker_carrier|
       Concurrent::Promises.future_on(pool) do
         Rails.application.executor.wrap do
-          rates = Shipment::RatesService.call(broker_carrier, shipment, declared_freight_classes:, save: true)
-
-          partial = ApplicationController.render(partial: 'rates_service/rates', locals: { shipment:, rates:, user_type: })
-          data = { html: partial, declared_freight_classes:, cost: rates.map(&:cost_cents).max }
-
-          ActionCable.server.broadcast("rates_channel_#{shipment.id}", data)
+          Shipment::RatesService.call(broker_carrier, shipment, declared_freight_classes:, save: true)
+          rates_stream.broadcast
         end
       end
     end
 
     futures.each(&:value!)
 
-    ActionCable.server.broadcast("rates_channel_#{shipment.id}", { finished: true })
+    Rails.cache.delete(Shipment::RatesStream.pending_key(shipment, shipment_fingerprint, declared_freight_classes))
+    rates_stream.broadcast
   ensure
     pool&.shutdown
   end

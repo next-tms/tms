@@ -7,32 +7,36 @@ RSpec.describe(Shipment::CreateRatesJob) do
 
   describe '#perform' do
     let(:broker_carriers) { create_list(:broker_carrier, 2) }
-    let(:channel) { "rates_channel_#{shipment.id}" }
+    let(:cache) { ActiveSupport::Cache::MemoryStore.new }
     let(:fingerprint) { shipment.fingerprint }
     let(:latch) { Concurrent::CountDownLatch.new(broker_carriers.size) }
+    let(:pending_key) { Shipment::RatesStream.pending_key(shipment, shipment.fingerprint, false) }
+    let(:rates_stream) { instance_double(Shipment::RatesStream, broadcast: nil) }
     let(:shipment) { create(:shipment) }
     let(:waits) { Concurrent::Array.new }
 
     before do
-      allow(ActionCable.server).to(receive(:broadcast))
-      allow(ApplicationController).to(receive(:render).and_return('<div></div>'))
+      allow(Rails).to(receive(:cache).and_return(cache))
+      allow(Shipment::RatesStream).to(receive(:new).and_return(rates_stream))
       allow(Shipment::RatesService).to(receive(:call)) do
         latch.count_down
         waits << latch.wait(1)
         []
       end
 
+      cache.write(pending_key, true)
       described_class.perform_now(shipment, fingerprint, :broker, false, broker_carriers.map(&:id))
     end
 
-    it { expect(ActionCable.server).to(have_received(:broadcast).with(channel, hash_including(:html)).twice) }
-    it { expect(ActionCable.server).to(have_received(:broadcast).with(channel, { finished: true })) }
+    it { expect(Shipment::RatesStream).to(have_received(:new).with(shipment, :broker)) }
+    it { expect(cache.exist?(pending_key)).to(be(false)) }
+    it { expect(rates_stream).to(have_received(:broadcast).exactly(3).times) }
     it { expect(waits).to(eq([true, true])) }
 
     context 'with a stale fingerprint' do
       let(:fingerprint) { 'stale' }
 
-      it { expect(ActionCable.server).not_to(have_received(:broadcast).with(channel, anything)) }
+      it { expect(Shipment::RatesStream).not_to(have_received(:new)) }
     end
   end
 end

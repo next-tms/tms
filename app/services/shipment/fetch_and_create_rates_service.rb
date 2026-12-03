@@ -45,6 +45,11 @@ class Shipment::FetchAndCreateRatesService
 
       @populate_rate_jobs_on_queue = true
 
+      Rails.cache.write(
+        Shipment::RatesStream.pending_key(shipment, shipment_fingerprint, declared_freight_classes),
+        true,
+        expires_in: 10.minutes
+      )
       Shipment::CreateRatesJob.perform_later(
         shipment,
         shipment_fingerprint,

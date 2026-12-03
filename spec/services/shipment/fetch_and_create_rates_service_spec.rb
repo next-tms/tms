@@ -30,17 +30,21 @@ RSpec.describe(Shipment::FetchAndCreateRatesService) do
     context 'when shipment has existing rates and has no rates for other broker carriers' do
       let(:broker_carrier) { create(:broker_carrier) }
       let(:broker_carrier2) { create(:broker_carrier) }
+      let(:cache) { ActiveSupport::Cache::MemoryStore.new }
+      let(:pending_key) { Shipment::RatesStream.pending_key(shipment, shipment_fingerprint, false) }
       let!(:rate) do
         create(:rate, shipment:, broker_carrier:, declared_freight_classes: false, shipment_fingerprint: shipment.fingerprint)
       end
 
       before do
+        allow(Rails).to(receive(:cache).and_return(cache))
         allow(shipment).to(receive(:valid_broker_carriers_for_quotation).with(user_type).and_return([broker_carrier, broker_carrier2]))
       end
 
       it { expect(subject.rates_declared_freight_classes_true).to(eq([])) }
       it { expect(subject.rates_declared_freight_classes_false).to(eq([rate])) }
       it { expect(subject.populate_rate_jobs_on_queue).to(be(true)) }
+      it { expect { subject }.to(change { cache.exist?(pending_key) }.from(false).to(true)) }
     end
   end
 
