@@ -6,6 +6,6 @@ FactoryBot.define do
     country_alpha2 { 'US' }
     event_code { 'picked_up' }
     region_iso31662 { 'US-CA' }
-    time_zone_name { TZInfo::Timezone.all_data_zone_identifiers.sample }
+    time_zone_name { 'America/Los_Angeles' }
   end
 end
