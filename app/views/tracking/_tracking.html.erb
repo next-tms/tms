@@ -21,14 +21,15 @@
       <th>Event</th>
     </thead>
     <tbody>
-      <% if shipment.tracking_events.where(event_code: 'delivered').none? && !shipment.delivered_at.blank? && !shipment.broker_carrier.blank? %>
+      <% tracking_events = current_user&.broker? ? shipment.tracking_events : shipment.tracking_events.visible %>
+      <% if tracking_events.where(event_code: 'delivered').none? && !shipment.delivered_at.blank? && !shipment.broker_carrier.blank? %>
         <tr>
           <td><%= time(shipment.delivered_at, shipment.receiver_address.time_zone) %>
           <td><%= shipment.receiver_address.locality %></td>
           <td>Delivered</td>
         </tr>
       <% end %>
-      <% if shipment.tracking_events.where(event_code: 'out_for_delivery').none? && !shipment.out_for_delivery_at.blank? %>
+      <% if tracking_events.where(event_code: 'out_for_delivery').none? && !shipment.out_for_delivery_at.blank? %>
         <tr>
           <td><%= time(shipment.out_for_delivery_at, shipment.receiver_address.time_zone) %>
           <td><%= shipment.receiver_address.locality %></td>
@@ -55,9 +56,8 @@
           <td>Appointment pending</td>
         </tr>
       <% end %>
-      <% if !shipment.tracking_events.blank? %>
-       <% shipment.tracking_events.order(at: :desc).each do |tracking_event| %>
-         <% next if !tracking_event.public? && !current_user.broker_customer.blank? %>
+      <% if !tracking_events.blank? %>
+       <% tracking_events.order(at: :desc).each do |tracking_event| %>
          <tr>
           <td><%= time(tracking_event.at, tracking_event.time_zone) %></td>
           <td>
@@ -67,11 +67,21 @@
               <%= tracking_event.pretty_location %>
             <% end %>
           </td>
-          <td><%= tracking_event.event.name.upcase_first %></td>
+          <td>
+            <%= tracking_event.event.name.upcase_first %>
+
+            <% unless tracking_event.approved? %>
+              <span class="badge text-bg-warning"><%= t('.unapproved') %></span>
+
+              <% if allowed_to?(:manage?, tracking_event) %>
+                <%= button_to t('.approve'), [:broker, shipment, tracking_event, :approval], class: 'btn btn-sm btn-outline-primary', form_class: 'd-inline' %>
+              <% end %>
+            <% end %>
+          </td>
          </tr>
        <% end %>
       <% end %>
-      <% if shipment.tracking_events.where(event_code: 'picked_up').none? && !shipment.picked_up_at.blank? && !shipment.broker_carrier.blank? %>
+      <% if tracking_events.where(event_code: 'picked_up').none? && !shipment.picked_up_at.blank? && !shipment.broker_carrier.blank? %>
         <tr>
           <td><%= time(shipment.picked_up_at, shipment.shipper_address.time_zone) %>
           <td><%= shipment.shipper_address.locality %></td>

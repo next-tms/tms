@@ -382,6 +382,8 @@ es:
         phone: Teléfono
       tracking_event:
         address: Dirección
+        approved_at: Aprobado
+        approved_by: Aprobado por
         at: Hora
         city: Ciudad
         country_alpha2: País
@@ -782,6 +784,11 @@ es:
         missing_pro: Sin n.º de seguimiento
       missing_pro:
         title: Sin n.º de seguimiento
+      tracking_events:
+        approvals:
+          create:
+            failure: No se pudo aprobar el evento de seguimiento
+            success: Evento de seguimiento aprobado
     users:
       update:
         success: Usuario actualizado correctamente
@@ -799,9 +806,6 @@ es:
       lane_changed: "El código postal del remitente o del destinatario difiere del envío cotizado. Vuelve a cotizar el envío."
       picked_up: "El envío ya se recogió, por lo que no se puede cambiar ni cancelar."
       unbookable_rate: "La cotización de tarifa “%{rate_quote_id}” no se puede reservar. Es desconocida, venció o ya se reservó."
-  comment_mailer:
-    created:
-      unsubscribe: "Cancelar la suscripción a este tema"
   comments:
     notification:
       view: Ver la conversación
@@ -840,6 +844,8 @@ es:
       sailed: "%{model_name} salió de %{city}, %{region_abbreviation} %{country_alpha2} por barco"
       trailer_closed: "%{model_name} estaba en un remolque cerrado en %{city}, %{region_abbreviation} %{country_alpha2}"
       trailer_unloaded: "%{model_name} se descargó en %{city}, %{region_abbreviation} %{country_alpha2}"
+  discussions:
+    description: "%{model_name} %{name}"
   dsdc:
     bols:
       broker_bol_failed: No se pudo crear el PDF del conocimiento de embarque. Descárgalo más tarde desde el envío.
@@ -973,6 +979,8 @@ es:
     footer:
       trademarks:
         zip_code: ZIP Code™ es una marca comercial del United States Postal Service.
+    mailer:
+      unsubscribe: Cancelar la suscripción
     nav:
       toggle_sidebar: Alternar navegación
     sidebar:
@@ -984,6 +992,8 @@ es:
   notifiers:
     comment_notifier:
       message: "%{name} comentó en %{topic}"
+    tracking_event_notifier:
+      message: "%{model_name} %{load_id} %{event}, pendiente de aprobación"
   packagings:
     box:
       one: caja
@@ -1106,6 +1116,13 @@ es:
   time:
     formats:
       tag: "%-d %b %Y, %H:%M %Z"
+  tracking:
+    tracking:
+      approve: Aprobar
+      unapproved: Sin aprobar
+  tracking_event_mailer:
+    created:
+      view: Ver seguimiento
   unsubscribes:
     show:
       confirm: "¿Dejar de recibir correos sobre “%{topic}”?"

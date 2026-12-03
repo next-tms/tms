@@ -25,6 +25,14 @@ RSpec.describe('Unsubscribes') do
 
       it { is_expected.to(have_http_status(:not_found)) }
     end
+
+    context 'with a shipment discussion token' do
+      let(:shipment) { create(:shipment) }
+      let(:token) { Subscription.new(contact:, record: shipment.discussion).token }
+
+      it { is_expected.to(have_http_status(:ok)) }
+      it { expect(response.body).to(include(shipment.discussion.discussable_topic_description)) }
+    end
   end
 
   describe 'POST /unsubscribe' do

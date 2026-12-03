@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_29_184721) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_29_185402) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_stat_statements"
@@ -893,7 +893,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_184721) do
     t.datetime "updated_at", null: false
     t.bigint "user_id"
     t.string "event_code", null: false
+    t.datetime "approved_at"
+    t.bigint "approved_by_id"
     t.index ["address_id"], name: "index_tracking_events_on_address_id"
+    t.index ["approved_at"], name: "index_tracking_events_on_approved_at"
+    t.index ["approved_by_id"], name: "index_tracking_events_on_approved_by_id"
     t.index ["country_alpha2"], name: "index_tracking_events_on_country_alpha2"
     t.index ["event_code"], name: "index_tracking_events_on_event_code"
     t.index ["region_iso31662"], name: "index_tracking_events_on_region_iso31662"
@@ -1043,6 +1047,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_184721) do
   add_foreign_key "tracking_events", "shipments"
   add_foreign_key "tracking_events", "terminals"
   add_foreign_key "tracking_events", "users"
+  add_foreign_key "tracking_events", "users", column: "approved_by_id"
   add_foreign_key "upcharge_rules", "broker_customers"
   add_foreign_key "users", "contacts"
 end

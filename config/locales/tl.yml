@@ -382,6 +382,8 @@ tl:
         phone: Telepono
       tracking_event:
         address: Address
+        approved_at: Inaprubahan
+        approved_by: Inaprubahan ni
         at: Oras
         city: Lungsod
         country_alpha2: Bansa
@@ -782,6 +784,11 @@ tl:
         missing_pro: Walang Tracking Number
       missing_pro:
         title: Walang Tracking Number
+      tracking_events:
+        approvals:
+          create:
+            failure: Hindi naaprubahan ang tracking event
+            success: Naaprubahan ang tracking event
     users:
       update:
         success: Matagumpay na Na-update ang User
@@ -799,9 +806,6 @@ tl:
       lane_changed: "Iba ang ZIP Code ng shipper o consignee sa kargamentong na-rate. I-rate muli ang kargamento."
       picked_up: "Na-pickup na ang kargamento, kaya hindi na ito mababago o makakansela."
       unbookable_rate: "Hindi ma-book ang rate quote na “%{rate_quote_id}”. Hindi ito kilala, expired na, o naka-book na."
-  comment_mailer:
-    created:
-      unsubscribe: "Mag-unsubscribe sa paksang ito"
   comments:
     notification:
       view: Tingnan ang usapan
@@ -840,6 +844,8 @@ tl:
       sailed: "Umalis ang %{model_name} sa %{city}, %{region_abbreviation} %{country_alpha2} sakay ng barko"
       trailer_closed: "Nasa saradong trailer ang %{model_name} sa %{city}, %{region_abbreviation} %{country_alpha2}"
       trailer_unloaded: "Naibaba ang %{model_name} sa %{city}, %{region_abbreviation} %{country_alpha2}"
+  discussions:
+    description: "%{model_name} %{name}"
   dsdc:
     bols:
       broker_bol_failed: Hindi magawa ang PDF ng bill of lading. I-download ito mamaya mula sa kargamento.
@@ -973,6 +979,8 @@ tl:
     footer:
       trademarks:
         zip_code: Ang ZIP Code™ ay isang trademark ng United States Postal Service.
+    mailer:
+      unsubscribe: Mag-unsubscribe
     nav:
       toggle_sidebar: I-toggle ang nabigasyon
     sidebar:
@@ -984,6 +992,8 @@ tl:
   notifiers:
     comment_notifier:
       message: "Nagkomento si %{name} sa %{topic}"
+    tracking_event_notifier:
+      message: "%{model_name} %{load_id} %{event}, naghihintay ng pag-apruba"
   packagings:
     box:
       one: kahon
@@ -1106,6 +1116,13 @@ tl:
   time:
     formats:
       tag: "%b %-d, %Y, %-l:%M %p %Z"
+  tracking:
+    tracking:
+      approve: Aprubahan
+      unapproved: Hindi pa naaprubahan
+  tracking_event_mailer:
+    created:
+      view: Tingnan ang tracking
   unsubscribes:
     show:
       confirm: "Ihinto ang pagtanggap ng email tungkol sa “%{topic}”?"

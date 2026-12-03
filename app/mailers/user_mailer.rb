@@ -84,6 +84,7 @@ class UserMailer < ApplicationMailer
 
   def send_shipment_updated(shipment, method_name)
     recipient = params[:recipient] ? "#{params[:recipient].full_name} <#{params[:recipient].email}>" : to(shipment, method_name)
+    unsubscribe_from(shipment.discussion) if params[:recipient] && shipment.discussion
 
     mail(from: from(shipment), reply_to:, to: recipient, subject: [who_performed, @subject].join(' '))
   end

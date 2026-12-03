@@ -112,6 +112,7 @@ module TransponderService
       now = Time.current.in_time_zone(at.time_zone)
       at = now if at == now.beginning_of_day
       tracking_event.at ||= at # keep original time since it may have already been hacked
+      tracking_event.approved_at ||= Time.current if automatically_update_shipment_tracking_based_on_carrier_apis?
 
       tracking_event.assign_attributes(
         api_request: transponder_tracking[:request],
@@ -134,28 +135,11 @@ module TransponderService
         tracking_event.save!
       end
 
-      return unless automatically_update_shipment_tracking_based_on_carrier_apis?
-
-      update_shipment_base_from_tracking_event_code!(tracking_event)
+      tracking_event.apply_to_shipment if tracking_event.approved?
     end
 
     def transponder_tracking
       @transponder_tracking ||= TransponderService.query(:fetch_tracking, shipment.broker_carrier, shipment)
-    end
-
-    def update_shipment_base_from_tracking_event_code!(tracking_event)
-      case tracking_event.event_code
-      when 'delivered'
-        shipment.delivered_at ||= tracking_event.at
-      when 'departed_origin_terminal'
-        shipment.departed_origin_terminal_at ||= tracking_event.at
-      when 'out_for_delivery'
-        shipment.out_for_delivery_at ||= tracking_event.at
-      when 'pending_delivery_appointment'
-        shipment.pending_appointment_since ||= tracking_event.at
-      when 'picked_up'
-        shipment.picked_up_at ||= tracking_event.at
-      end
     end
   end
 end

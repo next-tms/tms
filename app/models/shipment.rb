@@ -552,7 +552,10 @@ class Shipment < ApplicationRecord
       end
     end
 
-    User.distinct.active.where(id: user_ids)
+    users = User.distinct.active.where(id: user_ids)
+    return users if discussion.blank?
+
+    users.where.not(id: User.where(contact_id: discussion.subscriptions.canceled.select(:contact_id)).select(:id))
   end
 
   private
