@@ -1,11 +1,12 @@
 <% provide :title, "Find Rates — Load #{@shipment.load_id}" %>
 
 <%= render 'member_header' %>
-<div data-controller="rates">
+<div>
+  <%= turbo_stream_from @shipment, :rates, current_user.type, channel: RatesChannel %>
   <h4>Find Rates</h4>
 
   <% if @populate_rate_jobs_on_queue %>
-    <div class="alert alert-success d-flex justify-content-between" data-rates-target="loading">
+    <div class="alert alert-success d-flex justify-content-between" id="rates_loading">
       <h5>Fetching Rates  </h5>
       <span class="spinner-border" role="status">
         <span class="sr-only">Loading...</span>
@@ -40,7 +41,7 @@
             <% end %>
           </tr>
         </thead>
-        <tbody id="rates_false" data-rates-target="ratesContainer" data-shipment-id="<%= @shipment.id %>">
+        <tbody id="rates_false">
           <% if @rates_declared_freight_classes_false %>
             <%= render 'rates_service/rates', rates: @rates_declared_freight_classes_false, shipment: @shipment, user_type: current_user.type %>
           <% end %>
@@ -76,7 +77,7 @@
                   <% end %>
                 </tr>
               </thead>
-              <tbody id="rates_<%= declared_freight_classes %>" data-rates-target="ratesContainer" data-shipment-id="<%= @shipment.id %>">
+              <tbody id="rates_<%= declared_freight_classes %>">
                 <% existing_rates = instance_variable_get("@rates_declared_freight_classes_#{declared_freight_classes}") %>
                 <% if existing_rates.present? %>
                   <%= render 'rates_service/rates', rates: existing_rates, shipment: @shipment, user_type: current_user.type %>
