@@ -465,20 +465,12 @@ class Shipment < ApplicationRecord
     @longest_dimension = [longest_l, longest_w].max
   end
 
-  # Return Item for each physical item with `quantity = 1`
   def flattened_items
-    return @flattened_items if @flattened_items
+    @flattened_items ||= items.flat_map do |item|
+      weight = item.quantity > 1 ? item.weight.to_f / item.quantity : item.weight
 
-    @flattened_items = []
-    items.each do |item|
-      item.quantity.times do
-        new_item = item.dup
-        new_item.quantity = 1
-        new_item.weight = item.weight.to_f / item.quantity if item.quantity > 1
-        @flattened_items << new_item
-      end
+      Array.new(item.quantity) { item.dup.tap { |flattened_item| flattened_item.assign_attributes(quantity: 1, weight:) } }
     end
-    @flattened_items
   end
 
   def accessible_by?(user)

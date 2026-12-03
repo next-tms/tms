@@ -582,6 +582,32 @@ RSpec.describe(Shipment) do
     end
   end
 
+  describe '#flattened_items' do
+    subject(:flattened_items) { loaded_shipment.flattened_items }
+
+    let(:cached_while_loading) { [] }
+    let(:loaded_shipment) { described_class.find(shipment.id) }
+    let(:shipment) { create(:shipment) }
+
+    before do
+      create(:item, quantity: 3, shipment:, weight: 300)
+
+      allow(loaded_shipment).to(receive(:items).and_wrap_original do |original|
+        cached_while_loading << loaded_shipment.instance_variable_get(:@flattened_items)
+        original.call
+      end)
+    end
+
+    it { expect(flattened_items.map(&:quantity)).to(eq([1, 1, 1])) }
+    it { expect(flattened_items.map(&:weight)).to(eq([100, 100, 100])) }
+
+    context 'when another thread reads the items while they load' do
+      before { loaded_shipment.flattened_items }
+
+      it { expect(cached_while_loading).to(eq([nil])) }
+    end
+  end
+
   describe '#late?' do
     subject { shipment.late? }
 
