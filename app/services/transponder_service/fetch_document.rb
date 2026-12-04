@@ -28,9 +28,11 @@ module TransponderService
 
       response = TransponderService.query(:fetch_document, shipment.broker_carrier, shipment, document_type:)
 
-      return false if response[:document].blank?
+      parts = response.dig(:document, :parts)
 
-      attach_document(response[:document])
+      return false if parts.blank?
+
+      attach_document(parts)
       deliver_mail_to_contacts
 
       shipment.problematic!
@@ -44,18 +46,12 @@ module TransponderService
       @attachment ||= shipment.public_send("carrier_#{document_type}")
     end
 
-    def attach_document(transponder_document)
-      content_type = transponder_document[:content_type]
-      io = StringIO.new(Base64.decode64(transponder_document[:data_base64]))
+    def attach_document(parts)
+      content_type = parts.one? ? parts.first[:content_type] : 'application/pdf'
+      data = parts.one? ? Base64.decode64(parts.first[:data_base64]) : PDFService.convert(*files(parts))
+      blob = ActiveStorage::Blob.create_and_upload!(content_type:, filename: filename(content_type), io: StringIO.new(data))
 
-      basename = [shipment.load_id, document_type.to_s.upcase, '(Carrier)'].join(' ')
-      ext = Rack::Mime::MIME_TYPES.invert[content_type]
-      filename = [basename, ext].join('.')
-
-      blob = ActiveStorage::Blob.create_and_upload!(io:, filename:, content_type:)
       attachment.attach(blob)
-
-      shipment.problematic!
     end
 
     def deliver_mail_to_contacts
@@ -76,6 +72,13 @@ module TransponderService
 
         ContactMailer.public_send(type, from_user: nil, to_contact: contact, shipment:).deliver_later
       end
+    end
+
+    def extension(content_type) = Mime::Type.lookup(content_type).symbol
+    def filename(content_type) = "#{[shipment.load_id, document_type.to_s.upcase, '(Carrier)'].join(' ')}.#{extension(content_type)}"
+
+    def files(parts)
+      parts.map.with_index(1) { |part, index| [Base64.decode64(part[:data_base64]), "#{index}.#{extension(part[:content_type])}"] }
     end
   end
 end

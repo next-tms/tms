@@ -12,8 +12,10 @@ module GraphQLClient
             trackingNumber: $trackingNumber
           ) {
             document {
-              contentType
-              dataBase64
+              parts {
+                contentType
+                dataBase64
+              }
             }
             request
             error
