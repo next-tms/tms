@@ -2127,6 +2127,73 @@
           "possibleTypes": null
         },
         {
+          "kind": "OBJECT",
+          "name": "Document",
+          "description": null,
+          "fields": [
+            {
+              "name": "contentType",
+              "description": null,
+              "args": [],
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              },
+              "isDeprecated": true,
+              "deprecationReason": "Use `parts`"
+            },
+            {
+              "name": "dataBase64",
+              "description": null,
+              "args": [],
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              },
+              "isDeprecated": true,
+              "deprecationReason": "Use `parts`"
+            },
+            {
+              "name": "parts",
+              "description": "Files of the document in order, such as one image per page",
+              "args": [],
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "OBJECT",
+                      "name": "File",
+                      "ofType": null
+                    }
+                  }
+                }
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            }
+          ],
+          "inputFields": null,
+          "interfaces": [],
+          "enumValues": null,
+          "possibleTypes": null
+        },
+        {
           "kind": "ENUM",
           "name": "DocumentCategory",
           "description": null,
@@ -2160,7 +2227,7 @@
               "args": [],
               "type": {
                 "kind": "OBJECT",
-                "name": "File",
+                "name": "Document",
                 "ofType": null
               },
               "isDeprecated": false,
@@ -6990,7 +7057,7 @@
               "args": [],
               "type": {
                 "kind": "OBJECT",
-                "name": "File",
+                "name": "Document",
                 "ofType": null
               },
               "isDeprecated": false,
@@ -7912,7 +7979,7 @@
         {
           "kind": "ENUM",
           "name": "PackagingCategory",
-          "description": "See https://github.com/next-tms/freight_kit/blob/v0.1.28/lib/freight_kit/packaging.rb",
+          "description": "See https://github.com/next-tms/freight_kit/blob/v0.1.31/lib/freight_kit/packaging.rb",
           "fields": null,
           "inputFields": null,
           "interfaces": null,

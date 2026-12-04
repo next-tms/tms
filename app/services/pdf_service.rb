@@ -4,6 +4,14 @@ module PDFService
       ENV.fetch('GOTENBERG_URL', 'http://localhost:4683')
     end
 
+    def convert(*files)
+      result = Gotenberg::Libreoffice.call(gotenberg_url) { |doc| doc.merge.convert(*files) }
+
+      raise result.exception unless result.success?
+
+      result.to_binary
+    end
+
     def merge(*paths)
       return File.binread(paths[0]) if paths.count == 1
 
