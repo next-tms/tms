@@ -1,6 +1,10 @@
 require 'rails_helper'
 
 RSpec.describe(DocumentableService::Shipment::CreateBrokerBOLJob) do
+  describe '.queue_name' do
+    it { expect(described_class.queue_name).to(eq('high_priority')) }
+  end
+
   describe '.render' do
     let(:shipment) { build(:shipment) }
 

@@ -11,6 +11,10 @@ RSpec.describe(DocumentableService::Shipment::CreateBrokerEBOLJob) do
     allow(EBOL::Exporter).to(receive(:call).with(shipment).and_return(document))
   end
 
+  describe '.queue_name' do
+    it { expect(described_class.queue_name).to(eq('high_priority')) }
+  end
+
   describe '.render' do
     subject { described_class.render(shipment) }
 

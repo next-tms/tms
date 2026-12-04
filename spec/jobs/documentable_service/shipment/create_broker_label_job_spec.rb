@@ -1,6 +1,10 @@
 require 'rails_helper'
 
 RSpec.describe(DocumentableService::Shipment::CreateBrokerLabelJob) do
+  describe '.queue_name' do
+    it { expect(described_class.queue_name).to(eq('high_priority')) }
+  end
+
   describe '.render' do
     let(:items) { [build(:item, packaging_code: 'pallet', quantity: 2)] }
     let(:pro) { nil }
