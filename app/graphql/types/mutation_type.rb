@@ -6,5 +6,6 @@ module Types
     field :fetch_rates, mutation: Mutations::FetchRates
     field :quote_create, mutation: Mutations::QuoteCreate
     field :shipment_create, mutation: Mutations::ShipmentCreate
+    field :update_shipment, mutation: Mutations::UpdateShipment
   end
 end

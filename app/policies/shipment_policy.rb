@@ -45,6 +45,7 @@ class ShipmentPolicy < ApplicationPolicy
   def index? = broker? || customer?
 
   def manage?
+    return false if record.blank?
     return true if record.accessible_by?(authorizable)
     return broker_party? if broker?
 

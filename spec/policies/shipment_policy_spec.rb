@@ -117,6 +117,12 @@ RSpec.describe(ShipmentPolicy) do
 
       it { is_expected.to(be(false)) }
     end
+
+    context 'when the record is nil' do
+      let(:shipment) { nil }
+
+      it { is_expected.to(be(false)) }
+    end
   end
 
   describe '#view?' do
