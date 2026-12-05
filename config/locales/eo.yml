@@ -781,6 +781,8 @@ eo:
         missing_pro: Mankas spurnumero
       missing_pro:
         title: Mankas spurnumero
+      upload_document:
+        failure: Elektu dosieron por alŝuti
     users:
       update:
         success: Uzanto sukcese ĝisdatigita

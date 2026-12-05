@@ -781,6 +781,8 @@ zh-TW:
         missing_pro: 缺少追蹤號碼
       missing_pro:
         title: 缺少追蹤號碼
+      upload_document:
+        failure: 請選擇要上傳的檔案
     users:
       update:
         success: 使用者已成功更新

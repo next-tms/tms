@@ -197,6 +197,14 @@ RSpec.describe(Broker::ShipmentsController) do
 
     it { is_expected.to(redirect_to(documents_broker_shipment_path(shipment))) }
     it { expect(shipment.reload.carrier_pod).to(be_attached) }
+
+    context 'without a document' do
+      let(:document) { nil }
+
+      it { is_expected.to(redirect_to(documents_broker_shipment_path(shipment))) }
+      it { expect(flash[:error]).to(be_present) }
+      it { expect(shipment.reload.carrier_pod).not_to(be_attached) }
+    end
   end
 
   describe 'GET #show' do

@@ -1,6 +1,6 @@
 <%= bootstrap_form_with(model: [:broker, @shipment], url: upload_document_broker_shipment_path, class: 'row') do |f| %>
   <div class="col-auto">
-    <%= f.file_field :document, hide_label: true %>
+    <%= f.file_field :document, hide_label: true, required: true %>
     <%= f.hidden_field :document_type, value: document_type %>
   </div>
 
