@@ -12,6 +12,7 @@ class Item < ApplicationRecord
   validate :validate_declared_freight_class
 
   validates :desc, :quantity, :weight, presence: true
+  validates :h, :l, :w, allow_nil: true, numericality: { only_integer: true, greater_than: 0 }
   validates :nmfc, allow_blank: true, format: { with: /\d{4,5}(-\d{1,2})?/ }
   validates :quantity, :weight, numericality: { only_integer: true, greater_than: 0 }
 
@@ -82,9 +83,10 @@ class Item < ApplicationRecord
   end
 
   def density(rounded:)
-    return unless [l, w, h, quantity].all?(&:present?)
+    cubic_ft = cubic_ft(rounded: false)
+    return unless quantity.present? && cubic_ft&.positive?
 
-    value = (weight.to_f / quantity) / cubic_ft(rounded: false)
+    value = (weight.to_f / quantity) / cubic_ft
     return value unless rounded
 
     value.ceil

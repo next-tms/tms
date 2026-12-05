@@ -31,6 +31,28 @@ RSpec.describe(Item) do
     end
   end
 
+  describe '#density' do
+    it { expect(item.density(rounded: false)).to(eq(50.0)) }
+
+    context 'when a dimension is missing' do
+      before { item.h = nil }
+
+      it { expect(item.density(rounded: false)).to(be_nil) }
+    end
+
+    context 'when a dimension is zero' do
+      before { item.h = 0 }
+
+      it { expect(item.density(rounded: true)).to(be_nil) }
+    end
+
+    context 'when rounded' do
+      before { item.weight = 51 }
+
+      it { expect(item.density(rounded: true)).to(eq(51)) }
+    end
+  end
+
   describe '#measured_h' do
     it { expect(item.measured_h).to(eq(Measured::Length.new(12, :in))) }
 
@@ -133,6 +155,9 @@ RSpec.describe(Item) do
   describe 'validations' do
     it { is_expected.to(allow_values(nil, '', '12345', '1234-5').for(:nmfc)) }
     it { is_expected.not_to(allow_value('123').for(:nmfc).with_message('is not in the correct format')) }
+    it { is_expected.to(validate_numericality_of(:h).allow_nil.only_integer.is_greater_than(0)) }
+    it { is_expected.to(validate_numericality_of(:l).allow_nil.only_integer.is_greater_than(0)) }
+    it { is_expected.to(validate_numericality_of(:w).allow_nil.only_integer.is_greater_than(0)) }
     it { is_expected.to(validate_presence_of(:packaging_code)) }
 
     context 'with an unknown packaging code' do
