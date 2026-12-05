@@ -1,5 +1,5 @@
 module Tools
   class CreateShipment < MutationTool
-    root_field :shipment_create
+    root_field :create_shipment
   end
 end

@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe(Mutations::QuoteCreate) do
+RSpec.describe(Mutations::CreateQuote) do
   subject(:result) { TMSSchema.execute(query, context: { authorizable: }, variables:).to_h }
 
   let(:authorizable) { create(:customer_user, companyable: broker_customer) }
@@ -8,12 +8,12 @@ RSpec.describe(Mutations::QuoteCreate) do
   let(:accessorial_codes) { ['liftgate_delivery'] }
   let(:broker_carrier) { create(:broker_carrier, carrier: create(:carrier, scac: 'ABCD')) }
   let(:broker_customer) { create(:broker_customer) }
-  let(:data) { result.dig('data', 'quoteCreate') }
+  let(:data) { result.dig('data', 'createQuote') }
   let(:new_rate) { build(:rate, broker_carrier:, cost_cents: 12_345, cost_currency: 'USD') }
   let(:query) do
     <<~GRAPHQL
-      mutation($input: QuoteCreateInput!) {
-        quoteCreate(input: $input) {
+      mutation($input: CreateQuoteInput!) {
+        createQuote(input: $input) {
           rates { #{rate_fields} }
           shipment { loadId receiverAddress { city street } shipperAddress { city zipCode } }
         }

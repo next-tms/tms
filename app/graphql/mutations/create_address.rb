@@ -1,5 +1,5 @@
 module Mutations
-  class AddressCreate < BaseMutation
+  class CreateAddress < BaseMutation
     argument :address_input, Types::AddressInputObject, required: true
 
     field :address, Types::AddressType, null: true

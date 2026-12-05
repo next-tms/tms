@@ -9,9 +9,9 @@ RSpec.describe(Types::BaseField) do
     it { is_expected.to(eq(Types::Translation.call(:fields, :query, :shipment))) }
 
     context 'with a mutation field' do
-      let(:field) { Types::MutationType.get_field('quoteCreate') }
+      let(:field) { Types::MutationType.get_field('createQuote') }
 
-      it { is_expected.to(eq(Types::Translation.call(:fields, :mutation, :quote_create))) }
+      it { is_expected.to(eq(Types::Translation.call(:fields, :mutation, :create_quote))) }
     end
 
     context 'without a translation' do

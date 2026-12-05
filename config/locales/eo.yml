@@ -927,10 +927,10 @@ eo:
       rate_limited: Tro da petoj. Atendu la nombron da sekundoj en la kapo Retry-After, poste reprovu.
     fields:
       mutation:
-        address_create: Krei adreson
+        create_address: Krei adreson
+        create_quote: Krei prezoferton por itinero kaj ĝiaj pakaĵoj, poste akiri tarifojn de transportistoj por ĝi
+        create_shipment: Mendi tarifon de prezoferto kiel %{shipment}
         fetch_rates: Akiri tarifojn de transportistoj por ekzistanta %{shipment} laŭ ĝia ŝarĝo-ID
-        quote_create: Krei prezoferton por itinero kaj ĝiaj pakaĵoj, poste akiri tarifojn de transportistoj por ĝi
-        shipment_create: Mendi tarifon de prezoferto kiel %{shipment}
       query:
         bill: Akiri la %{payment_transaction} kun la donita ID
         bills: Serĉi %{payment_transactions} kun nedevigaj filtriloj, ordigo kaj paĝigo

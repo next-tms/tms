@@ -928,10 +928,10 @@ es:
       rate_limited: Demasiadas solicitudes. Espera la cantidad de segundos del encabezado Retry-After y vuelve a intentarlo.
     fields:
       mutation:
-        address_create: Crear una dirección
+        create_address: Crear una dirección
+        create_quote: Crear una cotización para una ruta y sus bultos, y luego obtener tarifas de transportistas para ella
+        create_shipment: Reservar una tarifa de cotización como %{shipment}
         fetch_rates: Obtener tarifas de transportistas para una %{shipment} existente por su ID de carga
-        quote_create: Crear una cotización para una ruta y sus bultos, y luego obtener tarifas de transportistas para ella
-        shipment_create: Reservar una tarifa de cotización como %{shipment}
       query:
         bill: Obtener la %{payment_transaction} con el ID indicado
         bills: Buscar %{payment_transactions} con filtros, orden y paginación opcionales

@@ -927,10 +927,10 @@ zh-CN:
       rate_limited: 请求过多。请等待 Retry-After 请求头中的秒数后重试。
     fields:
       mutation:
-        address_create: 创建地址
+        create_address: 创建地址
+        create_quote: 为线路及其包裹创建报价，然后获取承运商运价
+        create_shipment: 将报价运价预订为%{shipment}
         fetch_rates: 按货运编号获取现有%{shipment}的承运商运价
-        quote_create: 为线路及其包裹创建报价，然后获取承运商运价
-        shipment_create: 将报价运价预订为%{shipment}
       query:
         bill: 获取指定 ID 的%{payment_transaction}
         bills: 使用可选的筛选、排序和分页搜索%{payment_transactions}
