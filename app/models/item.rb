@@ -179,7 +179,7 @@ class Item < ApplicationRecord
   private
 
   def prettify_desc
-    self.desc = desc.titleize if (desc == desc.downcase) || (desc == desc.upcase)
+    self.desc = TitleCase.call(desc) if (desc == desc.downcase) || (desc == desc.upcase)
   end
 
   def validate_declared_freight_class

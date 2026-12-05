@@ -219,6 +219,11 @@ RSpec.describe(Address) do
     end
   end
 
+  describe '#street' do
+    it { expect(described_class.new(street: '1855 HORMEL DR').street).to(eq('1855 Hormel Dr')) }
+    it { expect(described_class.new(street: '1855 Hormel Dr').street).to(eq('1855 Hormel Dr')) }
+  end
+
   describe '#time_zone' do
     let(:address) { build(:address, time_zone_name: 'America/Chicago') }
 
