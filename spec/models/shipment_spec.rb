@@ -251,6 +251,24 @@ RSpec.describe(Shipment) do
     end
   end
 
+  describe '#destroy_stale_rates' do
+    let(:applied_rate) { create(:rate, shipment:) }
+    let(:current_rate) { create(:rate, shipment:) }
+    let(:pickup) { create(:pickup, shipment:) }
+    let(:shipment) { create(:shipment) }
+    let(:stale_rate) { create(:rate, shipment:) }
+
+    before do
+      pickup
+      stale_rate
+      shipment.update!(applied_rate:, value_cents: shipment.value_cents + 100)
+      current_rate
+      shipment.destroy_stale_rates
+    end
+
+    it { expect(shipment.rates.reload).to(contain_exactly(applied_rate, current_rate, pickup.rate)) }
+  end
+
   describe 'helpers' do
     let(:accessorial) { build(:accessorial, code: 'DLIF', name: 'Liftgate', transponder_code: 'liftgate_delivery') }
     let(:pallet_item) { instance_double(Item) }
