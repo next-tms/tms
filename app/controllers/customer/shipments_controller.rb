@@ -192,7 +192,7 @@ class Customer::ShipmentsController < Customer::CustomerController
   def quote
     authorize!(@shipment, to: :manage?)
 
-    Shipment::ResetRatesService.call(@shipment, force_reset: params[:force].present?)
+    @shipment.destroy_stale_rates
     @shipment.rates.errored.destroy_all
 
     service = Shipment::FetchAndCreateRatesService

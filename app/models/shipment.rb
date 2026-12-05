@@ -316,6 +316,10 @@ class Shipment < ApplicationRecord
     broker_carrier.carrier.acts_as_broker? ? tracking_carrier : broker_carrier.carrier
   end
 
+  def destroy_stale_rates
+    rates.where.not(id: [applied_rate_id, *pickups.pluck(:rate_id)].compact).where.not(shipment_fingerprint: fingerprint).destroy_all
+  end
+
   def dispatcher_full_name = dispatcher&.full_name
 
   def dispatch_incomplete?
