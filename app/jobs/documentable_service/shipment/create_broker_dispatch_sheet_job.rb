@@ -1,6 +1,7 @@
 module DocumentableService
   class Shipment::CreateBrokerDispatchSheetJob < ApplicationJob
     queue_as :high_priority
+    retry_on Gotenberg::TransformError, attempts: 3, wait: :polynomially_longer
 
     def perform(shipment)
       content_type = 'application/pdf'

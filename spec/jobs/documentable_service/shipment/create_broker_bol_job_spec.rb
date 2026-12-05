@@ -12,4 +12,17 @@ RSpec.describe(DocumentableService::Shipment::CreateBrokerBOLJob) do
 
     it { expect(described_class.render(shipment)).to(eq('%PDF-1.7')) }
   end
+
+  describe '#perform' do
+    let(:shipment) { create(:shipment) }
+
+    context 'when Gotenberg fails' do
+      before do
+        allow(PDFService::Renderer).to(receive(:call).and_raise(Gotenberg::TransformError))
+        described_class.perform_now(shipment)
+      end
+
+      it { expect(described_class).to(have_been_enqueued.with(shipment)) }
+    end
+  end
 end
