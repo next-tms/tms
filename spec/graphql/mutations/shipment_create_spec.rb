@@ -132,7 +132,7 @@ RSpec.describe(Mutations::ShipmentCreate) do
     it { expect(result['errors'].first['extensions']).to(eq('code' => 'BOOKED')) }
   end
 
-  context 'when the details are invalid' do
+  context 'when the attributes are invalid' do
     let(:variables) { { input: super()[:input].merge(pickupOn: '2000-01-01') } }
 
     before do
