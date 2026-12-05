@@ -1,5 +1,5 @@
 module Mutations
-  class ShipmentCreate < ShipmentMutation
+  class CreateShipment < ShipmentMutation
     include Mutations::Concerns::Rateable
 
     argument :rate_id, ID, required: true

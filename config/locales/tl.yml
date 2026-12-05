@@ -928,10 +928,10 @@ tl:
       rate_limited: Masyadong maraming request. Maghintay ng bilang ng segundo sa Retry-After header, pagkatapos ay subukang muli.
     fields:
       mutation:
-        address_create: Gumawa ng address
+        create_address: Gumawa ng address
+        create_quote: Gumawa ng quote para sa isang ruta at mga package nito, pagkatapos ay kunin ang mga rate ng carrier para dito
+        create_shipment: I-book ang isang rate ng quote bilang %{shipment}
         fetch_rates: Kunin ang mga rate ng carrier para sa isang umiiral na %{shipment} gamit ang load ID nito
-        quote_create: Gumawa ng quote para sa isang ruta at mga package nito, pagkatapos ay kunin ang mga rate ng carrier para dito
-        shipment_create: I-book ang isang rate ng quote bilang %{shipment}
       query:
         bill: Kunin ang %{payment_transaction} na may ibinigay na ID
         bills: Maghanap ng %{payment_transactions} gamit ang opsyonal na filter, pag-uuri, at pagination

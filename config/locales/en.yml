@@ -966,10 +966,10 @@ en:
       rate_limited: Too many requests. Wait for the number of seconds in the Retry-After header, then try again.
     fields:
       mutation:
-        address_create: Create an address
+        create_address: Create an address
+        create_quote: Create a quote for a lane and its packages, then fetch carrier rates for it
+        create_shipment: Book a quote rate as a %{shipment}
         fetch_rates: Fetch carrier rates for an existing %{shipment} by its load ID
-        quote_create: Create a quote for a lane and its packages, then fetch carrier rates for it
-        shipment_create: Book a quote rate as a %{shipment}
       query:
         bill: Get the %{payment_transaction} with the given ID
         bills: Search %{payment_transactions} with optional filters, sorting, and pagination

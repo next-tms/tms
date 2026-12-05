@@ -23,7 +23,7 @@ RSpec.describe(Tools::ArgumentSchema) do
   end
 
   describe '.property_name' do
-    subject { described_class.property_name(Mutations::QuoteCreate.input_type.arguments.fetch('customerId')) }
+    subject { described_class.property_name(Mutations::CreateQuote.input_type.arguments.fetch('customerId')) }
 
     it { is_expected.to(eq(:customer_id)) }
   end

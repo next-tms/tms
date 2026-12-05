@@ -1,5 +1,5 @@
 module Mutations
-  class QuoteCreate < BaseMutation
+  class CreateQuote < BaseMutation
     include Mutations::Concerns::Rateable
     include Mutations::Concerns::Shippable
 

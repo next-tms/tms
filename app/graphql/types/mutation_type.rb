@@ -2,10 +2,10 @@ module Types
   class MutationType < Types::BaseObject
     description 'GraphQL Mutations'
 
-    field :address_create, mutation: Mutations::AddressCreate
+    field :create_address, mutation: Mutations::CreateAddress
+    field :create_quote, mutation: Mutations::CreateQuote
+    field :create_shipment, mutation: Mutations::CreateShipment
     field :fetch_rates, mutation: Mutations::FetchRates
-    field :quote_create, mutation: Mutations::QuoteCreate
-    field :shipment_create, mutation: Mutations::ShipmentCreate
     field :update_shipment, mutation: Mutations::UpdateShipment
   end
 end

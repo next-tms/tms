@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe(Mutations::ShipmentCreate) do
+RSpec.describe(Mutations::CreateShipment) do
   subject(:result) { TMSSchema.execute(query, context: { authorizable: }, variables:).to_h }
 
   let(:authorizable) { create(:customer_user, companyable: broker_customer) }
@@ -9,8 +9,8 @@ RSpec.describe(Mutations::ShipmentCreate) do
   let(:charge) { Money.new(15_000, 'USD') }
   let(:query) do
     <<~GRAPHQL
-      mutation($input: ShipmentCreateInput!) {
-        shipmentCreate(input: $input) { shipment { loadId } }
+      mutation($input: CreateShipmentInput!) {
+        createShipment(input: $input) { shipment { loadId } }
       }
     GRAPHQL
   end
@@ -69,7 +69,7 @@ RSpec.describe(Mutations::ShipmentCreate) do
     allow_any_instance_of(Shipment).to(receive(:valid_broker_carriers_for_quotation).and_return(BrokerCarrier.where(id: broker_carrier.id)))
   end
 
-  it { expect(result.dig('data', 'shipmentCreate', 'shipment')).to(eq('loadId' => shipment.load_id)) }
+  it { expect(result.dig('data', 'createShipment', 'shipment')).to(eq('loadId' => shipment.load_id)) }
 
   context 'with the booked shipment' do
     before { result }

@@ -15,7 +15,7 @@ RSpec.describe(Tools::CreateShipment) do
   let(:authorizable) { create(:customer_user, companyable: broker_customer) }
   let(:broker_carrier) { create(:broker_carrier) }
   let(:broker_customer) { create(:broker_customer) }
-  let(:data) { JSON.parse(tool_response.content.first[:text]).dig('data', 'shipmentCreate', 'shipment') }
+  let(:data) { JSON.parse(tool_response.content.first[:text]).dig('data', 'createShipment', 'shipment') }
   let(:rate) do
     create(
       :rate,

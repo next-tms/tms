@@ -14,7 +14,7 @@ RSpec.describe(Tools::CreateQuote) do
   let(:authorizable) { create(:customer_user, companyable: broker_customer) }
   let(:broker_carrier) { create(:broker_carrier) }
   let(:broker_customer) { create(:broker_customer) }
-  let(:data) { JSON.parse(tool_response.content.first[:text]).dig('data', 'quoteCreate') }
+  let(:data) { JSON.parse(tool_response.content.first[:text]).dig('data', 'createQuote') }
   let(:new_rate) { create(:rate, broker_carrier:, cost_cents: 12_345, cost_currency: 'USD') }
 
   before do
