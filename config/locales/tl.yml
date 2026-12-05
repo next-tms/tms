@@ -633,6 +633,8 @@ tl:
               invalid: ay wala sa tamang format
         shipment:
           attributes:
+            applied_rate:
+              stale: ay hindi na available. Kumuha muli ng mga rate at pumili ng bagong rate.
             pro:
               invalid_for_carrier: "%{value} ay hindi wasto para sa %{carrier}"
             tracking_carrier_pro:

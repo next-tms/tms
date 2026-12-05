@@ -633,6 +633,8 @@ es:
               invalid: no tiene el formato correcto
         shipment:
           attributes:
+            applied_rate:
+              stale: ya no está disponible. Vuelve a cotizar y elige una nueva tarifa.
             pro:
               invalid_for_carrier: "%{value} no es válido para %{carrier}"
             tracking_carrier_pro:

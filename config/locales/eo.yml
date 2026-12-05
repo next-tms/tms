@@ -632,6 +632,8 @@ eo:
               invalid: ne havas la ĝustan formaton
         shipment:
           attributes:
+            applied_rate:
+              stale: ne plu disponeblas. Prezigu denove kaj elektu novan tarifon.
             pro:
               invalid_for_carrier: "%{value} ne validas por %{carrier}"
             tracking_carrier_pro:

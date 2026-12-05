@@ -698,6 +698,11 @@ class Shipment < ApplicationRecord
   def validate_applied_rate_association
     return if applied_rate.blank?
 
+    unless Rate.lock.exists?(applied_rate.id)
+      errors.add(:applied_rate, :stale)
+      throw(:abort)
+    end
+
     if applied_rate.shipment_fingerprint != fingerprint
       errors.add(:rate, 'Rate fingerprint and shipment fingerprint do not match')
       return
