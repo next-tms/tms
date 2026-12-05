@@ -21,6 +21,7 @@ module GraphQLClient
             createPickupImplemented
             findRatesImplemented
             findRatesWithDeclaredValue
+            findShipmentImplemented
             headquarters {
               ...GraphQLClient::Transponder::Fragment::CarrierAddress::DETAILS
             }

@@ -32,6 +32,7 @@
         "createPickupImplemented": true,
         "findRatesImplemented": true,
         "findRatesWithDeclaredValue": false,
+        "findShipmentImplemented": true,
         "headquarters": {
           "city": "Johns Creek",
           "country": {
@@ -123,6 +124,7 @@
         "createPickupImplemented": false,
         "findRatesImplemented": true,
         "findRatesWithDeclaredValue": true,
+        "findShipmentImplemented": false,
         "headquarters": null,
         "id": "8f0c3b52-6b1e-4b8e-9a51-3f2f0d7c1e44",
         "lanes": [],

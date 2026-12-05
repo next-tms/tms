@@ -11,6 +11,8 @@ module Shipment::Transponible
     end
 
     def fetch_pro
+      return TransponderService::FindShipment.call(self) if broker_carrier&.automatically_find_shipment?
+
       TransponderService::FetchPro.call(self)
     end
 

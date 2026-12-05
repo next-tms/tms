@@ -34,7 +34,7 @@ production:
     schedule: "50 * * * *"
   fetch_shipment_pros:
     class: FetchShipmentProsJob
-    schedule: "*/15 * * * *"
+    schedule: "55 * * * *"
   mark_missed_pickup_requests:
     class: MarkMissedPickupRequestsJob
     schedule: "5 * * * *"

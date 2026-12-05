@@ -78,6 +78,28 @@ RSpec.describe(BrokerCarrier) do
     end
   end
 
+  describe '#automatically_find_shipment?' do
+    it { is_expected.to(be_automatically_find_shipment) }
+
+    context 'when the carrier does not implement search' do
+      let(:carrier) { create(:carrier, :tql) }
+
+      it { is_expected.not_to(be_automatically_find_shipment) }
+    end
+
+    context 'when the carrier is custom' do
+      let(:carrier) { create(:carrier) }
+
+      it { is_expected.not_to(be_automatically_find_shipment) }
+    end
+
+    context 'when the carrier searches public references' do
+      before { stub_const('BrokerCarrier::PUBLIC_SEARCH_SCACS', ['SAIA']) }
+
+      it { is_expected.not_to(be_automatically_find_shipment) }
+    end
+  end
+
   describe '#bol_requires_tracking_number?' do
     it { expect(broker_carrier.bol_requires_tracking_number?).to(be(true)) }
 

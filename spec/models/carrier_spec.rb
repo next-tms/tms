@@ -95,6 +95,12 @@ RSpec.describe(Carrier) do
     it { expect(tql.find_rates_with_declared_value?).to(be(true)) }
   end
 
+  describe '#find_shipment_implemented?' do
+    it { expect(carrier.find_shipment_implemented?).to(be_nil) }
+    it { expect(saia.find_shipment_implemented?).to(be(true)) }
+    it { expect(tql.find_shipment_implemented?).to(be(false)) }
+  end
+
   describe '#headquarters' do
     it { expect(carrier.headquarters).to(be_nil) }
     it { expect(saia.headquarters.city).to(eq('Johns Creek')) }
