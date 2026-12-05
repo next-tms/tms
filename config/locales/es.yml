@@ -784,6 +784,8 @@ es:
         missing_pro: Sin n.º de seguimiento
       missing_pro:
         title: Sin n.º de seguimiento
+      upload_document:
+        failure: Elige un archivo para subir
     users:
       update:
         success: Usuario actualizado correctamente

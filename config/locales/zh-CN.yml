@@ -783,6 +783,8 @@ zh-CN:
         missing_pro: 缺少跟踪号
       missing_pro:
         title: 缺少跟踪号
+      upload_document:
+        failure: 请选择要上传的文件
     users:
       update:
         success: 用户已成功更新

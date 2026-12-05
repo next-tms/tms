@@ -211,6 +211,12 @@ class Broker::ShipmentsController < Broker::BrokerController
     document_params = params.expect(shipment: %i[document document_type])
     document = document_params[:document]
 
+    if document.blank?
+      flash[:error] = t('.failure')
+      redirect_to([:documents, :broker, @shipment])
+      return
+    end
+
     blob = ActiveStorage::Blob.create_and_upload!(
       content_type: document.content_type,
       filename: document.original_filename,
@@ -221,7 +227,7 @@ class Broker::ShipmentsController < Broker::BrokerController
     @shipment.problematic!
 
     flash[:success] = "Successfully uploaded document for Shipment ##{@shipment.load_id}"
-    redirect_to(documents_broker_shipment_path(@shipment))
+    redirect_to([:documents, :broker, @shipment])
   end
 
   def show

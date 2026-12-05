@@ -819,6 +819,8 @@ en:
         missing_pro: "Missing Tracking #"
       missing_pro:
         title: "Missing Tracking #"
+      upload_document:
+        failure: Choose a file to upload
     users:
       update:
         success: Successfully Updated User

@@ -784,6 +784,8 @@ tl:
         missing_pro: Walang Tracking Number
       missing_pro:
         title: Walang Tracking Number
+      upload_document:
+        failure: Pumili ng file na ia-upload
     users:
       update:
         success: Matagumpay na Na-update ang User
