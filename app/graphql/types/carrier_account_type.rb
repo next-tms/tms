@@ -10,6 +10,7 @@ module Types
     field :account_desc, String
     field :accounting_notes, String, visible_to: :view_internal_notes?
     field :accounting_vendor_id, Integer
+    field :bills, Types::BillCollectionType, null: false, resolver: Resolvers::BillsResolver
     field :carrier, Types::CarrierType, authorize: { raise: false, to: :view? }
     field :check_mailing_address_id, Integer
     field :create_invoice_on_pickup, Boolean

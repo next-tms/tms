@@ -21,6 +21,19 @@ RSpec.describe(Types::CarrierAccountType) do
     it { expect(described_class.policy_class).to(eq(BrokerCarrierPolicy)) }
   end
 
+  describe '#bills' do
+    let(:authorizable) { create(:broker_user).tap { |broker_user| broker_user.add_role(:root) } }
+    let(:fields) { 'bills(filter: { invoiceEq: "INV-1" }) { items { id } }' }
+    let!(:payment_transaction) { create(:payment_transaction, broker_carrier:, invoice: 'INV-1') }
+
+    before do
+      create(:payment_transaction, broker_carrier:, invoice: 'INV-2')
+      create(:payment_transaction, invoice: 'INV-1')
+    end
+
+    it { expect(data['bills']).to(eq('items' => [{ 'id' => payment_transaction.id.to_s }])) }
+  end
+
   describe 'markup fields' do
     let(:fields) { 'quotePaddingCents quotePaddingCurrency' }
 

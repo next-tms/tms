@@ -49,6 +49,20 @@ RSpec.describe(Types::ShipmentType) do
     it { expect(items.pluck('shipperAddress')).to(all(be_present)) }
   end
 
+  describe '#bills' do
+    let(:authorizable) { create(:broker_user).tap { |broker_user| broker_user.add_role(:root) } }
+    let(:fields) { 'bills(filter: { invoiceEq: "INV-1" }) { items { id } }' }
+    let!(:payment_transaction) { create(:payment_transaction, broker_carrier:, invoice: 'INV-1', shipment: shipments.first) }
+    let(:query) { "{ shipments(filter: { loadIdEq: #{shipments.first.load_id} }) { items { #{fields} } } }" }
+
+    before do
+      create(:payment_transaction, broker_carrier:, invoice: 'INV-2', shipment: shipments.first)
+      create(:payment_transaction, broker_carrier:, invoice: 'INV-1', shipment: shipments.last)
+    end
+
+    it { expect(items.sole['bills']).to(eq('items' => [{ 'id' => payment_transaction.id.to_s }])) }
+  end
+
   describe '#documents' do
     let(:documents) { items.first['documents'] }
     let(:kinds) { documents.pluck('kind') }
@@ -133,6 +147,25 @@ RSpec.describe(Types::ShipmentType) do
     it { expect(items.pluck('id')).to(match_array(shipments.map { |shipment| shipment.load_id.to_s })) }
   end
 
+  describe '#invoices' do
+    let(:authorizable) { create(:broker_user).tap { |broker_user| broker_user.add_role(:root) } }
+    let(:query) { "{ shipments { items { invoices(filter: { shipmentIdEq: #{shipments.first.id} }) { items { id } } } } }" }
+    let!(:receivable) { create(:receivable, shipment: shipments.first) }
+
+    let(:broker_customer) do
+      create(:broker_customer, requires_carrier_bol_on_receivables: false, requires_carrier_pod_on_receivables: false)
+    end
+
+    let!(:shipments) { create_list(:shipment, 2, broker_carrier:, broker_customer:) }
+
+    before do
+      create(:setting, key: 'time_zone_name', value: 'America/Los_Angeles')
+      create(:receivable, shipment: shipments.last)
+    end
+
+    it { expect(items.pluck('invoices')).to(contain_exactly({ 'items' => [{ 'id' => receivable.id.to_s }] }, { 'items' => [] })) }
+  end
+
   describe '#picked_up' do
     let(:query) { '{ shipments { items { pickedUp } } }' }
     let!(:shipments) do
@@ -140,6 +173,19 @@ RSpec.describe(Types::ShipmentType) do
     end
 
     it { expect(items.pluck('pickedUp')).to(contain_exactly(true, false)) }
+  end
+
+  describe '#tasks' do
+    let(:fields) { 'tasks(filter: { problematicRuleCodeEq: "lost", resolvedAtNull: true }) { items { id } }' }
+    let!(:problem) { create(:problem, problematic_rule_code: 'lost', resolvable: shipments.first) }
+    let(:query) { "{ shipments(filter: { loadIdEq: #{shipments.first.load_id} }) { items { #{fields} } } }" }
+
+    before do
+      create(:problem, problematic_rule_code: 'lost', resolvable: shipments.first, resolved_at: Time.current)
+      create(:problem, problematic_rule_code: 'lost', resolvable: shipments.last)
+    end
+
+    it { expect(items.sole['tasks']).to(eq('items' => [{ 'id' => problem.id.to_s }])) }
   end
 
   describe 'money fields' do

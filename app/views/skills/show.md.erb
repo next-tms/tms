@@ -46,6 +46,7 @@ For other clients, use the Streamable HTTP transport with the header `Authorizat
 - To sort, give `sort` a list such as `["created_at:desc"]`.
 - Use `get_shipment`, `get_invoice`, `get_bill`, `get_customer`, `get_carrier`, and `get_task` for one record with its related records. The ID of a shipment is its load ID. Invoices are receivables. Bills are carrier payments. Tasks are the follow-up work that brokers resolve on a shipment, for example a missing carrier POD.
 - For a question that these tools do not answer, call `graphql_schema`, then write a query for `graphql_query`. `graphql_query` runs queries only. It does not run mutations.
+- In `graphql_query`, every paginated list (a field with `items` and `totalItems`) takes `filter`, `sort`, `page`, and `pageSize`, also when it is nested in another record. Put them on the list field, not on `items`, and write filter keys in camelCase. For example, `shipments(filter: { brokerCarrierCarrierIdEq: 123 }) { items { loadId } totalItems }` lists the shipments of one carrier.
 
 ## Quote and book
 

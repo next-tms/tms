@@ -18,6 +18,7 @@ module Types
     field :id, ID, null: false
     field :ignore_value_on_api_quotes, Boolean
     field :internal_notes, String, visible_to: :view_internal_notes?
+    field :invoices, Types::InvoiceCollectionType, null: false, resolver: Resolvers::InvoicesResolver
     field :legal_name, String
     field :name, String
     field :office_address, Types::AddressType, null: false
