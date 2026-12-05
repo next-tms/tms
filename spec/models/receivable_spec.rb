@@ -13,6 +13,20 @@ RSpec.describe(Receivable) do
     it { expect(described_class.ransackable_attributes(create(:broker_user))).not_to(include('balance', 'total')) }
   end
 
+  describe '#accounting_invoice_pdf' do
+    let(:accounting_invoice) { instance_double(Accounting::QuickBooks::Invoice, pdf: '%PDF-1.7') }
+    let(:receivable) { create(:receivable) }
+
+    before do
+      allow(Accounting).to(receive(:connected?).and_return(true))
+      allow(receivable).to(receive(:accounting_invoice).and_return(accounting_invoice))
+      receivable.accounting_invoice_pdf
+    end
+
+    it { expect(receivable.invoice.download).to(eq('%PDF-1.7')) }
+    it { expect(receivable.invoice.filename.to_s).to(eq("#{receivable.shipment.load_id} Invoice.pdf")) }
+  end
+
   describe '#eligible_discussable_contacts' do
     subject { receivable.eligible_discussable_contacts }
 

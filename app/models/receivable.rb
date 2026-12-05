@@ -205,11 +205,7 @@ class Receivable < ApplicationRecord
     data = sleep(10) || accounting_invoice.pdf if data&.include?('errorCode=')
     return if data.blank?
 
-    filename = "#{shipment.load_id} Invoice.pdf"
-    path = File.join(Dir.tmpdir, filename)
-    File.binwrite(path, data)
-
-    invoice.attach(ActiveStorage::Blob.create_and_upload!(io: File.open(path), filename:, content_type: 'application/pdf'))
+    invoice.attach(content_type: 'application/pdf', filename: "#{shipment.load_id} Invoice.pdf", io: StringIO.new(data))
     shipment.problematic!
   end
 
