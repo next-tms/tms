@@ -668,6 +668,8 @@ en:
               invalid: is not in the correct format
         shipment:
           attributes:
+            applied_rate:
+              stale: is no longer available. Get rates again and pick a new rate.
             pro:
               invalid_for_carrier: "%{value} is not valid for %{carrier}"
             tracking_carrier_pro:

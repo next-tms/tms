@@ -632,6 +632,8 @@ zh-CN:
               invalid: 格式不正确
         shipment:
           attributes:
+            applied_rate:
+              stale: 已不可用。请重新获取运价并选择新的运价。
             pro:
               invalid_for_carrier: "%{value} 对 %{carrier} 无效"
             tracking_carrier_pro:

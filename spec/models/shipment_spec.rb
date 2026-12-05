@@ -497,6 +497,28 @@ RSpec.describe(Shipment) do
     end
   end
 
+  describe '#validate_applied_rate_association' do
+    subject(:shipment) { create(:shipment) }
+
+    let(:rate) { create(:rate, shipment:, shipment_fingerprint: shipment.fingerprint) }
+    let(:rate_deleted) { false }
+
+    before do
+      shipment.applied_rate = rate
+      Rate.where(id: rate.id).delete_all if rate_deleted
+      shipment.save
+    end
+
+    it { expect(shipment.reload.applied_rate).to(eq(rate)) }
+
+    context 'when the rate was deleted' do
+      let(:rate_deleted) { true }
+
+      it { expect(shipment.errors.of_kind?(:applied_rate, :stale)).to(be(true)) }
+      it { expect(shipment.reload.applied_rate_id).to(be_nil) }
+    end
+  end
+
   describe '#validate_pro_and_tracking_carrier_pro' do
     let(:broker_carrier) { create(:broker_carrier, carrier: create(:carrier, :saia)) }
     let(:carrier_name) { broker_carrier.carrier.name }
