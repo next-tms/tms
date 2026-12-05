@@ -3,6 +3,7 @@ module Types
     description 'GraphQL Object for Shipment Model'
 
     field :applied_rate_id, Integer
+    field :bills, Types::BillCollectionType, null: false, resolver: Resolvers::BillsResolver
     field :bol, String
     field :bol_notes, String
     field :booked_at, GraphQL::Types::ISO8601DateTime
@@ -32,6 +33,7 @@ module Types
     field :documents, [Types::DocumentType], null: false
     field :events, [Types::TrackingEventType], null: false
     field :id, ID, method: :load_id, null: false
+    field :invoices, Types::InvoiceCollectionType, null: false, resolver: Resolvers::InvoicesResolver
     field :items, [Types::ItemType], null: false
     field :lift_gate_delivery, Boolean
     field :lift_gate_pickup, Boolean
@@ -72,6 +74,7 @@ module Types
     field :shipper_reference, String
     field :shipper_unavailable_at, GraphQL::Types::ISO8601DateTime
     field :status, Types::ShipmentStatusEnum
+    field :tasks, Types::TaskCollectionType, null: false, resolver: Resolvers::TasksResolver
     field :total_charges_cents, Integer, visible_to: :view_charges?
     field :total_charges_currency, String, visible_to: :view_charges?
     field :total_cost_cents, Integer, visible_to: :view_costs?

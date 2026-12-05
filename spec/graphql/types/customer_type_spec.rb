@@ -40,6 +40,24 @@ RSpec.describe(Types::CustomerType) do
     it { expect(described_class.policy_class).to(eq(BrokerCustomerPolicy)) }
   end
 
+  describe '#invoices' do
+    let(:authorizable) { create(:broker_user).tap { |broker_user| broker_user.add_role(:root) } }
+    let(:query) { "query($id: ID!) { customer(id: $id) { invoices(filter: { shipmentIdEq: #{shipment.id} }) { items { id } } } }" }
+    let!(:receivable) { create(:receivable, shipment:) }
+
+    let(:broker_customer) do
+      create(:broker_customer, requires_carrier_bol_on_receivables: false, requires_carrier_pod_on_receivables: false)
+    end
+
+    before do
+      create(:setting, key: 'time_zone_name', value: 'America/Los_Angeles')
+      create(:receivable, shipment: create(:shipment, broker_carrier:, broker_customer:))
+      create(:receivable)
+    end
+
+    it { expect(data['invoices']).to(eq('items' => [{ 'id' => receivable.id.to_s }])) }
+  end
+
   describe 'markup fields' do
     let(:query) { 'query($id: ID!) { customer(id: $id) { defaultUpchargeCents defaultUpchargeCurrency defaultUpchargePercentage } }' }
 
