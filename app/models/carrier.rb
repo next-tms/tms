@@ -50,6 +50,7 @@ class Carrier < ApplicationRecord
            :create_pickup_implemented?,
            :find_rates_implemented?,
            :find_rates_with_declared_value?,
+           :find_shipment_implemented?,
            :headquarters,
            :pickup_number_is_tracking_number?,
            :rates_with_excessive_length_fees?,

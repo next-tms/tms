@@ -89,6 +89,12 @@ RSpec.describe(Transponder::ORM::Carrier) do
     it { expect(tql.find_rates_with_declared_value?).to(be(true)) }
   end
 
+  describe '#find_shipment_implemented?' do
+    it { expect(saia.find_shipment_implemented?).to(be(true)) }
+    it { expect(tql.find_shipment_implemented?).to(be(false)) }
+    it { expect(custom.find_shipment_implemented?).to(be(false)) }
+  end
+
   describe '#matching_lanes' do
     subject(:matching_lanes) { saia.matching_lanes(destination:, origin:) }
 

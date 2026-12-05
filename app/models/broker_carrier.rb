@@ -13,6 +13,7 @@ class BrokerCarrier < ApplicationRecord
     api_key: %i[encrypted_api_key],
     website: %i[website_username website_password]
   }.freeze
+  PUBLIC_SEARCH_SCACS = ['WRDS'].freeze
 
   accounting_syncs :vendor, match: -> { { name: carrier.name } }
 
@@ -22,7 +23,7 @@ class BrokerCarrier < ApplicationRecord
   belongs_to :carrier
   belongs_to :check_mailing_address, class_name: 'Address', optional: true
 
-  delegate :acts_as_broker?, :pickup_number_is_tracking_number?, :scac, to: :carrier
+  delegate :acts_as_broker?, :find_shipment_implemented?, :pickup_number_is_tracking_number?, :scac, to: :carrier
 
   encrypts :encrypted_ach_account_number
   encrypts :encrypted_ach_bank_name
@@ -56,6 +57,7 @@ class BrokerCarrier < ApplicationRecord
 
   def ach? = encrypted_ach_account_number.present? && encrypted_ach_routing_number.present?
   def api_configured? = carrier.required_credential_types.any? && credential_columns.all? { |column| public_send(column).present? }
+  def automatically_find_shipment? = !!find_shipment_implemented? && PUBLIC_SEARCH_SCACS.exclude?(scac)
   def bol_requires_tracking_number? = !ignore_bol_requires_tracking_number && !!carrier.bol_requires_tracking_number?
   def broker_customer_specific_name = broker_customer.blank? ? carrier.name : "#{carrier.name} - #{broker_customer.customer.name}"
   alias name broker_customer_specific_name

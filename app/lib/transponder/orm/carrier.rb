@@ -53,6 +53,7 @@ module Transponder
         contacts: [],
         create_pickup_implemented: false,
         find_rates_implemented: false,
+        find_shipment_implemented: false,
         find_rates_with_declared_value: false,
         headquarters: nil,
         lanes: [],
@@ -78,6 +79,7 @@ module Transponder
         @contacts = contacts.map { |contact| CarrierContact.new(**contact) }
         @create_pickup_implemented = create_pickup_implemented
         @find_rates_implemented = find_rates_implemented
+        @find_shipment_implemented = find_shipment_implemented
         @find_rates_with_declared_value = find_rates_with_declared_value
         @headquarters = CarrierAddress.new(**headquarters) if headquarters.present?
         @id = id
@@ -104,6 +106,7 @@ module Transponder
       def create_pickup_implemented? = @create_pickup_implemented
       def find_rates_implemented? = @find_rates_implemented
       def find_rates_with_declared_value? = @find_rates_with_declared_value
+      def find_shipment_implemented? = @find_shipment_implemented
 
       def matching_lanes(destination:, origin:)
         lane_ids = fetch_coverage(GraphQLClient::Transponder::Query::FetchMatchingLanes::DETAILS, destination:, origin:)['matchingLanes']

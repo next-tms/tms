@@ -608,9 +608,7 @@
                   "ofType": null
                 }
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             }
           ],
           "interfaces": null,
@@ -777,6 +775,22 @@
               "deprecationReason": null
             },
             {
+              "name": "findShipmentImplemented",
+              "description": null,
+              "args": [],
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "Boolean",
+                  "ofType": null
+                }
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
               "name": "headquarters",
               "description": null,
               "args": [],
@@ -856,9 +870,7 @@
                       "ofType": null
                     }
                   },
-                  "defaultValue": null,
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": null
                 },
                 {
                   "name": "origin",
@@ -872,9 +884,7 @@
                       "ofType": null
                     }
                   },
-                  "defaultValue": null,
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": null
                 }
               ],
               "type": {
@@ -1077,9 +1087,7 @@
                       "ofType": null
                     }
                   },
-                  "defaultValue": null,
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": null
                 },
                 {
                   "name": "origin",
@@ -1093,9 +1101,7 @@
                       "ofType": null
                     }
                   },
-                  "defaultValue": null,
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": null
                 }
               ],
               "type": {
@@ -1465,9 +1471,7 @@
                 "name": "String",
                 "ofType": null
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "apiKey",
@@ -1477,9 +1481,7 @@
                 "name": "String",
                 "ofType": null
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "baseUrl",
@@ -1489,9 +1491,7 @@
                 "name": "String",
                 "ofType": null
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "browser",
@@ -1501,9 +1501,7 @@
                 "name": "String",
                 "ofType": null
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "password",
@@ -1513,9 +1511,7 @@
                 "name": "String",
                 "ofType": null
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "proxyUrl",
@@ -1525,9 +1521,7 @@
                 "name": "String",
                 "ofType": null
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "type",
@@ -1541,9 +1535,7 @@
                   "ofType": null
                 }
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "username",
@@ -1553,9 +1545,7 @@
                 "name": "String",
                 "ofType": null
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             }
           ],
           "interfaces": null,
@@ -1588,9 +1578,7 @@
                   }
                 }
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "customerLocation",
@@ -1604,9 +1592,7 @@
                   "ofType": null
                 }
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "scac",
@@ -1620,9 +1606,7 @@
                   "ofType": null
                 }
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "tariff",
@@ -1632,9 +1616,7 @@
                 "name": "TariffInput",
                 "ofType": null
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             }
           ],
           "interfaces": null,
@@ -1655,9 +1637,7 @@
                 "name": "String",
                 "ofType": null
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "email",
@@ -1667,9 +1647,7 @@
                 "name": "String",
                 "ofType": null
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "name",
@@ -1679,9 +1657,7 @@
                 "name": "String",
                 "ofType": null
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "phone",
@@ -1691,9 +1667,7 @@
                 "name": "String",
                 "ofType": null
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             }
           ],
           "interfaces": null,
@@ -1853,9 +1827,7 @@
                 "name": "ISO31661Alpha2",
                 "ofType": null
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "alpha3",
@@ -1865,9 +1837,7 @@
                 "name": "ISO31661Alpha3",
                 "ofType": null
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             }
           ],
           "interfaces": null,
@@ -1892,9 +1862,7 @@
                   "ofType": null
                 }
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "city",
@@ -1908,9 +1876,7 @@
                   "ofType": null
                 }
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "contact",
@@ -1924,9 +1890,7 @@
                   "ofType": null
                 }
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "country",
@@ -1940,9 +1904,7 @@
                   "ofType": null
                 }
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "postalCode",
@@ -1956,9 +1918,7 @@
                   "ofType": null
                 }
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "regionAbbreviation",
@@ -1972,9 +1932,7 @@
                   "ofType": null
                 }
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             }
           ],
           "interfaces": null,
@@ -2070,9 +2028,7 @@
                   "ofType": null
                 }
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             }
           ],
           "interfaces": null,
@@ -2093,9 +2049,7 @@
                 "name": "LengthInput",
                 "ofType": null
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "length",
@@ -2105,9 +2059,7 @@
                 "name": "LengthInput",
                 "ofType": null
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "width",
@@ -2117,9 +2069,7 @@
                 "name": "LengthInput",
                 "ofType": null
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             }
           ],
           "interfaces": null,
@@ -7315,9 +7265,7 @@
                   "ofType": null
                 }
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "unit",
@@ -7331,9 +7279,7 @@
                   "ofType": null
                 }
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             }
           ],
           "interfaces": null,
@@ -7405,6 +7351,18 @@
               "deprecationReason": null
             },
             {
+              "name": "postalCode",
+              "description": null,
+              "args": [],
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
               "name": "regionAbbreviation",
               "description": null,
               "args": [],
@@ -7448,9 +7406,7 @@
                 "name": "String",
                 "ofType": null
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "city",
@@ -7460,9 +7416,7 @@
                 "name": "String",
                 "ofType": null
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "contact",
@@ -7472,9 +7426,7 @@
                 "name": "ContactInput",
                 "ofType": null
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "country",
@@ -7488,9 +7440,7 @@
                   "ofType": null
                 }
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "postalCode",
@@ -7500,9 +7450,7 @@
                 "name": "String",
                 "ofType": null
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "regionAbbreviation",
@@ -7512,9 +7460,7 @@
                 "name": "String",
                 "ofType": null
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             }
           ],
           "interfaces": null,
@@ -7582,9 +7528,7 @@
                   "ofType": null
                 }
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "fractional",
@@ -7598,9 +7542,7 @@
                   "ofType": null
                 }
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             }
           ],
           "interfaces": null,
@@ -7628,9 +7570,7 @@
                       "ofType": null
                     }
                   },
-                  "defaultValue": null,
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": null
                 },
                 {
                   "name": "deliveryFrom",
@@ -7640,9 +7580,7 @@
                     "name": "ISO8601DateTime",
                     "ofType": null
                   },
-                  "defaultValue": null,
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": null
                 },
                 {
                   "name": "deliveryTo",
@@ -7652,9 +7590,7 @@
                     "name": "ISO8601DateTime",
                     "ofType": null
                   },
-                  "defaultValue": null,
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": null
                 },
                 {
                   "name": "dispatcher",
@@ -7668,9 +7604,7 @@
                       "ofType": null
                     }
                   },
-                  "defaultValue": null,
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": null
                 },
                 {
                   "name": "pickupFrom",
@@ -7684,9 +7618,7 @@
                       "ofType": null
                     }
                   },
-                  "defaultValue": null,
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": null
                 },
                 {
                   "name": "pickupTo",
@@ -7700,9 +7632,7 @@
                       "ofType": null
                     }
                   },
-                  "defaultValue": null,
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": null
                 },
                 {
                   "name": "scac",
@@ -7716,9 +7646,7 @@
                       "ofType": null
                     }
                   },
-                  "defaultValue": null,
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": null
                 },
                 {
                   "name": "service",
@@ -7728,9 +7656,7 @@
                     "name": "String",
                     "ofType": null
                   },
-                  "defaultValue": null,
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": null
                 },
                 {
                   "name": "shipment",
@@ -7744,9 +7670,7 @@
                       "ofType": null
                     }
                   },
-                  "defaultValue": null,
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": null
                 }
               ],
               "type": {
@@ -7785,9 +7709,7 @@
                   "ofType": null
                 }
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "maximumLength",
@@ -7797,9 +7719,7 @@
                 "name": "LengthInput",
                 "ofType": null
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "minimumLength",
@@ -7813,9 +7733,7 @@
                   "ofType": null
                 }
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             }
           ],
           "interfaces": null,
@@ -7836,9 +7754,7 @@
                 "name": "String",
                 "ofType": null
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "dimensions",
@@ -7852,9 +7768,7 @@
                   "ofType": null
                 }
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "freightClass",
@@ -7864,9 +7778,7 @@
                 "name": "FreightClass",
                 "ofType": null
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "hazardous",
@@ -7880,9 +7792,7 @@
                   "ofType": null
                 }
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "nmfc",
@@ -7892,9 +7802,7 @@
                 "name": "String",
                 "ofType": null
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "packaging",
@@ -7908,9 +7816,7 @@
                   "ofType": null
                 }
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "weight",
@@ -7924,9 +7830,7 @@
                   "ofType": null
                 }
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             }
           ],
           "interfaces": null,
@@ -7979,7 +7883,7 @@
         {
           "kind": "ENUM",
           "name": "PackagingCategory",
-          "description": "See https://github.com/next-tms/freight_kit/blob/v0.1.31/lib/freight_kit/packaging.rb",
+          "description": "See https://github.com/next-tms/freight_kit/blob/v0.1.35/lib/freight_kit/packaging.rb",
           "fields": null,
           "inputFields": null,
           "interfaces": null,
@@ -8207,9 +8111,7 @@
                       "ofType": null
                     }
                   },
-                  "defaultValue": null,
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": null
                 }
               ],
               "type": {
@@ -8240,9 +8142,7 @@
                       }
                     }
                   },
-                  "defaultValue": null,
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": null
                 }
               ],
               "type": {
@@ -8285,9 +8185,7 @@
                       }
                     }
                   },
-                  "defaultValue": null,
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": null
                 },
                 {
                   "name": "name",
@@ -8297,9 +8195,7 @@
                     "name": "String",
                     "ofType": null
                   },
-                  "defaultValue": null,
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": null
                 }
               ],
               "type": {
@@ -8338,9 +8234,7 @@
                       "ofType": null
                     }
                   },
-                  "defaultValue": null,
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": null
                 },
                 {
                   "name": "documentType",
@@ -8354,9 +8248,7 @@
                       "ofType": null
                     }
                   },
-                  "defaultValue": null,
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": null
                 },
                 {
                   "name": "trackingNumber",
@@ -8370,9 +8262,7 @@
                       "ofType": null
                     }
                   },
-                  "defaultValue": null,
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": null
                 }
               ],
               "type": {
@@ -8399,9 +8289,7 @@
                       "ofType": null
                     }
                   },
-                  "defaultValue": null,
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": null
                 }
               ],
               "type": {
@@ -8456,9 +8344,7 @@
                       "ofType": null
                     }
                   },
-                  "defaultValue": null,
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": null
                 },
                 {
                   "name": "trackingNumber",
@@ -8472,9 +8358,7 @@
                       "ofType": null
                     }
                   },
-                  "defaultValue": null,
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": null
                 }
               ],
               "type": {
@@ -8501,9 +8385,7 @@
                       "ofType": null
                     }
                   },
-                  "defaultValue": null,
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": null
                 }
               ],
               "type": {
@@ -8558,9 +8440,7 @@
                       "ofType": null
                     }
                   },
-                  "defaultValue": null,
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": null
                 },
                 {
                   "name": "dispatchedOn",
@@ -8570,9 +8450,7 @@
                     "name": "ISO8601Date",
                     "ofType": null
                   },
-                  "defaultValue": null,
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": null
                 },
                 {
                   "name": "pickedUpOn",
@@ -8582,9 +8460,7 @@
                     "name": "ISO8601Date",
                     "ofType": null
                   },
-                  "defaultValue": null,
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": null
                 },
                 {
                   "name": "pickupNumber",
@@ -8598,9 +8474,7 @@
                       "ofType": null
                     }
                   },
-                  "defaultValue": null,
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": null
                 }
               ],
               "type": {
@@ -8608,8 +8482,8 @@
                 "name": "String",
                 "ofType": null
               },
-              "isDeprecated": false,
-              "deprecationReason": null
+              "isDeprecated": true,
+              "deprecationReason": "Use `findShipment` with `references: { pickupNumber: [...] }`."
             },
             {
               "name": "fetchRates",
@@ -8627,9 +8501,7 @@
                       "ofType": null
                     }
                   },
-                  "defaultValue": null,
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": null
                 },
                 {
                   "name": "shipment",
@@ -8643,9 +8515,7 @@
                       "ofType": null
                     }
                   },
-                  "defaultValue": null,
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": null
                 }
               ],
               "type": {
@@ -8672,9 +8542,7 @@
                       "ofType": null
                     }
                   },
-                  "defaultValue": null,
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": null
                 },
                 {
                   "name": "trackingNumber",
@@ -8688,14 +8556,111 @@
                       "ofType": null
                     }
                   },
-                  "defaultValue": null,
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": null
                 }
               ],
               "type": {
                 "kind": "OBJECT",
                 "name": "TrackingResponse",
+                "ofType": null
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
+              "name": "findShipment",
+              "description": "Finds the one shipment at the carrier that matches our references, locations, dates and weight",
+              "args": [
+                {
+                  "name": "carrier",
+                  "description": null,
+                  "type": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "INPUT_OBJECT",
+                      "name": "CarrierInput",
+                      "ofType": null
+                    }
+                  },
+                  "defaultValue": null
+                },
+                {
+                  "name": "deliveredOn",
+                  "description": null,
+                  "type": {
+                    "kind": "SCALAR",
+                    "name": "ISO8601Date",
+                    "ofType": null
+                  },
+                  "defaultValue": null
+                },
+                {
+                  "name": "destination",
+                  "description": "Compared by country and postal code",
+                  "type": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "INPUT_OBJECT",
+                      "name": "LocationInput",
+                      "ofType": null
+                    }
+                  },
+                  "defaultValue": null
+                },
+                {
+                  "name": "origin",
+                  "description": "Compared by country and postal code",
+                  "type": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "INPUT_OBJECT",
+                      "name": "LocationInput",
+                      "ofType": null
+                    }
+                  },
+                  "defaultValue": null
+                },
+                {
+                  "name": "pickupOn",
+                  "description": null,
+                  "type": {
+                    "kind": "SCALAR",
+                    "name": "ISO8601Date",
+                    "ofType": null
+                  },
+                  "defaultValue": null
+                },
+                {
+                  "name": "references",
+                  "description": null,
+                  "type": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "INPUT_OBJECT",
+                      "name": "ShipmentReferencesInput",
+                      "ofType": null
+                    }
+                  },
+                  "defaultValue": null
+                },
+                {
+                  "name": "weight",
+                  "description": "Only ranks matches, since carriers reweigh",
+                  "type": {
+                    "kind": "INPUT_OBJECT",
+                    "name": "WeightInput",
+                    "ofType": null
+                  },
+                  "defaultValue": null
+                }
+              ],
+              "type": {
+                "kind": "OBJECT",
+                "name": "ShipmentSearchResponse",
                 "ofType": null
               },
               "isDeprecated": false,
@@ -9013,9 +8978,7 @@
                   }
                 }
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "declaredValue",
@@ -9025,9 +8988,7 @@
                 "name": "MoneyInput",
                 "ofType": null
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "destination",
@@ -9041,9 +9002,7 @@
                   "ofType": null
                 }
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "estimateReference",
@@ -9053,9 +9012,7 @@
                 "name": "String",
                 "ofType": null
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "orderNumber",
@@ -9065,9 +9022,7 @@
                 "name": "String",
                 "ofType": null
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "origin",
@@ -9081,9 +9036,7 @@
                   "ofType": null
                 }
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "packages",
@@ -9105,9 +9058,7 @@
                   }
                 }
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "pickupAt",
@@ -9121,9 +9072,7 @@
                   "ofType": null
                 }
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "poNumber",
@@ -9133,9 +9082,7 @@
                 "name": "String",
                 "ofType": null
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "proNumber",
@@ -9145,12 +9092,482 @@
                 "name": "String",
                 "ofType": null
               },
-              "defaultValue": null,
+              "defaultValue": null
+            }
+          ],
+          "interfaces": null,
+          "enumValues": null,
+          "possibleTypes": null
+        },
+        {
+          "kind": "OBJECT",
+          "name": "ShipmentReferences",
+          "description": null,
+          "fields": [
+            {
+              "name": "bolNumber",
+              "description": null,
+              "args": [],
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "SCALAR",
+                      "name": "String",
+                      "ofType": null
+                    }
+                  }
+                }
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
+              "name": "orderNumber",
+              "description": null,
+              "args": [],
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "SCALAR",
+                      "name": "String",
+                      "ofType": null
+                    }
+                  }
+                }
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
+              "name": "other",
+              "description": "Numbers whose carrier label has no equivalent",
+              "args": [],
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "SCALAR",
+                      "name": "String",
+                      "ofType": null
+                    }
+                  }
+                }
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
+              "name": "pickupNumber",
+              "description": null,
+              "args": [],
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "SCALAR",
+                      "name": "String",
+                      "ofType": null
+                    }
+                  }
+                }
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
+              "name": "poNumber",
+              "description": null,
+              "args": [],
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "SCALAR",
+                      "name": "String",
+                      "ofType": null
+                    }
+                  }
+                }
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
+              "name": "trackingNumber",
+              "description": null,
+              "args": [],
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "SCALAR",
+                      "name": "String",
+                      "ofType": null
+                    }
+                  }
+                }
+              },
               "isDeprecated": false,
               "deprecationReason": null
             }
           ],
+          "inputFields": null,
+          "interfaces": [],
+          "enumValues": null,
+          "possibleTypes": null
+        },
+        {
+          "kind": "INPUT_OBJECT",
+          "name": "ShipmentReferencesInput",
+          "description": null,
+          "fields": null,
+          "inputFields": [
+            {
+              "name": "bolNumber",
+              "description": null,
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "SCALAR",
+                    "name": "String",
+                    "ofType": null
+                  }
+                }
+              },
+              "defaultValue": null
+            },
+            {
+              "name": "orderNumber",
+              "description": null,
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "SCALAR",
+                    "name": "String",
+                    "ofType": null
+                  }
+                }
+              },
+              "defaultValue": null
+            },
+            {
+              "name": "pickupNumber",
+              "description": null,
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "SCALAR",
+                    "name": "String",
+                    "ofType": null
+                  }
+                }
+              },
+              "defaultValue": null
+            },
+            {
+              "name": "poNumber",
+              "description": null,
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "SCALAR",
+                    "name": "String",
+                    "ofType": null
+                  }
+                }
+              },
+              "defaultValue": null
+            },
+            {
+              "name": "trackingNumber",
+              "description": null,
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "SCALAR",
+                    "name": "String",
+                    "ofType": null
+                  }
+                }
+              },
+              "defaultValue": null
+            },
+            {
+              "name": "unlabeled",
+              "description": "Numbers of an unknown kind",
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "SCALAR",
+                    "name": "String",
+                    "ofType": null
+                  }
+                }
+              },
+              "defaultValue": null
+            }
+          ],
           "interfaces": null,
+          "enumValues": null,
+          "possibleTypes": null
+        },
+        {
+          "kind": "OBJECT",
+          "name": "ShipmentSearchResponse",
+          "description": null,
+          "fields": [
+            {
+              "name": "candidates",
+              "description": "Shipments that match, best first",
+              "args": [],
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "OBJECT",
+                      "name": "ShipmentSearchResult",
+                      "ofType": null
+                    }
+                  }
+                }
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
+              "name": "request",
+              "description": null,
+              "args": [],
+              "type": {
+                "kind": "SCALAR",
+                "name": "JSON",
+                "ofType": null
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
+              "name": "response",
+              "description": null,
+              "args": [],
+              "type": {
+                "kind": "SCALAR",
+                "name": "JSON",
+                "ofType": null
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
+              "name": "result",
+              "description": "The one best match, `null` when ambiguous",
+              "args": [],
+              "type": {
+                "kind": "OBJECT",
+                "name": "ShipmentSearchResult",
+                "ofType": null
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            }
+          ],
+          "inputFields": null,
+          "interfaces": [],
+          "enumValues": null,
+          "possibleTypes": null
+        },
+        {
+          "kind": "OBJECT",
+          "name": "ShipmentSearchResult",
+          "description": null,
+          "fields": [
+            {
+              "name": "deliveredOn",
+              "description": null,
+              "args": [],
+              "type": {
+                "kind": "SCALAR",
+                "name": "ISO8601Date",
+                "ofType": null
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
+              "name": "destination",
+              "description": null,
+              "args": [],
+              "type": {
+                "kind": "OBJECT",
+                "name": "Location",
+                "ofType": null
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
+              "name": "matchedReferences",
+              "description": "The searched references that found the shipment",
+              "args": [],
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "SCALAR",
+                      "name": "String",
+                      "ofType": null
+                    }
+                  }
+                }
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
+              "name": "origin",
+              "description": null,
+              "args": [],
+              "type": {
+                "kind": "OBJECT",
+                "name": "Location",
+                "ofType": null
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
+              "name": "pickedUpOn",
+              "description": null,
+              "args": [],
+              "type": {
+                "kind": "SCALAR",
+                "name": "ISO8601Date",
+                "ofType": null
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
+              "name": "references",
+              "description": "The shipment's references at the carrier",
+              "args": [],
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "OBJECT",
+                  "name": "ShipmentReferences",
+                  "ofType": null
+                }
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
+              "name": "trackingNumber",
+              "description": null,
+              "args": [],
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
+              "name": "weight",
+              "description": null,
+              "args": [],
+              "type": {
+                "kind": "OBJECT",
+                "name": "Weight",
+                "ofType": null
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            }
+          ],
+          "inputFields": null,
+          "interfaces": [],
           "enumValues": null,
           "possibleTypes": null
         },
@@ -9190,9 +9607,7 @@
                   }
                 }
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             }
           ],
           "interfaces": null,
@@ -9585,9 +10000,7 @@
                   "ofType": null
                 }
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             },
             {
               "name": "unit",
@@ -9601,9 +10014,7 @@
                   "ofType": null
                 }
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             }
           ],
           "interfaces": null,
@@ -9662,9 +10073,7 @@
                     "name": "Boolean",
                     "ofType": null
                   },
-                  "defaultValue": "false",
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": "false"
                 }
               ],
               "type": {
@@ -10014,9 +10423,7 @@
                     "name": "Boolean",
                     "ofType": null
                   },
-                  "defaultValue": "false",
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": "false"
                 }
               ],
               "type": {
@@ -10352,9 +10759,7 @@
                     "name": "Boolean",
                     "ofType": null
                   },
-                  "defaultValue": "false",
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": "false"
                 }
               ],
               "type": {
@@ -10385,9 +10790,7 @@
                     "name": "Boolean",
                     "ofType": null
                   },
-                  "defaultValue": "false",
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": "false"
                 }
               ],
               "type": {
@@ -10418,9 +10821,7 @@
                     "name": "Boolean",
                     "ofType": null
                   },
-                  "defaultValue": "false",
-                  "isDeprecated": false,
-                  "deprecationReason": null
+                  "defaultValue": "false"
                 }
               ],
               "type": {
@@ -10632,9 +11033,7 @@
                 "name": "String",
                 "ofType": null
               },
-              "defaultValue": "\"No longer supported\"",
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": "\"No longer supported\""
             }
           ]
         },
@@ -10659,9 +11058,7 @@
                   "ofType": null
                 }
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             }
           ]
         },
@@ -10694,9 +11091,7 @@
                   "ofType": null
                 }
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             }
           ]
         },
@@ -10719,9 +11114,7 @@
                   "ofType": null
                 }
               },
-              "defaultValue": null,
-              "isDeprecated": false,
-              "deprecationReason": null
+              "defaultValue": null
             }
           ]
         }
