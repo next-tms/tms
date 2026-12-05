@@ -32,8 +32,8 @@ production:
   fetch_receivable_invoices:
     class: FetchReceivableInvoicesJob
     schedule: "50 * * * *"
-  fetch_shipment_pros:
-    class: FetchShipmentProsJob
+  find_shipments:
+    class: FindShipmentsJob
     schedule: "55 * * * *"
   mark_missed_pickup_requests:
     class: MarkMissedPickupRequestsJob

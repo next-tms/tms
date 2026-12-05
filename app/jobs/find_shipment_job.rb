@@ -1,6 +1,6 @@
-class FetchShipmentProJob < ApplicationJob
+class FindShipmentJob < ApplicationJob
   def perform(shipment)
-    shipment.fetch_pro
+    shipment.find_shipment
     Shipment::TrackJob.perform_later(shipment) if shipment.pro.present?
   end
 end

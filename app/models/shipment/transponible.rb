@@ -10,11 +10,7 @@ module Shipment::Transponible
       TransponderService::FetchDocument.call(self, :pod)
     end
 
-    def fetch_pro
-      return TransponderService::FindShipment.call(self) if broker_carrier&.automatically_find_shipment?
-
-      TransponderService::FetchPro.call(self)
-    end
+    def find_shipment = TransponderService::FindShipment.call(self)
 
     # @return [Boolean]
     def update_tracking_events
