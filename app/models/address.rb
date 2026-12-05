@@ -25,19 +25,19 @@ class Address < ApplicationRecord
   normalizes :city, with: ->(city) do
     new_city = city
     new_city = new_city.split(',')[0] if new_city.include?(',')
-    new_city = city.titleize if (new_city == new_city.downcase) || (new_city == new_city.upcase)
+    new_city = TitleCase.call(city) if (new_city == new_city.downcase) || (new_city == new_city.upcase)
     new_city.squish
   end
   normalizes :name, with: ->(name) { name.squish }
   normalizes :ref, with: ->(ref) { ref.squish }
   normalizes :street, with: ->(street) do
     new_street = street
-    new_street = new_street.titleize if (new_street == new_street.downcase) || (new_street == new_street.upcase)
+    new_street = TitleCase.call(new_street) if (new_street == new_street.downcase) || (new_street == new_street.upcase)
     new_street.squish
   end
   normalizes :street2, with: ->(street2) do
     new_street2 = street2
-    new_street2 = new_street2.titleize if (new_street2 == new_street2.downcase) || (new_street2 == new_street2.upcase)
+    new_street2 = TitleCase.call(new_street2) if (new_street2 == new_street2.downcase) || (new_street2 == new_street2.upcase)
     new_street2.squish
   end
   normalizes :zip_code, with: ->(zip_code) { zip_code.squish.sub(/\A(\d{5}) (\d{4})\z/, '\1-\2') }

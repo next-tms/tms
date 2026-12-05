@@ -813,7 +813,7 @@ class Shipment < ApplicationRecord
     return if name == broker_customer&.customer&.name
     return unless (name == name.downcase) || (name == name.upcase)
 
-    address.name = name.titleize
+    address.name = TitleCase.call(name)
   end
 
   def prettify_names = [receiver_address, shipper_address].compact.each { prettify_name(it) }
