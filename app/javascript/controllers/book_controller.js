@@ -1,14 +1,10 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-    handle(e) {
-        e.preventDefault
+    async handle(e) {
+        e.preventDefault()
 
         const authenticityToken = document.querySelector('meta[name="csrf-token"]').content
-        const url = e.currentTarget.dataset.url
-
-        console.log(e.currentTarget.dataset)
-        console.log(e.currentTarget.dataset.appliedRateUid)
 
         const data = {
             authenticity_token: authenticityToken,
@@ -19,7 +15,7 @@ export default class extends Controller {
             }
         }
 
-        fetch(url, {
+        const response = await fetch(e.currentTarget.dataset.url, {
             credentials: 'include',
             method: 'PATCH',
             headers: {
@@ -29,7 +25,14 @@ export default class extends Controller {
             },
             body: JSON.stringify(data)
         })
-        .then(response => response.json())
-        .then(data => window.Turbo.visit(data.location))
+        const body = await response.json()
+
+        if (!response.ok) {
+            window.alert(Object.values(body).flat().join('\n'))
+            window.Turbo.visit(window.location.href, { action: 'replace' })
+            return
+        }
+
+        window.Turbo.visit(body.location)
     }
 }

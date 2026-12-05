@@ -1,1 +1,1 @@
-json.merge!(record.errors.to_hash)
+json.merge!(record.errors.to_hash(true))

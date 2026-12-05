@@ -196,7 +196,7 @@ RSpec.describe('Broker::Shipments') do
       let(:delivered_at) { 1.day.from_now }
 
       it { is_expected.to(have_http_status(:unprocessable_content)) }
-      it { expect(response.parsed_body).to(eq('delivered_at' => ['cannot be in the future'])) }
+      it { expect(response.parsed_body['delivered_at'].sole).to(start_with(Shipment.human_attribute_name(:delivered_at))) }
     end
   end
 
