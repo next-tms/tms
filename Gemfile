@@ -119,7 +119,7 @@ gem 'StreetAddress',
     require: 'street_address'
 
 gem 'phony_rails'
-gem 'rails-i18n', '~> 8.0'
+gem 'rails-i18n', '~> 8.1'
 
 gem 'gotenberg-ruby', '~> 1.1.0', require: ['gotenberg-ruby', 'gotenberg/exceptions']
 gem 'pstore' # explicitly for gotenberg-ruby
