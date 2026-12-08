@@ -44,7 +44,7 @@ class Broker::BrokerCustomersController < Broker::BrokerController
            ]
          ).ransack(params[:q], auth_object: current_user)
 
-    @q.sorts = "#{"#{Carrier.table_name}.name"} desc" if @q.sorts.blank?
+    @q.sorts = 'carrier_name desc' if @q.sorts.blank?
     @pagy, @broker_carriers = pagy(@q.result)
   end
 

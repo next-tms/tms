@@ -13,6 +13,17 @@ RSpec.describe('Broker::BrokerCustomers') do
     sign_in(current_user)
   end
 
+  describe 'GET /broker/customers/:id/carriers' do
+    before do
+      create(:broker_carrier, broker_customer:, carrier: create(:carrier, name: 'Abe Freight'))
+      create(:broker_carrier, broker_customer:, carrier: create(:carrier, name: 'Zed Freight'))
+      get("/broker/customers/#{broker_customer.id}/carriers")
+    end
+
+    it { is_expected.to(have_http_status(:ok)) }
+    it { expect(response.body).to(match(/Zed Freight.*Abe Freight/m)) }
+  end
+
   describe 'GET /broker/customers/:id/contacts' do
     before do
       create(:contact, companyable: broker_customer, first_name: 'Zed')
