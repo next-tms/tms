@@ -137,7 +137,7 @@ gem 'audited'
 gem 'noticed', '~> 3.2.0'
 gem 'pretender'
 
-gem 'activerecord-session_store', '~> 2.3.0'
+gem 'activerecord-session_store', '~> 2.3.1'
 gem 'activesupport-cache-zstd_compressor'
 
 gem 'graphql-client'

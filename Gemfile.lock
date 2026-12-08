@@ -69,7 +69,7 @@ GEM
       activemodel (= 8.1.4.1)
       activesupport (= 8.1.4.1)
       timeout (>= 0.4.0)
-    activerecord-session_store (2.3.0)
+    activerecord-session_store (2.3.1)
       actionpack (>= 7.1)
       activerecord (>= 7.1)
       cgi (>= 0.3.6)
@@ -195,7 +195,7 @@ GEM
     dotenv-rails (3.2.0)
       dotenv (= 3.2.0)
       railties (>= 6.1)
-    drb (2.2.3)
+    drb (2.3.0)
     erb (6.0.7)
     erubi (1.13.1)
     et-orbi (1.4.2)
@@ -671,7 +671,7 @@ DEPENDENCIES
   StreetAddress!
   action_policy
   action_policy-graphql
-  activerecord-session_store (~> 2.3.0)
+  activerecord-session_store (~> 2.3.1)
   activesupport-cache-zstd_compressor
   audited
   aws-sdk-s3 (~> 1.246)
