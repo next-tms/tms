@@ -196,23 +196,30 @@ RSpec.describe(BrokerCarrier) do
   end
 
   describe '#to_accounting_vendor' do
+    let(:accounting_vendor) { broker_carrier.to_accounting_vendor }
     let(:check_mailing_address) { create(:address, city: 'Fremont') }
 
     before { broker_carrier.check_mailing_address = check_mailing_address }
 
-    it { expect(broker_carrier.to_accounting_vendor).to(have_attributes(company_name: carrier.name, display_name: carrier.name)) }
-    it { expect(broker_carrier.to_accounting_vendor.billing_address.city).to(eq('Fremont')) }
+    it { expect(accounting_vendor).to(have_attributes(company_name: 'Saia Motor Freight Line, LLC', display_name: 'Saia')) }
+    it { expect(accounting_vendor.billing_address.city).to(eq('Fremont')) }
 
     context 'when the account has no address' do
       let(:check_mailing_address) { nil }
 
-      it { expect(broker_carrier.to_accounting_vendor.billing_address.city).to(eq('Dallas')) }
+      it { expect(accounting_vendor.billing_address.city).to(eq('Dallas')) }
     end
 
-    context 'when the carrier has a legal name' do
-      before { carrier.legal_name = 'Saia, LLC' }
+    context 'when the carrier is custom' do
+      let(:carrier) { create(:carrier, name: 'Local Freight') }
 
-      it { expect(broker_carrier.to_accounting_vendor).to(have_attributes(company_name: 'Saia, LLC', display_name: carrier.name)) }
+      it { expect(accounting_vendor).to(have_attributes(company_name: 'Local Freight', display_name: 'Local Freight')) }
+    end
+
+    context 'when the custom carrier has a legal name' do
+      let(:carrier) { create(:carrier, legal_name: 'Local Freight, LLC', name: 'Local Freight') }
+
+      it { expect(accounting_vendor).to(have_attributes(company_name: 'Local Freight, LLC', display_name: 'Local Freight')) }
     end
   end
 

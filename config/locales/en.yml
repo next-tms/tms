@@ -143,6 +143,7 @@ en:
         mc_number: MC number
         name: Name
         scac: SCAC
+        transponder_id: Carrier
       claim:
         balance: Balance
         due_on: Due
@@ -460,6 +461,9 @@ en:
         days_to_pay_after_invoice_date: Used to generate payment due dates when they are not specified on account statements
       broker_customer:
         internal_notes: Show internally on each shipment
+      carrier:
+        name: Only for a carrier that is not listed
+        transponder_id: Choose a carrier, or leave blank to add one that is not listed
       shipment:
         broker_carrier_id: For manual quotes
         tracking_carrier_id: For tracking
@@ -784,6 +788,8 @@ en:
             success: Tariff updated
         update:
           failure: Unable to update carrier
+      form:
+        submit: Next
     claims:
       new:
         missing_shipment: Cannot open a claim without a shipment

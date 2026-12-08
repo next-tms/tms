@@ -129,6 +129,7 @@ zh-CN:
         mc_number: MC 号
         name: 名称
         scac: SCAC
+        transponder_id: 承运商
       claim:
         balance: 余额
         due_on: 到期
@@ -427,6 +428,9 @@ zh-CN:
         days_to_pay_after_invoice_date: 当对账单未注明付款到期日时，用于生成到期日
       broker_customer:
         internal_notes: 在每个货运中内部显示
+      carrier:
+        name: 仅用于未列出的承运商
+        transponder_id: 选择承运商，或留空以添加未列出的承运商
       shipment:
         broker_carrier_id: 用于手动报价
         tracking_carrier_id: 用于跟踪
@@ -748,6 +752,8 @@ zh-CN:
             success: 运价表已更新
         update:
           failure: 无法更新承运商
+      form:
+        submit: 下一步
     claims:
       new:
         missing_shipment: 没有货运就无法提出索赔

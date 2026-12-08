@@ -130,6 +130,7 @@ es:
         mc_number: Número MC
         name: Nombre
         scac: SCAC
+        transponder_id: Transportista
       claim:
         balance: Saldo
         due_on: Vence
@@ -428,6 +429,9 @@ es:
         days_to_pay_after_invoice_date: Se usa para generar las fechas de vencimiento de pago cuando no se indican en los estados de cuenta
       broker_customer:
         internal_notes: Se muestra internamente en cada carga
+      carrier:
+        name: Solo para un transportista que no está en la lista
+        transponder_id: Elija un transportista o déjelo en blanco para agregar uno que no está en la lista
       shipment:
         broker_carrier_id: Para cotizaciones manuales
         tracking_carrier_id: Para rastreo
@@ -749,6 +753,8 @@ es:
             success: Tarifa actualizada
         update:
           failure: No se pudo actualizar el transportista
+      form:
+        submit: Siguiente
     claims:
       new:
         missing_shipment: No se puede abrir un reclamo sin un envío

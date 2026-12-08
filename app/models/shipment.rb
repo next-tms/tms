@@ -767,19 +767,19 @@ class Shipment < ApplicationRecord
   def maybe_remove_tracking_carrier
     return if broker_carrier.blank?
 
-    self.tracking_carrier = nil unless broker_carrier.carrier.acts_as_broker
+    self.tracking_carrier = nil unless broker_carrier.carrier.acts_as_broker?
   end
 
   def maybe_remove_tracking_carrier_pickup_confirmation
     return if broker_carrier.blank?
 
-    self.tracking_carrier_pickup_confirmation = nil unless broker_carrier.carrier.acts_as_broker
+    self.tracking_carrier_pickup_confirmation = nil unless broker_carrier.carrier.acts_as_broker?
   end
 
   def maybe_remove_tracking_carrier_pro
     return if broker_carrier.blank?
 
-    self.tracking_carrier_pro = nil unless broker_carrier.carrier.acts_as_broker
+    self.tracking_carrier_pro = nil unless broker_carrier.carrier.acts_as_broker?
   end
 
   # Fill in missing DateTimes

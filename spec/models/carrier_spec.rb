@@ -50,6 +50,11 @@ RSpec.describe(Carrier) do
     it { expect(described_class.with_api).not_to(include(custom_carrier)) }
   end
 
+  describe 'normalizations' do
+    it { is_expected.to(normalize(:legal_name).from(" Danny\u2019s  Trucking ").to("Danny's Trucking")) }
+    it { is_expected.to(normalize(:name).from("\u201CBest\u201D  Freight ").to('"Best" Freight')) }
+  end
+
   describe 'relationships' do
     it { is_expected.to(have_many(:broker_carriers).dependent(:restrict_with_error)) }
     it { is_expected.to(have_many(:terminals).dependent(:destroy)) }
@@ -65,17 +70,30 @@ RSpec.describe(Carrier) do
   end
 
   describe 'validations' do
-    it { is_expected.to(validate_uniqueness_of(:name)) }
+    it { is_expected.to(validate_presence_of(:name)) }
+    it { is_expected.to(validate_uniqueness_of(:name).case_insensitive) }
     it { is_expected.to(validate_uniqueness_of(:scac).allow_nil) }
 
     it { is_expected.to(validate_uniqueness_of(:mc_number).allow_nil) }
     it { is_expected.to(validate_uniqueness_of(:transponder_id).ignoring_case_sensitivity.allow_nil) }
   end
 
+  describe '#acts_as_broker?' do
+    it { expect(build(:carrier, acts_as_broker: true).acts_as_broker?).to(be(true)) }
+    it { expect(build(:carrier, :saia, acts_as_broker: true).acts_as_broker?).to(be(false)) }
+    it { expect(tql.acts_as_broker?).to(be(true)) }
+  end
+
   describe '#bol_requires_tracking_number?' do
     it { expect(carrier.bol_requires_tracking_number?).to(be_nil) }
     it { expect(saia.bol_requires_tracking_number?).to(be(true)) }
     it { expect(tql.bol_requires_tracking_number?).to(be(false)) }
+  end
+
+  describe '#consider_bol_and_pod_documents_same?' do
+    it { expect(build(:carrier, consider_bol_and_pod_documents_same: true).consider_bol_and_pod_documents_same?).to(be(true)) }
+    it { expect(build(:carrier, :saia, consider_bol_and_pod_documents_same: true).consider_bol_and_pod_documents_same?).to(be(false)) }
+    it { expect(tql.consider_bol_and_pod_documents_same?).to(be(true)) }
   end
 
   describe '#create_pickup_implemented?' do
@@ -104,6 +122,11 @@ RSpec.describe(Carrier) do
   describe '#headquarters' do
     it { expect(carrier.headquarters).to(be_nil) }
     it { expect(saia.headquarters.city).to(eq('Johns Creek')) }
+  end
+
+  describe '#legal_name' do
+    it { expect(build(:carrier, legal_name: 'Local Freight LLC').legal_name).to(eq('Local Freight LLC')) }
+    it { expect(build(:carrier, :saia, legal_name: 'Old Saia LLC').legal_name).to(eq('Saia Motor Freight Line, LLC')) }
   end
 
   describe '#pickup_number_is_tracking_number?' do
@@ -194,6 +217,19 @@ RSpec.describe(Carrier) do
   describe '#us_dot_number' do
     it { expect(carrier.us_dot_number).to(be_nil) }
     it { expect(saia.us_dot_number).to(eq('29124')) }
+  end
+
+  describe '#valid?' do
+    let(:custom_carrier) { build(:carrier, name: 'Local Freight', scac: 'LOCL') }
+    let(:linked_carrier) { build(:carrier, name: 'Old Saia', scac: 'OLDS', transponder_id: saia.transponder_id) }
+
+    before do
+      custom_carrier.valid?
+      linked_carrier.valid?
+    end
+
+    it { expect(custom_carrier).to(have_attributes(name: 'Local Freight', scac: 'LOCL')) }
+    it { expect(linked_carrier).to(have_attributes(name: 'Saia', scac: 'SAIA')) }
   end
 
   describe '#valid_tracking_number?' do
