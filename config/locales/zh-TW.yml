@@ -129,6 +129,7 @@ zh-TW:
         mc_number: MC 號碼
         name: 名稱
         scac: SCAC
+        transponder_id: 承運商
       claim:
         balance: 餘額
         due_on: 到期
@@ -427,6 +428,9 @@ zh-TW:
         days_to_pay_after_invoice_date: 當對帳單未註明付款到期日時，用於產生到期日
       broker_customer:
         internal_notes: 在每筆貨運中內部顯示
+      carrier:
+        name: 僅用於未列出的承運商
+        transponder_id: 選擇承運商，或留空以新增未列出的承運商
       shipment:
         broker_carrier_id: 用於手動報價
         tracking_carrier_id: 用於追蹤
@@ -748,6 +752,8 @@ zh-TW:
             success: 運價表已更新
         update:
           failure: 無法更新承運商
+      form:
+        submit: 下一步
     claims:
       new:
         missing_shipment: 沒有貨運就無法提出索賠

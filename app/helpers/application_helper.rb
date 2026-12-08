@@ -104,7 +104,7 @@ module ApplicationHelper
   def real_carrier(shipment)
     return if shipment.broker_carrier.blank?
 
-    if shipment.broker_carrier.carrier.acts_as_broker
+    if shipment.broker_carrier.carrier.acts_as_broker?
       shipment.tracking_carrier.presence || shipment.broker_carrier.carrier
     else
       shipment.broker_carrier.carrier

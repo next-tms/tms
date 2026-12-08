@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_29_184721) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_190612) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_stat_statements"
@@ -253,10 +253,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_184721) do
     t.string "scac"
     t.uuid "transponder_id"
     t.datetime "updated_at", default: -> { "CURRENT_TIMESTAMP" }, null: false
+    t.index "lower((name)::text)", name: "index_carriers_on_lower_name", unique: true
     t.index ["broker_billing_address_id"], name: "index_carriers_on_broker_billing_address_id"
     t.index ["check_mailing_address_id"], name: "index_carriers_on_check_mailing_address_id"
     t.index ["mc_number"], name: "index_carriers_on_mc_number", unique: true
-    t.index ["name"], name: "index_carriers_on_name", unique: true
     t.index ["scac"], name: "index_carriers_on_scac", unique: true
     t.index ["transponder_id"], name: "index_carriers_on_transponder_id", unique: true
   end

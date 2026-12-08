@@ -5,5 +5,5 @@ class Broker::Carriers::BaseController < Broker::BrokerController
 
   private
 
-  def set_carrier = @carrier = Carrier.where(id: BrokerCarrier.select(:carrier_id)).find(params.expect(:carrier_id))
+  def set_carrier = @carrier = Carrier.find(params.expect(:carrier_id))
 end

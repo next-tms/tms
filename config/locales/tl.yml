@@ -130,6 +130,7 @@ tl:
         mc_number: MC number
         name: Pangalan
         scac: SCAC
+        transponder_id: Carrier
       claim:
         balance: Balanse
         due_on: Due
@@ -428,6 +429,9 @@ tl:
         days_to_pay_after_invoice_date: Ginagamit para gumawa ng due date ng bayad kapag wala ito sa account statement
       broker_customer:
         internal_notes: Ipinapakita sa loob ng kompanya sa bawat karga
+      carrier:
+        name: Para lamang sa carrier na wala sa listahan
+        transponder_id: Pumili ng carrier, o iwanang blangko para magdagdag ng wala sa listahan
       shipment:
         broker_carrier_id: Para sa mga manual na quote
         tracking_carrier_id: Para sa tracking
@@ -749,6 +753,8 @@ tl:
             success: Na-update ang taripa
         update:
           failure: Hindi ma-update ang carrier
+      form:
+        submit: Susunod
     claims:
       new:
         missing_shipment: Hindi makapagbukas ng claim nang walang kargamento

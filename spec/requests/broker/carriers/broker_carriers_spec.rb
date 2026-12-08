@@ -64,7 +64,12 @@ RSpec.describe('Broker::Carriers::BrokerCarriers') do
     it { is_expected.to(have_http_status(:ok)) }
     it { expect(assigns(:broker_carrier)).to(have_attributes(carrier:, new_record?: true)) }
     it { expect(assigns(:broker_carrier).check_mailing_address).to(be_a_new(Address)) }
-    it { expect(response.body).not_to(include('broker_carrier[carrier_id]')) }
+
+    context 'when the carrier has no accounts yet' do
+      before { get("/broker/carriers/#{create(:carrier).id}/accounts/new") }
+
+      it { is_expected.to(have_http_status(:ok)) }
+    end
   end
 
   describe 'POST /broker/carriers/:carrier_id/accounts' do

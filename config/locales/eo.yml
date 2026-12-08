@@ -129,6 +129,7 @@ eo:
         mc_number: MC-numero
         name: Nomo
         scac: SCAC
+        transponder_id: Transportisto
       claim:
         balance: Saldo
         due_on: Limdato
@@ -427,6 +428,9 @@ eo:
         days_to_pay_after_invoice_date: Uzata por krei limdatojn de pago kiam ili ne estas indikitaj en kontoeltiroj
       broker_customer:
         internal_notes: Montrata interne ĉe ĉiu ŝarĝo
+      carrier:
+        name: Nur por transportisto, kiu ne estas listigita
+        transponder_id: Elektu transportiston, aŭ lasu malplena por aldoni nelistigitan
       shipment:
         broker_carrier_id: Por manaj prezoferoj
         tracking_carrier_id: Por spurado
@@ -748,6 +752,8 @@ eo:
             success: Tarifo ĝisdatigita
         update:
           failure: Ne eblis ĝisdatigi la transportiston
+      form:
+        submit: Sekva
     claims:
       new:
         missing_shipment: Ne eblas malfermi reklamacion sen sendaĵo

@@ -1,0 +1,8 @@
+<%= bootstrap_form_with(model: [:broker, @carrier], layout: :horizontal) do |f| %>
+  <%= f.collection_select :transponder_id, @transponder_carriers, :id, :name, { include_blank: true }, class: 'form-select' %>
+  <%= f.text_field :name, autocomplete: 'off' %>
+
+  <%= f.form_group do %>
+    <%= f.submit t('.submit'), class: 'btn btn-primary' %>
+  <% end %>
+<% end %>
