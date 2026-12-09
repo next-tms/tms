@@ -29,6 +29,23 @@ RSpec.describe(Shipment::QuotableRatesService) do
       it { expect(shipment).to(have_received(:valid_broker_carriers_for_quotation).with(:customer)) }
     end
 
+    context 'when the carriers answer slowly' do
+      let!(:latch) { Concurrent::CountDownLatch.new(2) }
+      let!(:waits) { Concurrent::Array.new }
+
+      before do
+        allow(Shipment::RatesService).to(receive(:call)) do
+          latch.count_down
+          waits << latch.wait(1)
+          []
+        end
+
+        rates
+      end
+
+      it { expect(waits).to(eq([true, true])) }
+    end
+
     context 'with a broker carrier' do
       subject(:rates) { described_class.call(shipment, broker_carrier_id: other_broker_carrier.id, user_type:) }
 

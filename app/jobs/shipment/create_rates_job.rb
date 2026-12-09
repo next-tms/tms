@@ -1,8 +1,4 @@
 class Shipment::CreateRatesJob < ApplicationJob
-  class << self
-    def pool = POOL.value
-  end
-
   queue_as :high_priority
 
   def perform(shipment, shipment_fingerprint, user_type, declared_freight_classes, broker_carrier_ids = [])
@@ -23,7 +19,7 @@ class Shipment::CreateRatesJob < ApplicationJob
     rates_stream = Shipment::RatesStream.new(shipment, user_type)
 
     futures = broker_carriers.map do |broker_carrier|
-      Concurrent::Promises.future_on(self.class.pool) do
+      Concurrent::Promises.future_on(Shipment::RatesService.pool) do
         Rails.application.executor.wrap do
           Shipment::RatesService.call(broker_carrier, shipment, declared_freight_classes:, save: true)
           rates_stream.broadcast
@@ -36,6 +32,4 @@ class Shipment::CreateRatesJob < ApplicationJob
     Rails.cache.delete(Shipment::RatesStream.pending_key(shipment, shipment_fingerprint, declared_freight_classes))
     rates_stream.broadcast
   end
-
-  POOL = Concurrent::Delay.new { Concurrent::FixedThreadPool.new(Concurrency.rate_threads) }
 end
