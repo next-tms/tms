@@ -21,13 +21,15 @@ module TransponderService
     def call
       response = TransponderService.mutate(:create_pickup, pickup.broker_carrier, pickup)
 
-      pickup_confirmation = response[:pickup_number]
-
-      if pickup_confirmation.present?
-        pickup.update!(api_request: response[:request], api_response: response[:response], pickup_confirmation:, updated_by: nil)
-      end
-
-      return true unless response[:labels].present? && response[:labels].any?
+      pickup.update!(
+        api_errors: response[:errors],
+        api_request: response[:request],
+        api_response: response[:response],
+        pickup_confirmation: response[:pickup_number],
+        updated_by: nil
+      )
+      return false unless pickup.confirmed?
+      return true if response[:labels].blank?
 
       paths = response[:labels].map do |label|
         Tempfile.open do |f|
