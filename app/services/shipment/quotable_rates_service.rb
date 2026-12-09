@@ -22,7 +22,12 @@ class Shipment::QuotableRatesService
   end
 
   def call
-    rates = broker_carriers.flat_map { |broker_carrier| broker_carrier_rates(broker_carrier) }
+    futures = broker_carriers.map do |broker_carrier|
+      Concurrent::Promises.future_on(Shipment::RatesService.pool) do
+        Rails.application.executor.wrap { broker_carrier_rates(broker_carrier) }
+      end
+    end
+    rates = ActiveSupport::Dependencies.interlock.permit_concurrent_loads { futures.flat_map(&:value!) }
 
     rates.select { |rate| self.class.quotable?(rate, user_type:) }.sort_by(&:cost_cents)
   end

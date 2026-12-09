@@ -1,11 +1,6 @@
 require 'rails_helper'
 
 RSpec.describe(Shipment::CreateRatesJob) do
-  describe '.pool' do
-    it { expect(described_class.pool).to(be_a(Concurrent::FixedThreadPool)) }
-    it { expect(described_class.pool.max_length).to(eq(Concurrency.rate_threads)) }
-  end
-
   describe '#perform' do
     let(:broker_carriers) { create_list(:broker_carrier, 2) }
     let(:cache) { ActiveSupport::Cache::MemoryStore.new }
