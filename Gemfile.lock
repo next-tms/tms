@@ -309,7 +309,7 @@ GEM
       net-smtp
     marcel (1.2.1)
     matrix (0.4.3)
-    mcp (1.13.0)
+    mcp (1.13.1)
       json_schemer (>= 2.4)
     measured (3.2.2)
       activesupport (>= 5.2)
