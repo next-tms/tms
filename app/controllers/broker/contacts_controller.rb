@@ -14,7 +14,7 @@ class Broker::ContactsController < Broker::BrokerController
     @contact = Contact.new(contact_params)
 
     unless @contact.save
-      render(:new)
+      render(:new, status: :unprocessable_content)
       return
     end
 
@@ -24,7 +24,7 @@ class Broker::ContactsController < Broker::BrokerController
   def update
     unless @contact.update(contact_params)
       flash[:error] = t('.failure')
-      render(:edit)
+      render(:edit, status: :unprocessable_content)
       return
     end
 

@@ -34,7 +34,7 @@ class Broker::PaymentsController < Broker::BrokerController
 
     unless @payment.update(payment_params)
       flash[:error] = t('.failure')
-      render(:edit)
+      render(:edit, status: :unprocessable_content)
       return
     end
 
@@ -83,7 +83,7 @@ class Broker::PaymentsController < Broker::BrokerController
     authorize!(@payment, to: :manage?)
 
     unless @payment.save
-      render(:new)
+      render(:new, status: :unprocessable_content)
       return
     end
 

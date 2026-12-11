@@ -69,6 +69,18 @@ RSpec.describe('Broker::BrokerCustomers') do
 
     it { is_expected.to(redirect_to("/broker/customers/#{broker_customer.id}")) }
     it { expect(customer.reload).to(have_attributes(legal_name: 'Acme Freight, Inc.', name: 'Acme')) }
+
+    context 'with a taken customer name' do
+      before do
+        create(:customer, name: 'Taken Freight')
+        patch(
+          "/broker/customers/#{broker_customer.id}",
+          params: { broker_customer: { customer_attributes: { id: customer.id, name: 'Taken Freight' } } }
+        )
+      end
+
+      it { is_expected.to(have_http_status(:unprocessable_content)) }
+    end
   end
 
   describe 'PATCH /broker/customers/:id/pricing/update' do
@@ -80,5 +92,17 @@ RSpec.describe('Broker::BrokerCustomers') do
 
     it { expect(broker_customer.accessorials.sole).to(have_attributes(code: 'CLIF', transponder_code: 'liftgate_delivery')) }
     it { expect(broker_customer.accessorials.sole.name).to(eq('Customer liftgate')) }
+
+    context 'when quoting without a fallback pricing rule' do
+      before { patch("/broker/customers/#{broker_customer.id}/pricing/update", params: { broker_customer: { can_quote: '1' } }) }
+
+      it { is_expected.to(have_http_status(:unprocessable_content)) }
+    end
+  end
+
+  describe 'POST /broker/customers' do
+    before { post('/broker/customers', params: { broker_customer: { can_quote: '0' } }) }
+
+    it { is_expected.to(have_http_status(:unprocessable_content)) }
   end
 end

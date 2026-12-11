@@ -74,14 +74,14 @@ class Broker::PaymentTransactionsController < Broker::BrokerController
       service = ProcessPaymentTransactionCsvService.new(csv:, broker_carrier: @payment_transaction.broker_carrier, current_user:).call
 
       flash[service.status] = service.message
-      return render(:import) if service.status == :error
+      return render(:import, status: :unprocessable_content) if service.status == :error
 
       redirect_to([:due, :broker, PaymentTransaction])
       return
     end
 
     unless @payment_transaction.save
-      render(:new)
+      render(:new, status: :unprocessable_content)
       return
     end
 
@@ -118,7 +118,7 @@ class Broker::PaymentTransactionsController < Broker::BrokerController
 
     unless @payment_transaction.update(payment_transaction_params)
       flash[:error] = t('.failure')
-      render(:edit)
+      render(:edit, status: :unprocessable_content)
       return
     end
 

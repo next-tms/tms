@@ -7,7 +7,7 @@ class Broker::ClaimsController < Broker::BrokerController
     @claim = Claim.new(claim_params)
 
     unless @claim.save
-      render(:new)
+      render(:new, status: :unprocessable_content)
       return
     end
 
@@ -54,7 +54,7 @@ class Broker::ClaimsController < Broker::BrokerController
   def update
     unless @claim.update(claim_params)
       flash[:error] = t('.failure')
-      render(:edit)
+      render(:edit, status: :unprocessable_content)
       return
     end
 

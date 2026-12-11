@@ -68,6 +68,7 @@ RSpec.describe('Users::Invitations') do
 
     before { post('/users/invitation', params: { user: user_params }) }
 
+    it { is_expected.to(have_http_status(:unprocessable_content)) }
     it { expect(response.body).to(include('Inviting carrier')) }
     it { expect(response.body).not_to(include('Access denied')) }
     it { expect(hidden_fields).to(include('user[companyable_id]' => carrier.id.to_s, 'user[companyable_type]' => 'Carrier')) }
@@ -167,7 +168,7 @@ RSpec.describe('Users::Invitations') do
     context 'when the password confirmation does not match' do
       let(:password_confirmation) { 'something else entirely' }
 
-      it { is_expected.to(have_http_status(:ok)) }
+      it { is_expected.to(have_http_status(:unprocessable_content)) }
       it { expect(invitee.reload).not_to(be_invitation_accepted) }
     end
   end

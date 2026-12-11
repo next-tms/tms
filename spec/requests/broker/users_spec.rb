@@ -20,4 +20,10 @@ RSpec.describe('Broker::Users') do
     it { expect(assigns(:users)).to(all(satisfy { |user| user.association(:accepted_invitation).loaded? })) }
     it { expect(assigns(:users).last).to(eq(invited_user)) }
   end
+
+  describe 'PATCH /broker/users/:id' do
+    before { patch("/broker/users/#{create(:broker_user).id}", params: { user: { email: '' } }) }
+
+    it { is_expected.to(have_http_status(:unprocessable_content)) }
+  end
 end

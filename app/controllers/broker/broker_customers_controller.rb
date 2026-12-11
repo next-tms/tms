@@ -60,7 +60,7 @@ class Broker::BrokerCustomersController < Broker::BrokerController
     # @broker_customer.sales_reps = [current_user]
 
     unless @broker_customer.save
-      render(:new)
+      render(:new, status: :unprocessable_content)
       return
     end
 
@@ -186,7 +186,7 @@ class Broker::BrokerCustomersController < Broker::BrokerController
     @broker_customer.assign_attributes(broker_customer_params)
 
     unless @broker_customer.save
-      render(:edit)
+      render(:edit, status: :unprocessable_content)
       return
     end
 
@@ -197,7 +197,7 @@ class Broker::BrokerCustomersController < Broker::BrokerController
     authorize!(@broker_customer, to: :accounts_receivable_show?, with: AccountsAndSalesRepPolicy)
 
     unless @broker_customer.update(broker_customer_params)
-      render(:edit_pricing)
+      render(:edit_pricing, status: :unprocessable_content)
       return
     end
 

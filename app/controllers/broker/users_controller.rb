@@ -38,7 +38,7 @@ class Broker::UsersController < Broker::BrokerController
     removeable_roles.presence&.map(&:destroy!)
 
     unless @user.save
-      render(:edit)
+      render(:edit, status: :unprocessable_content)
       return
     end
 

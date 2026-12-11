@@ -12,7 +12,7 @@ class Broker::SettingsController < Broker::BrokerController
     @setting = Setting.new(setting_params)
 
     unless @setting.save
-      render(:new)
+      render(:new, status: :unprocessable_content)
       return
     end
 
@@ -38,7 +38,7 @@ class Broker::SettingsController < Broker::BrokerController
     @setting.assign_attributes(setting_params)
 
     unless @setting.save
-      render(:edit)
+      render(:edit, status: :unprocessable_content)
       return
     end
 

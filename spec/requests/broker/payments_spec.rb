@@ -27,6 +27,26 @@ RSpec.describe('Broker::Payments') do
     end
   end
 
+  describe 'PATCH /broker/payments/:id' do
+    let(:payment) { create(:payment) }
+
+    before do
+      seed_settings
+      patch("/broker/payments/#{payment.id}", params: { payment: { due_on: '' } })
+    end
+
+    it { is_expected.to(have_http_status(:unprocessable_content)) }
+  end
+
+  describe 'POST /broker/payments' do
+    before do
+      seed_settings
+      post('/broker/payments', params: { broker_carrier_id: create(:broker_carrier).id, cutoff_date: '' })
+    end
+
+    it { is_expected.to(have_http_status(:unprocessable_content)) }
+  end
+
   describe 'POST /broker/payment/due_payment_transactions' do
     let(:broker_carrier) { create(:broker_carrier) }
 

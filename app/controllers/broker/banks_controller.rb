@@ -45,7 +45,7 @@ class Broker::BanksController < Broker::BrokerController
     @bank = Bank.new(bank_params)
 
     unless @bank.save
-      render(:new)
+      render(:new, status: :unprocessable_content)
       return
     end
 
@@ -72,7 +72,7 @@ class Broker::BanksController < Broker::BrokerController
 
     unless @bank.save
       flash[:danger] = t('.failure')
-      render(:edit)
+      render(:edit, status: :unprocessable_content)
       return
     end
 

@@ -28,4 +28,18 @@ RSpec.describe('Broker::Contacts') do
       it { expect(response.body).to(include('alert-warning')) }
     end
   end
+
+  describe 'PATCH /broker/contacts/:id' do
+    let(:contact) { create(:contact, companyable: create(:broker_customer)) }
+
+    before { patch("/broker/contacts/#{contact.id}", params: { contact: { first_name: '', job_title: '', last_name: '' } }) }
+
+    it { is_expected.to(have_http_status(:unprocessable_content)) }
+  end
+
+  describe 'POST /broker/contacts' do
+    before { post('/broker/contacts', params: { contact: { email: 'not an email' } }) }
+
+    it { is_expected.to(have_http_status(:unprocessable_content)) }
+  end
 end
