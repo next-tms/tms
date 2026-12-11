@@ -1,6 +1,9 @@
 module Accounting
   module Wave
     class Service
+      class Unauthenticated < Error; end
+
+      EXPIRY_MARGIN = 1.minute
       GRAPHQL_URL = 'https://gql.waveapps.com/graphql/public'.freeze
       MAX_AUTH_ATTEMPTS = 3
       REQUIRED_CREDENTIALS = %i[access_token business_id].freeze
@@ -21,7 +24,7 @@ module Accounting
         integration.update!(
           credentials: {
             access_token: response.token,
-            access_token_expires_at: (Time.zone.at(response.expires_at) if response.expires_at),
+            access_token_expires_at: response.expires_at,
             business_id: default_business_id(response),
             refresh_token: response.refresh_token
           }
@@ -36,11 +39,14 @@ module Accounting
       def connected? = credentials[:access_token].present?
 
       def graphql(query, **variables)
-        response = perform_authenticated_request do |access_token|
-          access_token.post(GRAPHQL_URL, headers: { 'Content-Type' => 'application/json' }, body: { query:, variables: }.to_json)
+        parsed = perform_authenticated_request do |access_token|
+          response = access_token.post(GRAPHQL_URL, headers: { 'Content-Type' => 'application/json' }, body: { query:, variables: }.to_json)
+          body = response.parsed
+          raise Unauthenticated, body.dig('errors', 0, 'message') if unauthenticated?(body)
+
+          body
         end
 
-        parsed = response.parsed
         raise Error, Array(parsed['errors']).filter_map { |error| error['message'] }.join('; ') if parsed['errors'].present?
 
         parsed.fetch('data')
@@ -51,14 +57,14 @@ module Accounting
 
         begin
           integration.reload
+          refresh! if access_token.expired?
           yield access_token
-        rescue OAuth2::Error
+        rescue OAuth2::Error, Unauthenticated
           raise if credentials[:refresh_token].blank?
 
           attempts += 1
           raise 'Accounting::Wave::Service::ExceededAuthAttempts' if attempts >= MAX_AUTH_ATTEMPTS
 
-          sleep(1)
           refresh!
           retry
         end
@@ -73,7 +79,16 @@ module Accounting
 
       private
 
-      def access_token = OAuth2::AccessToken.new(oauth_client, credentials[:access_token], refresh_token: credentials[:refresh_token])
+      def access_token
+        OAuth2::AccessToken.new(
+          oauth_client,
+          credentials[:access_token],
+          expires_at: credentials[:access_token_expires_at],
+          expires_latency: EXPIRY_MARGIN.to_i,
+          refresh_token: credentials[:refresh_token]
+        )
+      end
+
       def credentials = integration.credentials.to_h.symbolize_keys
 
       def default_business_id(access_token)
@@ -93,16 +108,24 @@ module Accounting
       end
 
       def refresh!
-        refreshed = access_token.refresh!
+        stale_token = credentials[:access_token]
 
-        integration.update!(
-          credentials: credentials.merge(
-            access_token: refreshed.token,
-            access_token_expires_at: (Time.zone.at(refreshed.expires_at) if refreshed.expires_at),
-            refresh_token: refreshed.refresh_token
+        integration.with_lock do
+          next if credentials[:access_token] != stale_token
+
+          refreshed = access_token.refresh!
+
+          integration.update!(
+            credentials: credentials.merge(
+              access_token: refreshed.token,
+              access_token_expires_at: refreshed.expires_at,
+              refresh_token: refreshed.refresh_token
+            )
           )
-        )
+        end
       end
+
+      def unauthenticated?(body) = Array(body['errors']).any? { |error| error.dig('extensions', 'code') == 'UNAUTHENTICATED' }
     end
   end
 end
