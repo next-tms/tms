@@ -36,6 +36,39 @@ RSpec.describe(ShipmentsHelper) do
     it { is_expected.to(include('datetime="2026-07-14T10:00:00-07:00" data-controller="time"')) }
   end
 
+  describe '#shipment_table_data' do
+    subject { helper.shipment_table_data(['pro', 'promised_delivery_by', 'shipper'], shipments) }
+
+    let(:shipments) { Shipment.all }
+
+    before { create(:shipment, pro: '123', promised_delivery_by: nil) }
+
+    it { is_expected.to(include(ShipmentsHelper::TABLE_DATA[:pro], ShipmentsHelper::TABLE_DATA[:shipper])) }
+    it { is_expected.not_to(include(ShipmentsHelper::TABLE_DATA[:promised_delivery_by])) }
+
+    context 'when only a shipment on another page has the column' do
+      let(:shipments) { Shipment.order(:id).limit(1) }
+
+      before { create(:shipment, promised_delivery_by: Time.current) }
+
+      it { is_expected.to(include(ShipmentsHelper::TABLE_DATA[:promised_delivery_by])) }
+    end
+  end
+
+  describe '#table_data_columns' do
+    subject { helper.table_data_columns(table_data).map(&:name) }
+
+    let(:table_data) { ShipmentsHelper::TABLE_DATA[:delivery_appointment_at] }
+
+    it { is_expected.to(eq(['delivery_appointment_at', 'delivery_appointment_on'])) }
+
+    context 'when the column is not a shipments column' do
+      let(:table_data) { ShipmentsHelper::TABLE_DATA[:broker_customer] }
+
+      it { is_expected.to(be_empty) }
+    end
+  end
+
   describe '#table_data_display_name' do
     subject { helper.table_data_display_name(table_data) }
 
@@ -47,6 +80,20 @@ RSpec.describe(ShipmentsHelper) do
       let(:table_data) { ShipmentsHelper::TABLE_DATA[:status] }
 
       it { is_expected.to(eq(table_data[:display_name])) }
+    end
+  end
+
+  describe '#table_data_filled' do
+    subject { helper.table_data_filled(table_data).to_sql }
+
+    let(:table_data) { ShipmentsHelper::TABLE_DATA[:pro] }
+
+    it { is_expected.to(eq(%q{BOOL_OR("shipments"."pro" IS NOT NULL AND "shipments"."pro" != '')})) }
+
+    context 'when the column is not a string' do
+      let(:table_data) { ShipmentsHelper::TABLE_DATA[:promised_delivery_by] }
+
+      it { is_expected.to(eq('BOOL_OR("shipments"."promised_delivery_by" IS NOT NULL)')) }
     end
   end
 

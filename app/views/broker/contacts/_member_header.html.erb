@@ -8,7 +8,7 @@
   </h1>
 
   <% if @contact.companyable.present? && @contact.companyable.class.in?([BrokerCarrier, BrokerCustomer, Carrier]) %>
-    <table class="table table-borderless w-auto">
+    <table class="table w-auto">
       <thead>
         <tr>
           <th><%= @contact.companyable.model_name.human %></th>

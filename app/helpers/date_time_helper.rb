@@ -86,7 +86,7 @@ module DateTimeHelper
     time(date, time_zone, date_style: :short, time_style: nil)
   end
 
-  def time(datetime, time_zone = nil, date_style: :medium, time_style: :short)
+  def time(datetime, time_zone = nil, date_style: :numeric, time_style: :short)
     return if datetime.blank?
 
     time_zone ||= current_user&.time_zone || Setting.time_zone

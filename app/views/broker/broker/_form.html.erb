@@ -1,5 +1,5 @@
 <div class="table-responsive">
-  <table class="table table-borderless table-striped">
+  <table class="table table-striped">
     <tbody>
       <% Broker::BrokerController::COMPANY_SETTING_KEYS.each do |key| %>
         <% setting = @settings[key] %>
@@ -17,7 +17,7 @@
 <h2>Service Countries</h2>
 
 <div class="table-responsive">
-  <table class="table table-borderless table-striped">
+  <table class="table table-striped">
     <tbody>
       <% @broker_countries.each do |broker_country| %>
         <tr>

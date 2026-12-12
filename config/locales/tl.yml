@@ -362,6 +362,7 @@ tl:
         total_charges_cents: Singil
         total_cost: Gastos sa carrier
         total_cost_cents: Gastos sa carrier
+        total_weight: Bigat
         tracking_carrier: Tracking carrier
         tracking_carrier_id: Tracking carrier
         tracking_carrier_pickup_confirmation: "Blg. ng PU ng tracking carrier"
@@ -787,6 +788,8 @@ tl:
         missing_pro: Walang Tracking Number
       missing_pro:
         title: Walang Tracking Number
+      show_many_td_total_weight:
+        weight: "%{weight} lbs"
       upload_document:
         failure: Pumili ng file na ia-upload
     users:
@@ -1112,7 +1115,7 @@ tl:
     website_logo_image_data: URL ng iyong SVG logo (maaaring data:-encoded URL)
   time:
     formats:
-      tag: "%b %-d, %Y, %-l:%M %p %Z"
+      tag: "%-m/%-d/%Y %-l:%M %p %Z"
   unsubscribes:
     show:
       confirm: "Ihinto ang pagtanggap ng email tungkol sa “%{topic}”?"

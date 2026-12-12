@@ -394,6 +394,7 @@ en:
         total_cost: Carrier cost
         total_cost_cents: Carrier cost
         total_item_weight: Total weight (lbs)
+        total_weight: Weight
         tracking_carrier: Tracking carrier
         tracking_carrier_id: Tracking carrier
         tracking_carrier_pickup_confirmation: "Tracking carrier PU #"
@@ -822,6 +823,8 @@ en:
         missing_pro: "Missing Tracking #"
       missing_pro:
         title: "Missing Tracking #"
+      show_many_td_total_weight:
+        weight: "%{weight} lbs"
       upload_document:
         failure: Choose a file to upload
     users:
@@ -1150,7 +1153,7 @@ en:
     website_logo_image_data: URL to your SVG logo (can be a data:-encoded URL)
   time:
     formats:
-      tag: "%b %-d, %Y, %-l:%M %p %Z"
+      tag: "%-m/%-d/%Y %-l:%M %p %Z"
   unsubscribes:
     show:
       confirm: "Stop getting emails about “%{topic}”?"

@@ -188,7 +188,7 @@
   <% cache [@shipment, 'schedule'] do %>
     <div class="col-sm-3">
       <p class="col-title"><%= icon 'solid', 'map-signs', 'Routing' %></p>
-      <table class="table table-borderless table-condensed">
+      <table class="table">
         <tbody>
           <tr>
             <th>Pickup</th>
@@ -285,7 +285,7 @@
 <p class="col-title"><%= icon 'solid', 'pallet', 'Freight' %></p>
 <% if not @shipment.items.count == 0 %>
   <div class="table-responsive">
-    <table class="table table-borderless table-striped table-hover">
+    <table class="table table-striped">
       <thead>
         <tr>
           <th><%= Item.model_name.human %></th>

@@ -63,7 +63,7 @@
 
   <div class="col-sm-3">
     <p class="col-title"><%= icon 'solid', 'clock', 'Schedule' %></p>
-    <table class="table table-borderless table-condensed">
+    <table class="table">
       <tbody>
         <tr>
           <th>Pickup</th>
@@ -106,7 +106,7 @@
   <div class="col-sm-6">
     <p class="col-title"><%= icon 'solid', 'dollar-sign', 'Pricing' %></p>
     <div class="table-responsive">
-      <table class="table table-condensed table-borderless table-striped table-hover h-100">
+      <table class="table table-striped h-100">
         <thead>
           <th>Service</th>
           <th>Charge</th>
@@ -144,7 +144,7 @@
 <p class="col-title"><%= icon 'solid', 'pallet', 'Freight' %></p>
 <% if not @shipment.items.count == 0 %>
   <div class="table-responsive">
-    <table class="table table-borderless table-striped table-hover">
+    <table class="table table-striped">
       <thead>
         <tr>
           <th>Piece</th>

@@ -1,7 +1,7 @@
 <% unless controller.controller_name == 'broker_customers' %>
-  <td>
+  <%= tag.td(class: ShipmentsHelper::TABLE_DATA[:broker_customer][:class]) do %>
     <% unless shipment.broker_customer.blank? %>
       <%= link_to shipment.broker_customer.customer.name, broker_broker_customer_shipments_path(shipment.broker_customer), target: '_blank' %>
     <% end %>
-  </td>
+  <% end %>
 <% end %>

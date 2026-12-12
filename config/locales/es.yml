@@ -362,6 +362,7 @@ es:
         total_charges_cents: Cargo
         total_cost: Costo del transportista
         total_cost_cents: Costo del transportista
+        total_weight: Peso
         tracking_carrier: Transportista de rastreo
         tracking_carrier_id: Transportista de rastreo
         tracking_carrier_pickup_confirmation: "N.º de recolección del transportista de rastreo"
@@ -787,6 +788,8 @@ es:
         missing_pro: Sin n.º de seguimiento
       missing_pro:
         title: Sin n.º de seguimiento
+      show_many_td_total_weight:
+        weight: "%{weight} lb"
       upload_document:
         failure: Elige un archivo para subir
     users:
@@ -1112,7 +1115,7 @@ es:
     website_logo_image_data: URL de tu logotipo SVG (puede ser una URL codificada con data:)
   time:
     formats:
-      tag: "%-d %b %Y, %H:%M %Z"
+      tag: "%d/%m/%Y %H:%M %Z"
   unsubscribes:
     show:
       confirm: "¿Dejar de recibir correos sobre “%{topic}”?"
