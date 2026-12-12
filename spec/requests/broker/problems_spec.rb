@@ -18,4 +18,10 @@ RSpec.describe('Broker::Problems') do
 
     it { is_expected.to(have_http_status(:ok)) }
   end
+
+  describe 'GET /broker/tasks/:id/edit' do
+    before { get("/broker/tasks/#{problem.id}/edit") }
+
+    it { is_expected.to(have_http_status(:ok)) }
+  end
 end

@@ -10,23 +10,6 @@ class Broker::ProblemsController < Broker::BrokerController
     @pagy, @problems = pagy(@q.result)
   end
 
-  def new
-    @problem = Problem.new
-  end
-
-  def create
-    @problem.assign_attributes(problem_params)
-
-    @problem.created_by = current_user
-
-    unless @problem.save
-      render(:edit)
-      return
-    end
-
-    redirect_to([:broker, @problem])
-  end
-
   def edit; end
 
   def suppressive
