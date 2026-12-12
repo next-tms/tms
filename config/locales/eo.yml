@@ -756,9 +756,6 @@ eo:
     contacts:
       update:
         failure: Ne eblis ĝisdatigi la kontakton
-    delays:
-      update:
-        failure: Ne eblis ĝisdatigi la prokraston
     payment_transactions:
       update:
         failure: Ne eblis ĝisdatigi la fakturon
