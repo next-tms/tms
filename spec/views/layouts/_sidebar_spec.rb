@@ -13,7 +13,7 @@ RSpec.describe('layouts/_sidebar') do
     let(:current_user) { create(:root_broker_user) }
 
     it { is_expected.to(have_css("button.btn-close[aria-label='#{I18n.t('layouts.sidebar.close')}'][data-bs-dismiss='offcanvas']")) }
-    it { is_expected.to(have_css('aside #sidebar.offcanvas-lg.offcanvas-start[data-controller="sidebar"]')) }
+    it { is_expected.to(have_css('aside.col-lg-2 #sidebar.offcanvas-lg.offcanvas-start[data-controller="sidebar"]')) }
     it { is_expected.to(have_css('.offcanvas-title', text: 'Acme Freight')) }
     it { is_expected.to(have_link('Banks', class: 'nav-link', href: broker_banks_path)) }
     it { is_expected.to(have_link('Logout', class: 'nav-link', href: destroy_user_session_path)) }
