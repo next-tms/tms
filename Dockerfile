@@ -9,7 +9,7 @@ RUN go install github.com/caddyserver/xcaddy/cmd/xcaddy@v0.4.7
 WORKDIR /src
 ENV XCADDY_GO_BUILD_FLAGS='-trimpath -ldflags "-s -w -extldflags -static" -tags "osusergo,netgo"'
 RUN /go/bin/xcaddy build v$CADDY_VERSION \
-    --with github.com/corazawaf/coraza-caddy/v2@v2.6.2 \
+    --with github.com/corazawaf/coraza-caddy/v2@v2.7.0 \
     --with github.com/mholt/caddy-ratelimit@5625512f24f6 \
     --with github.com/ueffel/caddy-brotli@v1.7.0
 
