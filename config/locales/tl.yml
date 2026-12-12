@@ -757,9 +757,6 @@ tl:
     contacts:
       update:
         failure: Hindi ma-update ang contact
-    delays:
-      update:
-        failure: Hindi ma-update ang pagkaantala
     payment_transactions:
       update:
         failure: Hindi ma-update ang invoice

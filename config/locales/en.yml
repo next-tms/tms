@@ -792,9 +792,6 @@ en:
     contacts:
       update:
         failure: Unable to update contact
-    delays:
-      update:
-        failure: Unable to update delay
     payment_transactions:
       update:
         failure: Unable to update invoice

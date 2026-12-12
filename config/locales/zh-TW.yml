@@ -756,9 +756,6 @@ zh-TW:
     contacts:
       update:
         failure: 無法更新聯絡人
-    delays:
-      update:
-        failure: 無法更新延誤
     payment_transactions:
       update:
         failure: 無法更新發票

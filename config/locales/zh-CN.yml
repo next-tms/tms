@@ -756,9 +756,6 @@ zh-CN:
     contacts:
       update:
         failure: 无法更新联系人
-    delays:
-      update:
-        failure: 无法更新延误
     payment_transactions:
       update:
         failure: 无法更新发票

@@ -757,9 +757,6 @@ es:
     contacts:
       update:
         failure: No se pudo actualizar el contacto
-    delays:
-      update:
-        failure: No se pudo actualizar el retraso
     payment_transactions:
       update:
         failure: No se pudo actualizar la factura
