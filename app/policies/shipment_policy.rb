@@ -3,7 +3,15 @@ class ShipmentPolicy < ApplicationPolicy
 
   include AuthorizedAttributablePolicy
 
-  BROKER_ATTRIBUTES = %i[broker_notes carrier_cost carrier_cost_cents carrier_cost_currency pro tracking_carrier_pro].freeze
+  BROKER_ATTRIBUTES = %i[
+    broker_notes
+    carrier_cost
+    carrier_cost_cents
+    carrier_cost_currency
+    pro
+    quoted_delivery_eta_on
+    tracking_carrier_pro
+  ].freeze
   BROKER_METHODS = %i[total_cost].freeze
   CUSTOMER_ATTRIBUTES = %i[
     bol

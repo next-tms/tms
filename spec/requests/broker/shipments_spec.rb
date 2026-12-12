@@ -38,11 +38,24 @@ RSpec.describe('Broker::Shipments') do
 
   describe 'GET /broker/shipments/:load_id' do
     let(:alert) { Nokogiri::HTML(response.body).at_xpath('//div[contains(@class, "alert")][.//p[contains(., "Missing Services")]]') }
+    let(:quoted_delivery_eta_on_header) { Nokogiri::HTML(response.body).css('th').find { |header| header.text == Shipment.human_attribute_name(:quoted_delivery_eta_on) } }
 
     before { get(broker_shipment_path(shipment)) }
 
     it { is_expected.to(have_http_status(:ok)) }
     it { expect(alert).to(be_nil) }
+    it { expect(quoted_delivery_eta_on_header).to(be_nil) }
+
+    context 'with a quoted delivery ETA' do
+      let(:shipment) do
+        create(:shipment, broker_carrier: nil, load_id: 4242, picked_up_at: nil, quote_only: false).tap do |shipment|
+          shipment.update!(applied_rate: create(:rate, shipment:))
+          shipment.update!(picked_up_at: Time.current)
+        end
+      end
+
+      it { expect(quoted_delivery_eta_on_header).to(be_present) }
+    end
 
     context 'with a suggested accessorial' do
       let(:href) do

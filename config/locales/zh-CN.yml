@@ -347,6 +347,7 @@ zh-CN:
         quote_id: 报价号
         quote_only: 仅报价
         quoted_delivery_by: 报价预计送达
+        quoted_delivery_eta_on: 报价预计送达日
         receiver_address: 收货人
         receiver_contact_email: 收货人电子邮件
         receiver_contact_name: 收货联系人

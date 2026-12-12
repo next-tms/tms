@@ -347,6 +347,7 @@ zh-TW:
         quote_id: 報價號碼
         quote_only: 僅報價
         quoted_delivery_by: 報價預計送達
+        quoted_delivery_eta_on: 報價預計送達日
         receiver_address: 收貨人
         receiver_contact_email: 收貨人電子郵件
         receiver_contact_name: 收貨聯絡人

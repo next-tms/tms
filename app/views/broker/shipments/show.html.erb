@@ -217,6 +217,12 @@
               <% end %>
             </td>
           </tr>
+          <% if @shipment.quoted_delivery_eta_on.present? %>
+            <tr>
+              <th><%= Shipment.human_attribute_name(:quoted_delivery_eta_on) %></th>
+              <td><%= short_date @shipment.quoted_delivery_eta_on, @shipment.receiver_address.time_zone %></td>
+            </tr>
+          <% end %>
           <% unless @shipment.broker_carrier.blank? %>
             <% if @shipment.delivered_at.blank? %>
               <tr>

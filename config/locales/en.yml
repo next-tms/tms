@@ -375,6 +375,7 @@ en:
         quote_id: "Quote #"
         quote_only: Quote only
         quoted_delivery_by: Quoted ETA
+        quoted_delivery_eta_on: Quoted delivery ETA
         receiver_address: Receiver
         receiver_contact_email: Receiver email
         receiver_contact_name: Receiver contact

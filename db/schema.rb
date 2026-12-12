@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_190612) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_12_173610) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -810,6 +810,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_190612) do
     t.string "fingerprint"
     t.string "status", null: false
     t.bigint "pickup_request_id"
+    t.date "quoted_delivery_eta_on"
     t.index ["applied_rate_id"], name: "index_shipments_on_applied_rate_id"
     t.index ["broker_customer_id"], name: "index_shipments_on_broker_customer_id"
     t.index ["broker_notes"], name: "index_shipments_on_broker_notes"

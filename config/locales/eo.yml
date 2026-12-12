@@ -347,6 +347,7 @@ eo:
         quote_id: Prezoferto-numero
         quote_only: Nur prezoferto
         quoted_delivery_by: Prezofertita liverado
+        quoted_delivery_eta_on: Prezofertita atendata liverado
         receiver_address: Ricevanto
         receiver_contact_email: Retpoŝto de ricevanto
         receiver_contact_name: Kontakto de ricevanto

@@ -29,7 +29,13 @@ class Shipment < ApplicationRecord
   include Shipment::HasReceivables
   include Shipment::Transponible
 
-  CUSTOMER_HIDDEN_COLUMNS = ['pickup_confirmation', 'pro', 'tracking_carrier_pickup_confirmation', 'tracking_carrier_pro'].freeze
+  CUSTOMER_HIDDEN_COLUMNS = [
+    'pickup_confirmation',
+    'pro',
+    'quoted_delivery_eta_on',
+    'tracking_carrier_pickup_confirmation',
+    'tracking_carrier_pro'
+  ].freeze
   CUSTOMER_REFERENCE_ALIASES = { 'pro' => 'customer_pro', 'tracking_carrier_pro' => 'customer_pro' }.freeze
   DOCUMENTABLE_TYPES = %i[broker_bol broker_ebol broker_label broker_dispatch_sheet broker_quote].freeze
   RANSACKABLE_ASSOCIATIONS = ['broker_carrier', 'broker_customer', 'receiver_address', 'shipper_address'].freeze
@@ -150,6 +156,7 @@ class Shipment < ApplicationRecord
   before_save :set_delivery_appointment_on
   before_save :set_delivery_eta_on
   before_save :update_delivery_eta_on_to_out_for_delivery_at, if: :out_for_delivery_at_changed?
+  before_save :set_quoted_delivery_eta_on, if: :picked_up_at_changed?
   before_save :maybe_book, if: :dispatched_at_changed?
   before_save :unbook, if: :canceled_at_changed?
   before_save :uncancel, if: :booked_at_changed?
@@ -813,6 +820,14 @@ class Shipment < ApplicationRecord
 
   def update_delivery_eta_on_to_out_for_delivery_at
     self.delivery_eta_on = out_for_delivery_at.to_date if delivery_eta_on.blank? && out_for_delivery_at.present?
+  end
+
+  def set_quoted_delivery_eta_on
+    return self.quoted_delivery_eta_on = nil if picked_up_at.blank? || applied_rate&.transit_days.blank?
+
+    picked_up_on = picked_up_at.in_time_zone(shipper_address.time_zone).to_date
+
+    self.quoted_delivery_eta_on = applied_rate.transit_days.business_days.after(picked_up_on)
   end
 
   # Prettify

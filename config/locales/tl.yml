@@ -348,6 +348,7 @@ tl:
         quote_id: "Blg. ng quote"
         quote_only: Quote lamang
         quoted_delivery_by: Na-quote na ETA
+        quoted_delivery_eta_on: Na-quote na ETA ng paghahatid
         receiver_address: Receiver
         receiver_contact_email: Email ng receiver
         receiver_contact_name: Contact ng receiver
