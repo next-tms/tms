@@ -165,7 +165,7 @@ Rails.application.routes.draw do
     resources :pickups, only: %i[create]
     get 'pickups', to: 'pickups#create' # used by Broker::ShipmentsControlller
 
-    resources :problems, except: %i[destroy], path: 'tasks' do
+    resources :problems, only: %i[edit index show update], path: 'tasks' do
       collection do
         get :resolved
         get :suppressive
