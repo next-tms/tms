@@ -152,6 +152,18 @@ RSpec.describe('DSDC::Documents') do
       it { expect(json).to(eq(['400'])) }
     end
 
+    context 'when Wave Accounting is connected' do
+      let(:body) do
+        create(:integration, :wave)
+
+        super()
+      end
+
+      it { is_expected.to(have_http_status(:not_found)) }
+      it { expect(json).to(eq(['300'])) }
+      it { expect(payment_transaction.reload.dsdc_documents).not_to(be_attached) }
+    end
+
     context 'when another account of the carrier has a bill with the same unique ID and invoice' do
       let(:body) do
         build(:payment_transaction, duplicate_attributes).save!(validate: false)

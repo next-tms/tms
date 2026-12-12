@@ -48,6 +48,12 @@ RSpec.describe(PaymentTransactionPolicy) do
 
     it { is_expected.to(be(true)) }
 
+    context 'when Wave Accounting is connected' do
+      before { create(:integration, :wave) }
+
+      it { is_expected.to(be(false)) }
+    end
+
     context 'with an accounts payable user' do
       let(:authorizable) { create(:broker_user).tap { |broker_user| broker_user.add_role(:accounts_payable) } }
 
