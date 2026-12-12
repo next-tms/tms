@@ -5,7 +5,7 @@
 
 <%= bootstrap_form_with(model: [:broker, current_user], url: broker_notification_preference_path(current_user), method: :put) do |f| %>
   <label class="col-form-label fw-bold">List of Events to be notified on via email when you're not logged in</label>
-  <table class="table table-borderless w-auto">
+  <table class="table w-auto">
     <tbody>
       <% @notification_types.each do |notification_type| %>
         <tr>

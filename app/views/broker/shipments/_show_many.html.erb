@@ -5,15 +5,17 @@
   <% end %>
 
   <% if defined?(td_names) && td_names.present? %>
+    <% columns = shipment_table_data(td_names, shipments) %>
+
     <div class="table-responsive">
-      <table class="table table-condensed table-borderless table-striped table-hover">
+      <table class="table table-striped">
         <thead>
           <tr>
-            <% table_data_to_itereate(td_names).each do |table_data| %>
+            <% columns.each do |table_data| %>
               <% if @q.present? %>
-                <th class="text-nowrap"> <%= sort_link @q, table_data[:column_name], table_data_display_name(table_data) %></th>
+                <%= tag.th(sort_link(@q, table_data[:column_name], table_data_display_name(table_data)), class: table_data[:class]) %>
               <% else %>
-                <th class="text-nowrap"><%= table_data_display_name(table_data) %></th>
+                <%= tag.th(table_data_display_name(table_data), class: table_data[:class]) %>
               <% end %>
             <% end %>
           </tr>
@@ -21,7 +23,7 @@
         <tbody>
           <% shipments.each do |shipment| %>
             <tr class="<%= shipment_table_row_class(shipment) %>">
-              <% table_data_to_itereate(td_names).each do |table_data| %>
+              <% columns.each do |table_data| %>
                 <% if table_data[:partial] %>
                   <%= render table_data[:partial], shipment: shipment %>
                 <% elsif table_data[:date_format] %>
@@ -39,7 +41,7 @@
                                 target: '_top' %>
                   </td>
                 <% else %>
-                  <td class="<%= table_data[:wrap] ? '' : 'text-nowrap' %>">
+                  <td>
                     <%= shipment.send(table_data[:column_name]) %>
                   </td>
                 <% end %>

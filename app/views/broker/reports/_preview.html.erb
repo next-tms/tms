@@ -6,7 +6,7 @@
   <p>No <%= report_record_name(@report.record_class).downcase %> match.</p>
 <% else %>
   <div class="table-responsive">
-    <table class="table table-condensed table-borderless table-striped table-hover">
+    <table class="table table-striped">
       <thead>
         <tr>
           <% exporter.headers.each do |header| %>

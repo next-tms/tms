@@ -24,3 +24,6 @@ en-CA:
       statuses:
         cancelled: The pickup request was cancelled.
   locale_name: English (Canada)
+  time:
+    formats:
+      tag: "%Y-%m-%d %-l:%M %p %Z"

@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-    static values = { dateStyle: { type: String, default: 'medium' }, locale: String, timeStyle: { type: String, default: 'short' }, timeZone: String }
+    static values = { dateStyle: { type: String, default: 'numeric' }, locale: String, timeStyle: { type: String, default: 'short' }, timeZone: String }
 
     connect() {
         this.updateTime()
@@ -25,19 +25,21 @@ export default class extends Controller {
         const timeStyle = this.timeStyleValue || undefined
 
         try {
-            const localTime = new Intl.DateTimeFormat(locale, { dateStyle: this.dateStyleValue, timeStyle, timeZone }).format(date)
+            const dateOptions = this.dateStyleValue === 'numeric' ? { day: 'numeric', month: 'numeric', year: 'numeric' } : { dateStyle: this.dateStyleValue }
+            const localDate = new Intl.DateTimeFormat(locale, { ...dateOptions, timeZone }).format(date)
 
             if (!timeStyle) {
-                this.element.textContent = localTime
+                this.element.textContent = localDate
                 return
             }
 
+            const localTime = new Intl.DateTimeFormat(locale, { timeStyle, timeZone }).format(date)
             const timeZoneName = new Intl.DateTimeFormat(locale, { timeZoneName: 'short', timeZone })
                 .formatToParts(date)
                 .find((part) => part.type === 'timeZoneName')
                 .value
 
-            this.element.textContent = `${localTime} ${timeZoneName}`
+            this.element.textContent = `${localDate} ${localTime} ${timeZoneName}`
         } catch (error) {
             console.warn(`Invalid time zone: ${timeZone}`, error)
         }

@@ -14,8 +14,14 @@ table thead tr th, table tbody tr th {
   font-weight: 600;
 }
 
+.table-responsive .table {
+  td, th { white-space: nowrap; }
+}
+
 .page-header table {
   --bs-table-bg: transparent;
+
+  > :not(caption) > * > * { border-bottom-width: 0; }
 
   thead tr th, tbody tr th { font-weight: 400; }
 }

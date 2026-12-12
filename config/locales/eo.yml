@@ -361,6 +361,7 @@ eo:
         total_charges_cents: Kosto
         total_cost: Kosto de transportisto
         total_cost_cents: Kosto de transportisto
+        total_weight: Pezo
         tracking_carrier: Spura transportisto
         tracking_carrier_id: Spura transportisto
         tracking_carrier_pickup_confirmation: Ŝarĝpreno-numero de spura transportisto
@@ -786,6 +787,8 @@ eo:
         missing_pro: Mankas spurnumero
       missing_pro:
         title: Mankas spurnumero
+      show_many_td_total_weight:
+        weight: "%{weight} funtoj"
       upload_document:
         failure: Elektu dosieron por alŝuti
     users:

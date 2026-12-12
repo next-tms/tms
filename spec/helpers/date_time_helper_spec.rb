@@ -185,8 +185,8 @@ RSpec.describe(DateTimeHelper) do
       expect(time_tag_html).to(
         eq(
           '<time datetime="2026-07-14T10:00:00-07:00" data-controller="time" ' \
-          'data-time-date-style-value="medium" data-time-locale-value="en" data-time-time-style-value="short" ' \
-          'data-time-time-zone-value="America/Los_Angeles">Jul 14, 2026, 10:00 AM PDT</time>'
+          'data-time-date-style-value="numeric" data-time-locale-value="en" data-time-time-style-value="short" ' \
+          'data-time-time-zone-value="America/Los_Angeles">7/14/2026 10:00 AM PDT</time>'
         )
       )
     end
@@ -207,7 +207,7 @@ RSpec.describe(DateTimeHelper) do
       around { |example| I18n.with_locale(:es) { example.run } }
 
       it { is_expected.to(include('data-time-locale-value="es"')) }
-      it { is_expected.to(include('>14 jul 2026, 10:00 PDT</time>')) }
+      it { is_expected.to(include('>14/07/2026 10:00 PDT</time>')) }
     end
 
     context 'when time_style is nil' do
@@ -231,8 +231,8 @@ RSpec.describe(DateTimeHelper) do
         expect(time_tag_html).to(
           eq(
             '<time datetime="2026-07-14T13:00:00-04:00" data-controller="time" ' \
-            'data-time-date-style-value="medium" data-time-locale-value="en" data-time-time-style-value="short" ' \
-            'data-time-time-zone-value="America/New_York">Jul 14, 2026, 1:00 PM EDT</time>'
+            'data-time-date-style-value="numeric" data-time-locale-value="en" data-time-time-style-value="short" ' \
+            'data-time-time-zone-value="America/New_York">7/14/2026 1:00 PM EDT</time>'
           )
         )
       end
@@ -247,7 +247,7 @@ RSpec.describe(DateTimeHelper) do
         let(:current_user) { build(:user, time_zone_name: 'America/Denver') }
 
         it { is_expected.to(include('datetime="2026-07-14T11:00:00-06:00"')) }
-        it { is_expected.to(include('data-time-time-zone-value="America/Denver">Jul 14, 2026, 11:00 AM MDT</time>')) }
+        it { is_expected.to(include('data-time-time-zone-value="America/Denver">7/14/2026 11:00 AM MDT</time>')) }
       end
     end
 

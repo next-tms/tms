@@ -39,7 +39,7 @@
       <% if current_user.broker? %>
         <div class="d-flex">
           <% @splitted_notification_types.each do |notif_group| %>
-            <table class="table table-borderless w-auto me-4">
+            <table class="table w-auto me-4">
               <tbody>
                 <% notif_group.each do |notification_type| %>
                   <tr>

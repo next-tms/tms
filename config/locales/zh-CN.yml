@@ -361,6 +361,7 @@ zh-CN:
         total_charges_cents: 费用
         total_cost: 承运商成本
         total_cost_cents: 承运商成本
+        total_weight: 重量
         tracking_carrier: 跟踪承运商
         tracking_carrier_id: 跟踪承运商
         tracking_carrier_pickup_confirmation: 跟踪承运商提货确认号
@@ -786,6 +787,8 @@ zh-CN:
         missing_pro: 缺少跟踪号
       missing_pro:
         title: 缺少跟踪号
+      show_many_td_total_weight:
+        weight: "%{weight} 磅"
       upload_document:
         failure: 请选择要上传的文件
     users:
@@ -1093,7 +1096,7 @@ zh-CN:
     website_logo_image_data: "贵公司 SVG 标志的 URL（可以是 data: 编码的 URL）"
   time:
     formats:
-      tag: "%Y年%-m月%-d日 %H:%M %Z"
+      tag: "%Y/%-m/%-d %H:%M %Z"
   unsubscribes:
     show:
       confirm: "不再接收关于“%{topic}”的邮件？"
