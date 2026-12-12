@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.19
 
-FROM golang:1.27.4-alpine3.24 AS caddy
+FROM golang:1.27.5-alpine3.25 AS caddy
 ARG CADDY_VERSION=2.11.9
 
 RUN apk -U upgrade
@@ -13,7 +13,7 @@ RUN /go/bin/xcaddy build v$CADDY_VERSION \
     --with github.com/mholt/caddy-ratelimit@5625512f24f6 \
     --with github.com/ueffel/caddy-brotli@v1.7.0
 
-FROM ruby:4.0.10-alpine3.24 AS base
+FROM ruby:4.0.10-alpine3.25 AS base
 RUN apk add --no-cache -U ca-certificates gcompat jemalloc libpq-dev libxml2 libxslt shared-mime-info tzdata && \
     update-ca-certificates
 
