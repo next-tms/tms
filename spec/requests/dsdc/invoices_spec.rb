@@ -117,6 +117,18 @@ RSpec.describe('DSDC::Invoices') do
       it { is_expected.to(have_http_status(:not_found)) }
       it { expect(json).to(eq(['300'])) }
     end
+
+    context 'when Wave Accounting is connected' do
+      let(:body) do
+        create(:integration, :wave)
+
+        super()
+      end
+
+      it { is_expected.to(have_http_status(:not_found)) }
+      it { expect(json).to(eq(['300'])) }
+      it { expect(payment_transaction).to(be_nil) }
+    end
   end
 
   describe 'GET /api/dsdc/v1/invoices' do
@@ -217,15 +229,38 @@ RSpec.describe('DSDC::Invoices') do
       it { is_expected.to(have_http_status(:bad_request)) }
       it { expect(json).to(eq(['500'])) }
     end
+
+    context 'when Wave Accounting is connected' do
+      let(:unique_id) do
+        create(:integration, :wave)
+
+        super()
+      end
+
+      it { is_expected.to(have_http_status(:not_found)) }
+      it { expect(json).to(eq(['300'])) }
+      it { expect(existing_payment_transaction.reload.balance).not_to(eq(Money.from_amount(450, 'USD'))) }
+    end
   end
 
   describe 'DELETE /api/dsdc/v1/invoices/:unique_id' do
-    before do
-      post('/api/dsdc/v1/invoices', headers:, params: body.to_json)
-      delete('/api/dsdc/v1/invoices/INV-UNIQUE-1', headers:)
-    end
+    let(:unique_id) { existing_payment_transaction.dsdc_unique_id }
+
+    before { delete("/api/dsdc/v1/invoices/#{unique_id}", headers:) }
 
     it { is_expected.to(have_http_status(:no_content)) }
     it { expect(payment_transaction).to(be_nil) }
+
+    context 'when Wave Accounting is connected' do
+      let(:unique_id) do
+        create(:integration, :wave)
+
+        super()
+      end
+
+      it { is_expected.to(have_http_status(:not_found)) }
+      it { expect(json).to(eq(['300'])) }
+      it { expect(payment_transaction).to(be_present) }
+    end
   end
 end

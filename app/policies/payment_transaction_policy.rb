@@ -1,8 +1,13 @@
 class PaymentTransactionPolicy < ApplicationPolicy
   alias_rule :index?, to: :payables?
 
-  def manage? = payables? || (carrier? && (record.broker_carrier.nil? || record.broker_carrier.carrier == companyable))
   def payables? = accounts_payable? && Accounting.payables?
+
+  def manage?
+    return payables? unless carrier?
+
+    Accounting.payables? && (record.broker_carrier.nil? || record.broker_carrier.carrier == companyable)
+  end
 
   def view?
     return false unless record
