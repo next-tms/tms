@@ -10,6 +10,7 @@
       <meta name="turbo-cache-control" content="no-cache"/>
     <% end %>
     <meta name="turbo-prefetch" content="false"/>
+    <%= turbo_refresh_scroll_tag(:preserve) %>
 
     <%= yield(:alt_links) %>
 

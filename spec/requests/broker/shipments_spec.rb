@@ -223,6 +223,7 @@ RSpec.describe('Broker::Shipments') do
 
     it { is_expected.to(have_http_status(:unprocessable_content)) }
     it { expect(document.at_css('.alert-info').text.squish).to(be_present) }
+    it { expect(document.at_css('meta[name="turbo-refresh-scroll"]')['content']).to(eq('preserve')) }
     it { expect(document.at_css('input[name="shipment[accessorials_has_been_suggested]"]')['value']).to(eq('true')) }
     it { expect(document.at_css('select[name$="[accessorial_key]"] option[selected]').text).to(eq('Airport')) }
 
