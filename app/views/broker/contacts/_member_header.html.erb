@@ -17,7 +17,11 @@
       <tbody>
         <tr>
           <td class="lead">
-            <%= link_to @contact.companyable.name, public_send("broker_#{@contact.companyable.model_name.singular_route_key}_path", @contact.companyable) %>
+            <% if @contact.companyable.is_a?(BrokerCarrier) %>
+              <%= link_to @contact.companyable.broker_customer_specific_name, [:broker, @contact.companyable.carrier, @contact.companyable] %>
+            <% else %>
+              <%= link_to @contact.companyable.name, [:broker, @contact.companyable] %>
+            <% end %>
           </td>
         </tr>
       </tbody>
