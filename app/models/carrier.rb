@@ -30,6 +30,8 @@ class Carrier < ApplicationRecord
 
   include Companyable
 
+  before_validation :cache_transponder_attributes
+
   has_many :broker_carriers, dependent: :restrict_with_error
   has_many :terminals, dependent: :destroy
   has_many :users, as: :companyable, dependent: :restrict_with_error
@@ -69,11 +71,23 @@ class Carrier < ApplicationRecord
            prefix: :transponder,
            allow_nil: true
 
+  normalizes :legal_name, :name, with: ->(value) { value.tr("\u2018\u2019\u201C\u201D", %q(''"")).squish }
+
   scope :with_api, -> { where(transponder_id: Transponder::ORM::Carrier.all.select(&:api?).map(&:id)) }
 
-  validates :name, uniqueness: true
+  validates :name, presence: true, uniqueness: { case_sensitive: false }
   validates :mc_number, :scac, :transponder_id, uniqueness: { allow_nil: true }
 
+  def acts_as_broker? = transponder_carrier ? transponder_carrier.acts_as_broker? : super
+  def consider_bol_and_pod_documents_same? = transponder_carrier ? transponder_carrier.consider_bol_and_pod_documents_same? : super
+  def legal_name = transponder_carrier ? transponder_carrier.legal_name : super
   def required_credential_types = transponder_carrier&.required_credential_types || []
   def valid_tracking_number?(tracking_number) = transponder_carrier.nil? || transponder_carrier.valid_tracking_number?(tracking_number)
+
+  private
+
+  def cache_transponder_attributes
+    linked_carrier = Transponder::ORM::Carrier.find_by(id: transponder_id) if transponder_id?
+    assign_attributes(name: linked_carrier.name, scac: linked_carrier.scac) if linked_carrier
+  end
 end

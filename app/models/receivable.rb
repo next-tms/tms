@@ -295,7 +295,7 @@ class Receivable < ApplicationRecord
     carrier =
       if shipment.broker_carrier.blank?
         nil
-      elsif shipment.broker_carrier.carrier.acts_as_broker
+      elsif shipment.broker_carrier.carrier.acts_as_broker?
         shipment.tracking_carrier.presence || shipment.broker_carrier.carrier
       else
         shipment.broker_carrier.carrier

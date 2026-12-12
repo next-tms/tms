@@ -24,5 +24,5 @@ module BrokerCarrierParameters
 
   private
 
-  def broker_carrier_params(*extra) = params.expect(broker_carrier: [*extra, *ATTRIBUTES])
+  def broker_carrier_params = params.expect(broker_carrier: ATTRIBUTES)
 end
