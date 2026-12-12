@@ -901,6 +901,33 @@ RSpec.describe(Shipment) do
     end
   end
 
+  describe '#set_quoted_delivery_eta_on' do
+    subject { shipment.quoted_delivery_eta_on }
+
+    let(:applied_rate) { create(:rate, shipment:, transit_days:) }
+    let(:shipment) { create(:shipment, picked_up_at: nil, shipper_address: build(:address, time_zone_name: 'America/Los_Angeles')) }
+    let(:transit_days) { 3 }
+
+    before do
+      shipment.update!(applied_rate:)
+      shipment.update!(picked_up_at: Time.zone.local(2026, 12, 9, 20))
+    end
+
+    it { is_expected.to(eq(Date.new(2026, 12, 14))) }
+
+    context 'when picked_up_at is cleared' do
+      before { shipment.update!(picked_up_at: nil) }
+
+      it { is_expected.to(be_nil) }
+    end
+
+    context 'without transit_days' do
+      let(:transit_days) { nil }
+
+      it { is_expected.to(be_nil) }
+    end
+  end
+
   describe '#status' do
     subject { shipment.tap { |record| record.__send__(:set_status) }.status }
 

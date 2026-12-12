@@ -249,4 +249,31 @@ RSpec.describe(Types::ShipmentType) do
       end
     end
   end
+
+  describe 'quotedDeliveryEtaOn' do
+    let(:errors) { result['errors'].pluck('message') }
+    let(:query) { '{ shipments { items { quotedDeliveryEtaOn } } }' }
+    let(:shipper_address) { build(:address, time_zone_name: 'America/Los_Angeles') }
+
+    let!(:shipments) do
+      create_list(:shipment, 1, broker_carrier:, picked_up_at: nil, shipper_address:).each do |shipment|
+        shipment.update!(applied_rate: create(:rate, shipment:, transit_days: 3))
+        shipment.update!(picked_up_at: Time.zone.local(2026, 12, 9, 20))
+      end
+    end
+
+    it { expect(items.first).to(eq('quotedDeliveryEtaOn' => '2026-12-14')) }
+
+    context 'when the user is a carrier' do
+      let(:authorizable) { create(:user, companyable: broker_carrier.carrier) }
+
+      it { expect(errors).to(eq(["Field 'quotedDeliveryEtaOn' doesn't exist on type 'Shipment'"])) }
+    end
+
+    context 'when the user is a customer' do
+      let(:authorizable) { create(:customer_user, companyable: shipments.first.broker_customer) }
+
+      it { expect(errors).to(eq(["Field 'quotedDeliveryEtaOn' doesn't exist on type 'Shipment'"])) }
+    end
+  end
 end

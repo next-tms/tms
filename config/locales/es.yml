@@ -348,6 +348,7 @@ es:
         quote_id: "N.º de cotización"
         quote_only: Solo cotización
         quoted_delivery_by: ETA cotizada
+        quoted_delivery_eta_on: ETA de entrega cotizada
         receiver_address: Destinatario
         receiver_contact_email: Correo del destinatario
         receiver_contact_name: Contacto del destinatario

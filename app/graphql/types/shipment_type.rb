@@ -57,6 +57,7 @@ module Types
     field :quote_id, String
     field :quote_only, Boolean
     field :quoted_delivery_by, GraphQL::Types::ISO8601DateTime
+    field :quoted_delivery_eta_on, GraphQL::Types::ISO8601Date, visible_to: :broker?
     field :receiver_address, Types::AddressType, null: false
     field :receiver_available_at, GraphQL::Types::ISO8601DateTime
     field :receiver_contact_email, String
