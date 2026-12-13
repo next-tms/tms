@@ -90,7 +90,7 @@ module TransponderService
       city, region, country = parse_location(shipment_event[:location])
 
       if [city, region, country].any?(&:blank?)
-        log_invalid_data_to_sentry(shipment_event:, attr_name: 'location')
+        log_invalid_data_to_sentry(shipment_event:, attr_name: 'location') unless tracked?(shipment_event)
 
         return
       end
@@ -137,6 +137,16 @@ module TransponderService
       return unless automatically_update_shipment_tracking_based_on_carrier_apis?
 
       update_shipment_base_from_tracking_event_code!(tracking_event)
+    end
+
+    def tracked?(shipment_event)
+      local_time = shipment_event.dig(:date_time, :local_date_time) || shipment_event.dig(:date_time, :local_date)
+
+      return false if local_time.blank?
+
+      tracking_events
+        .where(event_code: shipment_event[:code].downcase)
+        .any? { |tracking_event| tracking_event.at.in_time_zone(tracking_event.time_zone).strftime('%F %T').start_with?(local_time.to_s) }
     end
 
     def transponder_tracking
