@@ -7,12 +7,14 @@ module HasAPI
     end
 
     ENFORCED_API_ERROR_CODE_MESSAGES = {
-      api_error: 'API error, try again later',
       invalid_credentials_error: 'Authentication error, please update your credentials',
       not_implemented_error: 'API quoting not supported',
       unknown_carrier_error: 'API quoting not supported'
     }.freeze
-    FALLBACK_API_ERROR_CODE_MESSAGES = { not_serviceable_error: "Not serviceable, but carrier didn't explain why" }.freeze
+    FALLBACK_API_ERROR_CODE_MESSAGES = {
+      api_error: 'API error, try again later',
+      not_serviceable_error: "Not serviceable, but carrier didn't explain why"
+    }.freeze
 
     attr_reader :record
 
