@@ -102,7 +102,7 @@ gem 'sentry-ruby', '~> 7.3'
 gem 'barby'
 gem 'business_time'
 gem 'csv'
-gem 'money-rails', '~> 3.0'
+gem 'money-rails', '~> 3.1'
 gem 'postmark-rails'
 
 gem 'quickbooks-ruby', '~> 2.0'
