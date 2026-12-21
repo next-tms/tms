@@ -58,7 +58,7 @@ group :development, :test do
 
   gem 'rails-controller-testing'
   gem 'rspec-rails', '~> 8.1.0'
-  gem 'webmock', '~> 5.1.0'
+  gem 'webmock', '~> 5.1.1'
 
   gem 'rubocop-next', '~> 1.0.11'
 end
