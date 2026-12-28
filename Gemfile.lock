@@ -660,7 +660,7 @@ GEM
     yaml (0.4.0)
     zeitwerk (2.8.3)
     zlib (3.2.3)
-    zstd-ruby (2.0.10)
+    zstd-ruby (2.1.0)
 
 PLATFORMS
   aarch64-linux-musl
@@ -742,7 +742,7 @@ DEPENDENCIES
   tzinfo-data
   web-console
   webmock (~> 6.0.0)
-  zstd-ruby (~> 2.0)
+  zstd-ruby (~> 2.1)
 
 BUNDLED WITH
   4.1.4
