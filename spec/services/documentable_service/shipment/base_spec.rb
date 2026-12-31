@@ -18,4 +18,20 @@ RSpec.describe(DocumentableService::Shipment::Base) do
       end
     end
   end
+
+  describe '#destroy_document!' do
+    let(:service) { DocumentableService::Shipment::BrokerBOL.new(shipment) }
+    let(:shipment) { create(:shipment) }
+
+    before do
+      allow(DocumentableService).to(receive(:call))
+      shipment.broker_bol.attach(ActiveStorage::Blob.create_and_upload!(filename: 'bol.pdf', io: StringIO.new('%PDF')))
+      shipment.shipper_bol = 'CHANGED'
+      shipment.changes_applied
+      service.__send__(:destroy_document!)
+    end
+
+    it { expect(shipment.broker_bol).not_to(be_attached) }
+    it { expect(shipment.saved_change_to_shipper_bol?).to(be(true)) }
+  end
 end

@@ -73,7 +73,7 @@ module DocumentableService
       document = record.public_send(document_type)
       return unless document.attached?
 
-      document.purge
+      record.class.no_touching { document.purge }
     end
 
     def matched_changes
