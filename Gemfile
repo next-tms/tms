@@ -134,7 +134,7 @@ gem 'pagy'
 gem 'ransack', '~> 6.1'
 
 gem 'audited'
-gem 'noticed', '~> 3.3.0'
+gem 'noticed', '~> 3.3.1'
 gem 'pretender'
 
 gem 'activerecord-session_store', '~> 2.3.1'
